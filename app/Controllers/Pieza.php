@@ -24,6 +24,10 @@ class Pieza extends BaseController
         if( !session('idusuario') ){
             return redirect()->to('/');
         }
+
+        $data['lineas']   = $this->modeloPieza->getLineas();
+        $data['familias'] = $this->modeloPieza->getFamilias();
+        $data['marcas']   = $this->modeloPieza->getMarcas();
         
         $data['title']           = "Piezas del Sistema | ".help_nombreWeb();
         $data['piezasLinkActive'] = 1;        
@@ -51,11 +55,48 @@ class Pieza extends BaseController
                     "precio"       => $row['pie_precio'],
                     "inicial"      => $row['stock_inicial'],      // Total histórico
                     "alquilado"    => $row['stock_alquilado_externo'],    // Lo que está en obra
-                    "stock_actual" => $row['stock_actual_real']   // Lo que tienes en almacén
+                    "stock_actual" => $row['stock_actual_real'],   // Lo que tienes en almacén
+                    "idlinea"             => $row['idlinea'],
+                    "idfamilia"           => $row['idfamilia'],
+                    "idmarca"             => $row['idmarca'],
+                    "pie_largo"           => $row['pie_largo'],
+                    "pie_ancho"           => $row['pie_ancho'],
+                    "pie_alto"            => $row['pie_alto'],
+                    "pie_espesor"         => $row['pie_espesor'],
+                    "pie_material"        => $row['pie_material'],
+                    "pie_certificacion"   => $row['pie_certificacion'],
+                    "pie_organismo"       => $row['pie_organismo'],
+                    "pie_procedencia"     => $row['pie_procedencia'],
+                    "pie_um"              => $row['pie_um'],
+                    "pie_codbar"          => $row['pie_codbar'],
+                    "pie_imagen"          => $row['pie_imagen'],
+                    "pie_estado"          => $row['pie_estado'],
+                    "pie_fechaupd"        => $row['pie_fechaupd'],
+                    "idusuario_upd"       => $row['idusuario_upd'],
+                    "pie_correlativo"     => $row['pie_correlativo'],
+                    "pie_producto"        => $row['pie_producto'],
+                    "pie_caract"          => $row['pie_caract'],
+                    "pie_medida"          => $row['pie_medida'],
+                    "pie_tipocorrelativo" => $row['pie_tipocorrelativo'],
                 ];
             }
 
             echo json_encode(["data" => $data]);
+        }
+    }
+
+    public function obtenerCorrelativo(){
+        if( $this->request->isAJAX() ){
+            if(!session('idusuario')){
+                exit();
+            }
+            
+            $idlinea   = $this->request->getVar('linea');
+            $idfamilia = $this->request->getVar('familia');
+
+            $correlativo = $this->modeloPieza->obtenerCorrelativoPorGrupo($idlinea, $idfamilia);
+
+            return $this->response->setJson(['correlativo' => $correlativo]);
         }
     }
 
@@ -65,13 +106,39 @@ class Pieza extends BaseController
                 exit();
             }
 
-            //print_r($_POST);exit();
+            //print_r($this->modeloPieza->obtenerCorrelativoPorGrupo($this->request->getVar('linea'), $this->request->getVar('familia')));
+            //print_r($this->modeloPieza->generarCodigoGeneral($this->request->getVar('linea'), $this->request->getVar('familia'), $this->request->getVar('correlativo')));
+            /* echo "<pre>";
+            print_r($_POST);print_r($_FILES);exit();
+            echo "</pre>"; */
             
             $desc     = trim($this->request->getVar('desc'));
             $codigo   = trim($this->request->getVar('codigo'));
             $peso     = $this->request->getVar('peso');
             $precio   = $this->request->getVar('precio');
             $cantidad = $this->request->getVar('cantidad');
+
+            $linea         = $this->request->getVar('linea');
+            $familia       = $this->request->getVar('familia');
+            $marca         = $this->request->getVar('marca');
+            $correlativo   = trim($this->request->getVar('correlativo'));
+            $tcorrelativo  = $this->request->getVar('tcorrelativo');
+            $producto      = trim($this->request->getVar('producto'));
+            $caract        = trim($this->request->getVar('caract'));
+            $medida        = trim($this->request->getVar('medida'));
+            $umedida       = trim($this->request->getVar('umedida'));
+            $largo         = trim($this->request->getVar('largo'));
+            $ancho         = trim($this->request->getVar('ancho'));
+            $alto          = trim($this->request->getVar('alto'));
+            $espesor       = trim($this->request->getVar('espesor'));
+            $material      = trim($this->request->getVar('material'));
+            $certificacion = trim($this->request->getVar('certificacion'));
+            $organismo     = trim($this->request->getVar('organismo'));
+            $procedencia   = trim($this->request->getVar('procedencia'));
+            $codbarra      = trim($this->request->getVar('codbarra'));
+            $estado        = $this->request->getVar('estado');
+            $imagen        = $this->request->getFile('imagen');
+
             $idpieza  = $this->request->getVar('id_piezae');//para editar
 
             $validation = \Config\Services::validation();
@@ -82,6 +149,26 @@ class Pieza extends BaseController
                 'peso'     => $peso,
                 'precio'   => $precio,
                 'cantidad' => $cantidad,
+                'linea'         => $linea,
+                'familia'       => $familia,
+                'marca'         => $marca,
+                'correlativo'   => $correlativo,
+                'tcorrelativo'  => $tcorrelativo,
+                'producto'      => $producto,
+                'caract'        => $caract,
+                'medida'        => $medida,
+                'umedida'       => $umedida,
+                'largo'         => $largo,
+                'ancho'         => $ancho,
+                'alto'          => $alto,
+                'espesor'       => $espesor,
+                'material'      => $material,
+                'certificacion' => $certificacion,
+                'organismo'     => $organismo,
+                'procedencia'   => $procedencia,
+                'codbarra'      => $codbarra,
+                'estado'        => $estado,
+
             ];
 
             $rules = [
@@ -115,7 +202,7 @@ class Pieza extends BaseController
                 ],
                 'precio' => [
                     'label' => 'Precio', 
-                    'rules' => 'required[nomostrar]|decimal|max_length[10]',
+                    'rules' => 'required|decimal|max_length[10]',
                     'errors' => [
                         'required'   => '* El {field} es requerido.',
                         'decimal'          => '* El {field} sólo contiene números y punto decimal',
@@ -131,8 +218,108 @@ class Pieza extends BaseController
                         'max_length'  => '* La {field} debe contener máximo 8 caracteres.'
                     ]
                 ],
-            ];
 
+                'linea' => [
+                    'label' => 'Linea', 
+                    'rules' => 'required|integer|max_length[2]',
+                    'errors' => [
+                        'required'   => '* {field} es requerido.',
+                        'integer'    => '* {field} no es válido.',
+                        'max_length' => '* {field} debe contener máximo 2 caracteres.'
+                    ]
+                ],
+                'familia' => [
+                    'label' => 'Familia', 
+                    'rules' => 'required|integer|max_length[3]',
+                    'errors' => [
+                        'required'   => '* {field} es requerido.',
+                        'integer'    => '* {field} no es válido.',
+                        'max_length' => '* {field} debe contener máximo 3 caracteres.'
+                    ]
+                ],
+                'marca' => [
+                    'label' => 'Marca', 
+                    'rules' => 'required|integer',
+                    'errors' => [
+                        'required'   => '* {field} es requerido.',
+                        'integer'    => '* {field} no es válido.',
+                    ]
+                ],
+                'correlativo' => [
+                    'label' => 'Correlativo', 
+                    'rules' => 'required|integer|max_length[3]',
+                    'errors' => [
+                        'required'   => '* {field} es requerido.',
+                        'integer'    => '* {field} no es válido.',
+                        'max_length' => '* {field} máximo 3 caracteres.'
+                    ]
+                ],
+                'producto' => [
+                    'label' => 'Producto', 
+                    'rules' => 'required|max_length[100]',
+                    'errors' => [
+                        'required'   => '* {field} es requerido.',
+                        'max_length' => '* {field} máximo 100 caracteres.'
+                    ]
+                ],
+                'largo' => [
+                    'label' => 'Largo', 
+                    'rules' => 'permit_empty|decimal|max_length[8]',
+                    'errors' => [
+                        'decimal'          => '* {field} sólo contiene números y punto decimal',
+                        'max_length'       => '* {field} debe contener máximo 8 caracteres.'
+                    ]
+                ],
+                'ancho' => [
+                    'label' => 'Ancho', 
+                    'rules' => 'permit_empty|decimal|max_length[8]',
+                    'errors' => [
+                        'decimal'          => '* {field} sólo contiene números y punto decimal',
+                        'max_length'       => '* {field} debe contener máximo 8 caracteres.'
+                    ]
+                ],
+                'alto' => [
+                    'label' => 'Alto', 
+                    'rules' => 'permit_empty|decimal|max_length[8]',
+                    'errors' => [
+                        'decimal'          => '* {field} sólo contiene números y punto decimal',
+                        'max_length'       => '* {field} debe contener máximo 8 caracteres.'
+                    ]
+                ],
+                'espesor' => [
+                    'label' => 'Espesor', 
+                    'rules' => 'permit_empty|decimal|max_length[8]',
+                    'errors' => [
+                        'decimal'          => '* {field} sólo contiene números y punto decimal',
+                        'max_length'       => '* {field} debe contener máximo 8 caracteres.'
+                    ]
+                ],
+                'codbarra' => [
+                    'label' => 'Cod Barra', 
+                    'rules' => 'permit_empty|integer|max_length[13]',
+                    'errors' => [
+                        //'required'   => '* {field} es requerido.',
+                        'integer'    => '* {field} no es válido.',
+                        'max_length' => '* {field} máximo 13 caracteres.'
+                    ]
+                ],
+                'estado' => [
+                    'label' => 'Estado', 
+                    'rules' => 'required',
+                    'errors' => [
+                        'required'   => '* {field} es requerido.',
+                    ]
+                ],
+                'imagen' => [
+                    'label' => 'Imagen', 
+                    'rules' => 'permit_empty|uploaded[imagen]|max_size[imagen,1024]|mime_in[imagen,image/jpg,image/jpeg]',
+                    'errors' => [
+                        //'uploaded' => '* Debe seleccionar al menos 1 imagen.',
+                        'max_size' => '* La imagen no deber ser mayor a 1 MB.',
+                        'mime_in'  => '* La extensión es inválida.',
+                    ]
+                ]
+            ];
 
             $pieza_bd = $this->modeloPieza->getPieza($idpieza);
 
@@ -141,6 +328,8 @@ class Pieza extends BaseController
             if (!$validation->run($data)) {
                 return $this->response->setJson(['errors' => $validation->getErrors()]);
             }
+
+            //echo "PASOOO";EXIT();
 
             if( $pieza_bd ){
                 //MODIFICAR
@@ -157,7 +346,32 @@ class Pieza extends BaseController
                         exit();
                     }
                 }
-                if( $this->modeloPieza->modificarPieza($codigo,$desc,$peso,$precio,$cantidad,$idpieza) ){
+                if( $this->modeloPieza->modificarPieza(
+                    $codigo,$desc,$peso,$precio,$cantidad,$idpieza, $linea,$familia,$marca,
+                    $correlativo,$tcorrelativo,$producto,$caract,$medida,$umedida,$largo,$ancho,$alto,$espesor,
+                    $material,$certificacion,$organismo,$procedencia,$codbarra,$estado,session('idusuario')
+                    ) 
+                ){
+                    $ruta_imagen = '';
+                    if( $imagen->getError() === 0 ){
+
+                        if( $pieza_bd['pie_imagen'] != '' ){
+                            unlink($pieza_bd['pie_imagen']);
+                            $this->modeloPieza->updateRutaImagenPieza('', $idpieza);
+                        }
+
+                        $img        = $imagen;
+                        $img_ext    = $img->getClientExtension();
+                        $img_nombre = $idpieza.'.'.$img_ext;
+                        $img_folder = "public/uploads/images/";
+
+                        $img->move($img_folder, $img_nombre, true);
+
+                        $ruta_imagen = $img_folder.$img_nombre;
+
+                        $this->modeloPieza->updateRutaImagenPieza($ruta_imagen, $idpieza);
+                    }
+
                     echo '<script>
                         Swal.fire({
                             title: "Pieza Modificada",
@@ -183,7 +397,27 @@ class Pieza extends BaseController
                     exit();
                 }
 
-                if( $this->modeloPieza->insertarPieza($codigo,$desc,$peso,$precio,$cantidad,session('idusuario')) ){
+                if( $last_id = $this->modeloPieza->insertarPieza(
+                    $codigo,$desc,$peso,$precio,$cantidad,session('idusuario'),$linea,$familia,$marca,
+                    $correlativo,$tcorrelativo,$producto,$caract,$medida,$umedida,$largo,$ancho,$alto,$espesor,
+                    $material,$certificacion,$organismo,$procedencia,$codbarra,$estado
+                    ) 
+                ){
+
+                    $ruta_imagen = '';
+                    if( $imagen->getError() === 0 ){
+                        $img        = $imagen;
+                        $img_ext    = $img->getClientExtension();
+                        $img_nombre = $last_id.'.'.$img_ext;
+                        $img_folder = "public/uploads/images/";
+
+                        $img->move($img_folder, $img_nombre, true);
+
+                        $ruta_imagen = $img_folder.$img_nombre;
+
+                        $this->modeloPieza->updateRutaImagenPieza($ruta_imagen, $last_id);
+                    }
+
                     echo '<script>
                         Swal.fire({
                             title: "Pieza Registrada",
@@ -230,7 +464,14 @@ class Pieza extends BaseController
                 exit();
             }
 
+            $pieza_bd = $this->modeloPieza->getPieza($idpieza);
+            if( $pieza_bd['pie_imagen'] != '' ){
+                unlink($pieza_bd['pie_imagen']);
+                $this->modeloPieza->updateRutaImagenPieza('', $idpieza);
+            }
+
             if( $this->modeloPieza->eliminarPieza($idpieza) ){
+                
                 echo '<script>
                     Swal.fire({
                         title: "Pieza Eliminada",
@@ -408,7 +649,7 @@ class Pieza extends BaseController
                     "id"          => $row['idlinea'],
                     "linea"       => $row['linea'],
                     "descripcion" => $row['lineadesc'],
-                    "idusuario"   => $row['idusuario'],
+                    "idusuario"   => $row['idusuario2'],
                 ];
             }
 
@@ -528,7 +769,7 @@ class Pieza extends BaseController
                     "id"          => $row['idfamilia'],
                     "familia"     => $row['familia'],
                     "descripcion" => $row['familiadesc'],
-                    "idusuario"   => $row['idusuario'],
+                    "idusuario"   => $row['idusuario2'],
                 ];
             }
 
@@ -645,9 +886,10 @@ class Pieza extends BaseController
 
             foreach ($marcas as $row) {
                 $data[] = [
-                    "id"        => $row['idmarca'],
-                    "marca"     => $row['marca'],
-                    "idusuario" => $row['idusuario'],
+                    "id"          => $row['idmarca'],
+                    "marca"       => $row['marca'],
+                    "abreviatura" => $row['abrev'],
+                    "idusuario"   => $row['idusuario2'],
                 ];
             }
 
@@ -662,16 +904,18 @@ class Pieza extends BaseController
             }
             //print_r($_POST);exit();
             $marca   = trim($this->request->getVar('marca'));
+            $abrev   = trim($this->request->getVar('abrev'));
             $idmarca = $this->request->getVar('idmarca_e');//para editar
 
             $validation = \Config\Services::validation();
 
             $data = [
-                'marca'     => $marca,
+                'marca' => $marca,
+                'abrev' => $abrev,
             ];
 
             $regla_marca = 'required|max_length[50]|min_length[1]|is_unique[piezamarca.marca]';
-            if( !empty($idfamilia) ){
+            if( !empty($idmarca) ){
                 $regla_marca = "required|max_length[50]|min_length[1]|is_unique[piezamarca.marca,idmarca,$idmarca]";
             }
 
@@ -684,6 +928,14 @@ class Pieza extends BaseController
                         'max_length'  => '* {field} max 50',
                         'min_length'  => '* {field} min 1',
                         'is_unique'   => '* La {field} es único.'
+                    ]
+                ],
+                'abrev' => [
+                    'label' => 'Abreviatura', 
+                    'rules' => 'required|max_length[10]',
+                    'errors' => [
+                        'required'    => '* La {field} es requerida.',
+                        'max_length'  => '* {field} max 10',
                     ]
                 ],
             ];

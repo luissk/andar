@@ -11,8 +11,63 @@ class PiezaModel extends Model{
         return $st->getRowArray();
     }
 
+    public function obtenerCorrelativoPorGrupo($idlinea, $idfamilia) {
+        // 1. Buscar solo los correlativos usados en esa Línea y Familia específicas
+        $query = "SELECT pie_correlativo FROM pieza WHERE idlinea = ? AND idfamilia = ?";
+        $st = $this->db->query($query, [$idlinea, $idfamilia]);
+        $existentes = $st->getResultArray();
+
+        // 2. Mapear los ocupados como enteros para búsqueda rápida
+        $ocupados = array_flip(array_map('intval', $existentes));
+
+        // 3. Buscar el primer hueco libre del 001 al 999 para ese grupo
+        for ($i = 1; $i <= 999; $i++) {
+            if (!isset($ocupados[$i])) {
+                return str_pad((string)$i, 3, '0', STR_PAD_LEFT);
+            }
+        }
+    }
+
+    function generarCodigoGeneral($idlinea, $idfamilia, $correlativo = null) {
+        $linea   = $this->getLinea($idlinea)['linea'];
+        $familia = $this->getFamilia($idfamilia)['familia'];
+        // 1. Formar el prefijo de 5 dígitos (Línea 2 + Familia 3)
+        $prefijo = str_pad($linea, 2, '0', STR_PAD_LEFT) . str_pad($familia, 3, '0', STR_PAD_LEFT);
+
+        // 2. Traer todos los códigos existentes que empiecen con ese prefijo (ej. '10300%')
+        $query = "SELECT pie_codigo FROM pieza WHERE pie_codigo LIKE ?";
+        $st = $this->db->query($query, [$prefijo . '%']);
+        $codigosExistentes = $st->getResultArray();
+
+        // 3. Extraer los últimos 3 dígitos de cada código y guardarlos como enteros ocupados
+        $ocupados = [];
+        foreach ($codigosExistentes as $cod) {
+            $ultimosTres = (int) substr($cod['pie_codigo'], -3);
+            $ocupados[$ultimosTres] = true;
+        }
+
+        // 4. Si el producto TIENE medida y ese número (ej. 200) está libre, lo usamos
+        if ($correlativo !== null && $correlativo > 0) {
+            if (!isset($ocupados[$correlativo])) {
+                return $prefijo . str_pad((string)$correlativo, 3, '0', STR_PAD_LEFT);
+            }
+            // Si la medida YA estaba ocupada en ese grupo, pasa automáticamente 
+            // al paso 5 para asignarle el primer correlativo libre y evitar duplicados
+        }
+
+        // 5. Si NO tiene medida (o si su medida ya estaba ocupada), buscar el primer hueco libre del 001 al 999
+        for ($i = 1; $i <= 999; $i++) {
+            if (!isset($ocupados[$i])) {
+                return $prefijo . str_pad((string)$i, 3, '0', STR_PAD_LEFT);
+            }
+        }
+    }
+
     public function getPieza($idpieza){//MODIFICAR MAS ADELANTE
-        $query = "select idpieza, pie_codigo, pie_desc,pie_fechareg,pie_peso,pie_precio,pie_cant 
+        $query = "select idpieza, pie_codigo, pie_desc,pie_fechareg,pie_peso,pie_precio,pie_cant,
+            idlinea, idfamilia, idmarca, pie_largo, pie_ancho, pie_alto, pie_espesor, pie_material, pie_certificacion, 
+            pie_organismo, pie_procedencia, pie_um, pie_codbar, pie_imagen, pie_estado, pie_fechaupd, idusuario_upd, 
+            pie_correlativo, pie_producto, pie_caract, pie_medida, pie_tipocorrelativo 
         from pieza where idpieza = ?";
 
         $st = $this->db->query($query, [$idpieza]);
@@ -71,6 +126,9 @@ class PiezaModel extends Model{
             p.pie_fechareg,
             p.pie_cant AS cantidad_inicial,
             p.pie_cant AS stock_inicial,
+            p.idlinea, p.idfamilia, p.idmarca, p.pie_largo, p.pie_ancho, p.pie_alto, p.pie_espesor, p.pie_material, p.pie_certificacion, 
+            p.pie_organismo, p.pie_procedencia, p.pie_um, p.pie_codbar, p.pie_imagen, p.pie_estado, p.pie_fechaupd, p.idusuario_upd, 
+            p.pie_correlativo, p.pie_producto, p.pie_caract, p.pie_medida, p.pie_tipocorrelativo,
             
             -- 1. EN OBRA (PROPIO): Tu material físico que está fuera del almacén actualmente
             (
@@ -145,19 +203,48 @@ class PiezaModel extends Model{
         return $st->getRowArray();
     }
 
-    public function insertarPieza($codigo,$desc,$peso,$precio,$cantidad,$idusuario2){
-        $query = "insert into pieza(pie_codigo,pie_desc,pie_peso,pie_precio,pie_cant,idusuario2,pie_fechareg) values(?,?,?,?,?,?,now())";
+    public function insertarPieza(
+        $codigo,$desc,$peso,$precio,$cantidad,$idusuario2,$linea,$familia,$marca,
+        $correlativo,$tcorrelativo,$producto,$caract,$medida,$umedida,$largo,$ancho,$alto,$espesor,
+        $material,$certificacion,$organismo,$procedencia,$codbarra,$estado
+    ){
+        $query = "insert into pieza(pie_codigo,pie_desc,pie_peso,pie_precio,pie_cant,idusuario2,pie_fechareg,
+            idlinea,idfamilia,idmarca,pie_correlativo,pie_tipocorrelativo,pie_producto,pie_caract,pie_medida,pie_um,pie_largo,pie_ancho,pie_alto,pie_espesor,
+            pie_material,pie_certificacion,pie_organismo,pie_procedencia,pie_codbar,pie_estado) 
+        values(?,?,?,?,?,?,now(), ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         $st = $this->db->query($query, [
-            $codigo,$desc,$peso,$precio,$cantidad,$idusuario2
+            $codigo,$desc,$peso,$precio,$cantidad,$idusuario2,
+            $linea,$familia,$marca,$correlativo,$tcorrelativo,$producto,$caract,$medida,$umedida,$largo,$ancho,$alto,$espesor,
+            $material,$certificacion,$organismo,$procedencia,$codbarra,$estado
+        ]);
+
+        return $this->db->insertID();
+    }
+
+    public function updateRutaImagenPieza($ruta, $idpieza){
+        $query = "update pieza set pie_imagen=? where idpieza=?";
+        $st = $this->db->query($query, [
+            $ruta,$idpieza
         ]);
 
         return $st;
     }
 
-    public function modificarPieza($codigo,$desc,$peso,$precio,$cantidad,$idpieza){
-        $query = "update pieza set pie_codigo=?,pie_desc=?,pie_peso=?,pie_precio=?,pie_cant=? where idpieza=?";
+    public function modificarPieza(
+        $codigo,$desc,$peso,$precio,$cantidad,$idpieza, $linea,$familia,$marca,
+        $correlativo,$tcorrelativo,$producto,$caract,$medida,$umedida,$largo,$ancho,$alto,$espesor,
+        $material,$certificacion,$organismo,$procedencia,$codbarra,$estado,$idusuario
+    ){
+        $query = "update pieza set pie_codigo=?,pie_desc=?,pie_peso=?,pie_precio=?,pie_cant=?,
+            idlinea=?,idfamilia=?,idmarca=?,pie_correlativo=?,pie_tipocorrelativo=?,pie_producto=?,pie_caract=?,pie_medida=?,pie_um=?,
+            pie_largo=?,pie_ancho=?,pie_alto=?,pie_espesor=?,
+            pie_material=?,pie_certificacion=?,pie_organismo=?,pie_procedencia=?,pie_codbar=?,pie_estado=?,idusuario_upd=?,pie_fechaupd=now()        
+            where idpieza=?";
         $st = $this->db->query($query, [
-            $codigo,$desc,$peso,$precio,$cantidad,$idpieza
+            $codigo,$desc,$peso,$precio,$cantidad, $linea,$familia,$marca,
+            $correlativo,$tcorrelativo,$producto,$caract,$medida,$umedida,$largo,$ancho,$alto,$espesor,
+            $material,$certificacion,$organismo,$procedencia,$codbarra,$estado,$idusuario,         
+            $idpieza
         ]);
 
         return $st;
@@ -194,7 +281,7 @@ class PiezaModel extends Model{
         return $st->getRowArray();
     }
     public function insertarLinea($data){
-        $query = "insert into piezalinea(linea,lineadesc,idusuario) values(?,upper(?),?)";
+        $query = "insert into piezalinea(linea,lineadesc,idusuario2) values(?,upper(?),?)";
         $st = $this->db->query($query, [
             $data['linea'], $data['desclinea'], $data['idusuario']
         ]);
@@ -238,7 +325,7 @@ class PiezaModel extends Model{
         return $st->getRowArray();
     }
     public function insertarFamilia($data){
-        $query = "insert into piezafamilia(familia,familiadesc,idusuario) values(?,upper(?),?)";
+        $query = "insert into piezafamilia(familia,familiadesc,idusuario2) values(?,upper(?),?)";
         $st = $this->db->query($query, [
             $data['familia'], $data['descfamilia'], $data['idusuario']
         ]);
@@ -282,17 +369,17 @@ class PiezaModel extends Model{
         return $st->getRowArray();
     }
     public function insertarMarca($data){
-        $query = "insert into piezamarca(marca,idusuario) values(upper(?),?)";
+        $query = "insert into piezamarca(marca,abrev,idusuario2) values(upper(?),upper(?),?)";
         $st = $this->db->query($query, [
-            $data['marca'], $data['idusuario']
+            $data['marca'], $data['abrev'], $data['idusuario']
         ]);
 
         return $st;
     }
     public function modificarMarca($data, $idmarca){
-        $query = "update piezamarca set marca=? where idmarca=?";
+        $query = "update piezamarca set marca=?, abrev=? where idmarca=?";
         $st = $this->db->query($query, [
-            $data['marca'], $idmarca
+            $data['marca'], $data['abrev'], $idmarca
         ]);
 
         return $st;

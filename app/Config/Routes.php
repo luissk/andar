@@ -51,7 +51,7 @@ $routes->get('listar-marcas', 'Pieza::ListarMarcas');
 $routes->post('registrar-marca', 'Pieza::registrarMarca');
 $routes->post('eliminar-marca', 'Pieza::eliminarMarca');
 
-
+$routes->post('correlativo-auto', 'Pieza::obtenerCorrelativo');
 
 $routes->get('torres', 'Torre::index');
 $routes->get('piezas-select-ajax', 'Torre::listarPiezasAjaxSelect2');

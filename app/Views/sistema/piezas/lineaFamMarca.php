@@ -94,6 +94,7 @@
                                 <tr>
                                     <th style="width: 10%;">#</th>
                                     <th>Marca</th>
+                                    <th>Abreviatura</th>
                                     <th style="width: 14%;" class="text-center">Acciones</th>
                                 </tr>
                             </thead>
@@ -183,6 +184,11 @@
                             <label for="marca" class="form-label">Marca</label>
                             <input type="texto" class="form-control" id="marca" name="marca" value="" maxlength="50">
                             <div id="msj-marca" class="form-text text-danger"></div>
+                        </div>
+                        <div class="col-sm-6 mb-3">
+                            <label for="abrev" class="form-label">Abreviatura</label>
+                            <input type="texto" class="form-control" id="abrev" name="abrev" value="" maxlength="10">
+                            <div id="msj-abrev" class="form-text text-danger"></div>
                         </div>                       
                     </div>
                 </div>
@@ -268,6 +274,7 @@ $(function(){
         "columns": [
             { "data": null, "render": (data, type, row, meta) => meta.row + 1 }, // Auto-incremento visual
             { "data": "marca" },
+            { "data": "abreviatura" },
             {
                 "data": null,
                 "render": function(data, type, row) {
@@ -551,6 +558,7 @@ function editarMarca(id) {
         // 3. Llenamos los campos del modal con los datos del objeto 'data'
         $('#idmarca_e').val(data.id);
         $('#marca').val(data.marca);
+        $('#abrev').val(data.abreviatura);
 
         // 4. Cambiamos el estilo del modal para "Modo Edición"
         $('#tituloModalMarca').text('Editar Marca');
