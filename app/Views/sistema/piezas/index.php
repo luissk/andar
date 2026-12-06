@@ -242,6 +242,11 @@
                             </select>
                             <div id="msj-estado" class="form-text text-danger"></div>
                         </div>
+                        <div class="col-sm-4 mb-2">
+                            <label for="codproveedor" class="form-label">Cod Proveedor</label>
+                            <input type="text" class="form-control" id="codproveedor" name="codproveedor" value="" maxlength="100">
+                            <div id="msj-codproveedor" class="form-text text-danger"></div>
+                        </div>
                         <div class="col-sm-6">
                             <label for="imagen" class="form-label">Imagen</label>
                             <div class="input-group mb-3">
@@ -252,6 +257,7 @@
                         <div class="col-sm-3">
                             <img src="" alt="imagen del producto" class="img-fluid d-none" id="imgpro">
                         </div>
+                        <div class="col-sm-12" id="datosAudiPieza"></div>
                     </div>
                 </div>
                 <div id="msj"></div>
@@ -432,6 +438,7 @@ $(function(){
             $.post('correlativo-auto', {
                 idlinea: $("#linea").val(), idfamilia: $("#familia").val()
             }, function(data){
+                //console.log(data);
                 $("#correlativo").val(data.correlativo);
                 genCodigo();
             });
@@ -618,10 +625,21 @@ function editar(id) {
         $("#procedencia").val(data.pie_procedencia);
         $("#codbarra").val(data.pie_codbar);
         $("#estado").val(data.pie_estado || 'activo');
+        $("#codproveedor").val(data.pie_codproveedor);
 
         if( data.pie_imagen != '' ){
             $("#imgpro").removeClass('d-none');
             $("#imgpro").attr('src', data.pie_imagen + '?' + Date.now());
+        }
+
+        $("#datosAudiPieza").html('');
+        $("#datosAudiPieza").append(
+            `<div>Creado por el usuario: <b>${data.creador}</b> el <b>${data.fechareg}</b></div>` 
+        )
+        if( data.modificador != null ){
+            $("#datosAudiPieza").append(
+                `<div>Modificado por el usuario: <b>${data.modificador}</b> el <b>${data.fechaupd}</b></div>` 
+            )
         }
 
         // 4. Cambiamos el estilo del modal para "Modo Edición"

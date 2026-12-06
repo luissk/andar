@@ -17,13 +17,15 @@ class PiezaModel extends Model{
         $st = $this->db->query($query, [$idlinea, $idfamilia]);
         $existentes = $st->getResultArray();
 
-        // 2. Mapear los ocupados como enteros para búsqueda rápida
-        $ocupados = array_flip(array_map('intval', $existentes));
+        // 2. Extraer columna, convertir a enteros y mapear para búsqueda rápida
+        $correlativos = array_map('intval', array_column($existentes, 'pie_correlativo'));
+        $ocupados = array_flip($correlativos);
 
         // 3. Buscar el primer hueco libre del 001 al 999 para ese grupo
         for ($i = 1; $i <= 999; $i++) {
             if (!isset($ocupados[$i])) {
-                return str_pad((string)$i, 3, '0', STR_PAD_LEFT);
+                //return str_pad((string)$i, 3, '0', STR_PAD_LEFT);
+                return $i;
             }
         }
     }
@@ -67,7 +69,7 @@ class PiezaModel extends Model{
         $query = "select idpieza, pie_codigo, pie_desc,pie_fechareg,pie_peso,pie_precio,pie_cant,
             idlinea, idfamilia, idmarca, pie_largo, pie_ancho, pie_alto, pie_espesor, pie_material, pie_certificacion, 
             pie_organismo, pie_procedencia, pie_um, pie_codbar, pie_imagen, pie_estado, pie_fechaupd, idusuario_upd, 
-            pie_correlativo, pie_producto, pie_caract, pie_medida, pie_tipocorrelativo 
+            pie_correlativo, pie_producto, pie_caract, pie_medida, pie_tipocorrelativo, pie_codproveedor 
         from pieza where idpieza = ?";
 
         $st = $this->db->query($query, [$idpieza]);
@@ -128,7 +130,8 @@ class PiezaModel extends Model{
             p.pie_cant AS stock_inicial,
             p.idlinea, p.idfamilia, p.idmarca, p.pie_largo, p.pie_ancho, p.pie_alto, p.pie_espesor, p.pie_material, p.pie_certificacion, 
             p.pie_organismo, p.pie_procedencia, p.pie_um, p.pie_codbar, p.pie_imagen, p.pie_estado, p.pie_fechaupd, p.idusuario_upd, 
-            p.pie_correlativo, p.pie_producto, p.pie_caract, p.pie_medida, p.pie_tipocorrelativo,
+            p.pie_correlativo, p.pie_producto, p.pie_caract, p.pie_medida, p.pie_tipocorrelativo, p.pie_codproveedor,
+            p.pie_fechaupd,usu.usu_usuario as creador, usu2.usu_usuario as modificador,
             
             -- 1. EN OBRA (PROPIO): Tu material físico que está fuera del almacén actualmente
             (
@@ -164,6 +167,8 @@ class PiezaModel extends Model{
             )) AS stock_actual_real
 
         FROM pieza p 
+        inner join usuario usu on p.idusuario2=usu.idusuario 
+        left join usuario usu2 on p.idusuario_upd=usu2.idusuario
         WHERE p.idpieza IS NOT NULL $sql
         ORDER BY p.idpieza DESC";
 
@@ -206,16 +211,16 @@ class PiezaModel extends Model{
     public function insertarPieza(
         $codigo,$desc,$peso,$precio,$cantidad,$idusuario2,$linea,$familia,$marca,
         $correlativo,$tcorrelativo,$producto,$caract,$medida,$umedida,$largo,$ancho,$alto,$espesor,
-        $material,$certificacion,$organismo,$procedencia,$codbarra,$estado
+        $material,$certificacion,$organismo,$procedencia,$codbarra,$estado,$codproveedor
     ){
         $query = "insert into pieza(pie_codigo,pie_desc,pie_peso,pie_precio,pie_cant,idusuario2,pie_fechareg,
             idlinea,idfamilia,idmarca,pie_correlativo,pie_tipocorrelativo,pie_producto,pie_caract,pie_medida,pie_um,pie_largo,pie_ancho,pie_alto,pie_espesor,
-            pie_material,pie_certificacion,pie_organismo,pie_procedencia,pie_codbar,pie_estado) 
-        values(?,?,?,?,?,?,now(), ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+            pie_material,pie_certificacion,pie_organismo,pie_procedencia,pie_codbar,pie_estado,pie_codproveedor) 
+        values(?,?,?,?,?,?,now(), ?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
         $st = $this->db->query($query, [
             $codigo,$desc,$peso,$precio,$cantidad,$idusuario2,
             $linea,$familia,$marca,$correlativo,$tcorrelativo,$producto,$caract,$medida,$umedida,$largo,$ancho,$alto,$espesor,
-            $material,$certificacion,$organismo,$procedencia,$codbarra,$estado
+            $material,$certificacion,$organismo,$procedencia,$codbarra,$estado,$codproveedor
         ]);
 
         return $this->db->insertID();
@@ -233,17 +238,17 @@ class PiezaModel extends Model{
     public function modificarPieza(
         $codigo,$desc,$peso,$precio,$cantidad,$idpieza, $linea,$familia,$marca,
         $correlativo,$tcorrelativo,$producto,$caract,$medida,$umedida,$largo,$ancho,$alto,$espesor,
-        $material,$certificacion,$organismo,$procedencia,$codbarra,$estado,$idusuario
+        $material,$certificacion,$organismo,$procedencia,$codbarra,$estado,$codproveedor,$idusuario
     ){
         $query = "update pieza set pie_codigo=?,pie_desc=?,pie_peso=?,pie_precio=?,pie_cant=?,
             idlinea=?,idfamilia=?,idmarca=?,pie_correlativo=?,pie_tipocorrelativo=?,pie_producto=?,pie_caract=?,pie_medida=?,pie_um=?,
             pie_largo=?,pie_ancho=?,pie_alto=?,pie_espesor=?,
-            pie_material=?,pie_certificacion=?,pie_organismo=?,pie_procedencia=?,pie_codbar=?,pie_estado=?,idusuario_upd=?,pie_fechaupd=now()        
+            pie_material=?,pie_certificacion=?,pie_organismo=?,pie_procedencia=?,pie_codbar=?,pie_estado=?,pie_codproveedor=?,idusuario_upd=?,pie_fechaupd=now()        
             where idpieza=?";
         $st = $this->db->query($query, [
             $codigo,$desc,$peso,$precio,$cantidad, $linea,$familia,$marca,
             $correlativo,$tcorrelativo,$producto,$caract,$medida,$umedida,$largo,$ancho,$alto,$espesor,
-            $material,$certificacion,$organismo,$procedencia,$codbarra,$estado,$idusuario,         
+            $material,$certificacion,$organismo,$procedencia,$codbarra,$estado,$codproveedor,$idusuario,         
             $idpieza
         ]);
 

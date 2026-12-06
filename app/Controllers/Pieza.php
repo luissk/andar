@@ -78,6 +78,11 @@ class Pieza extends BaseController
                     "pie_caract"          => $row['pie_caract'],
                     "pie_medida"          => $row['pie_medida'],
                     "pie_tipocorrelativo" => $row['pie_tipocorrelativo'],
+                    'pie_codproveedor'    => $row['pie_codproveedor'],
+                    'creador'             => $row['creador'],
+                    'fechareg'            => $row['pie_fechareg'],
+                    'modificador'         => $row['modificador'],
+                    'fechaupd'            => $row['pie_fechaupd'],
                 ];
             }
 
@@ -91,8 +96,8 @@ class Pieza extends BaseController
                 exit();
             }
             
-            $idlinea   = $this->request->getVar('linea');
-            $idfamilia = $this->request->getVar('familia');
+            $idlinea   = $this->request->getVar('idlinea');
+            $idfamilia = $this->request->getVar('idfamilia');
 
             $correlativo = $this->modeloPieza->obtenerCorrelativoPorGrupo($idlinea, $idfamilia);
 
@@ -138,6 +143,7 @@ class Pieza extends BaseController
             $codbarra      = trim($this->request->getVar('codbarra'));
             $estado        = $this->request->getVar('estado');
             $imagen        = $this->request->getFile('imagen');
+            $codproveedor  = trim($this->request->getVar('codproveedor'));
 
             $idpieza  = $this->request->getVar('id_piezae');//para editar
 
@@ -168,6 +174,7 @@ class Pieza extends BaseController
                 'procedencia'   => $procedencia,
                 'codbarra'      => $codbarra,
                 'estado'        => $estado,
+                'codproveedor'  => $codproveedor
 
             ];
 
@@ -318,7 +325,15 @@ class Pieza extends BaseController
                         'max_size' => '* La imagen no deber ser mayor a 1 MB.',
                         'mime_in'  => '* La extensión es inválida.',
                     ]
-                ]
+                ],
+                'codproveedor' => [
+                    'label' => 'Cod Proveedor', 
+                    'rules' => 'permit_empty|max_length[100]',
+                    'errors' => [
+                        //'required'   => '* {field} es requerido.',
+                        'max_length' => '* {field} máximo 100 caracteres.'
+                    ]
+                ],
             ];
 
             $pieza_bd = $this->modeloPieza->getPieza($idpieza);
@@ -349,7 +364,7 @@ class Pieza extends BaseController
                 if( $this->modeloPieza->modificarPieza(
                     $codigo,$desc,$peso,$precio,$cantidad,$idpieza, $linea,$familia,$marca,
                     $correlativo,$tcorrelativo,$producto,$caract,$medida,$umedida,$largo,$ancho,$alto,$espesor,
-                    $material,$certificacion,$organismo,$procedencia,$codbarra,$estado,session('idusuario')
+                    $material,$certificacion,$organismo,$procedencia,$codbarra,$estado,$codproveedor,session('idusuario')
                     ) 
                 ){
                     $ruta_imagen = '';
@@ -400,7 +415,7 @@ class Pieza extends BaseController
                 if( $last_id = $this->modeloPieza->insertarPieza(
                     $codigo,$desc,$peso,$precio,$cantidad,session('idusuario'),$linea,$familia,$marca,
                     $correlativo,$tcorrelativo,$producto,$caract,$medida,$umedida,$largo,$ancho,$alto,$espesor,
-                    $material,$certificacion,$organismo,$procedencia,$codbarra,$estado
+                    $material,$certificacion,$organismo,$procedencia,$codbarra,$estado,$codproveedor
                     ) 
                 ){
 
@@ -733,15 +748,15 @@ class Pieza extends BaseController
             $eliminar = FALSE;
             $mensaje = "";
 
-            /* $tablas = ['pieza'];
+            $tablas = ['pieza'];
             foreach( $tablas as $t ){
                 $total = $this->modeloPieza->verificarLineaTieneRegEnTablas($idlinea,$t)['total'];
                 if( $total > 0 ){
                     $mensaje .= "<div class='text-start'>La linea tiene $total registros en la tabla '$t'.</div>";
                     $eliminar = TRUE;
                 }
-            } */
-
+            }
+            
             if( $eliminar ){
                 return $this->response->setJson(['status' => 'error', 'message' => $mensaje]);
             }
@@ -853,14 +868,14 @@ class Pieza extends BaseController
             $eliminar = FALSE;
             $mensaje = "";
 
-            /* $tablas = ['pieza'];
+            $tablas = ['pieza'];
             foreach( $tablas as $t ){
                 $total = $this->modeloPieza->verificarFamiliaTieneRegEnTablas($idfamilia,$t)['total'];
                 if( $total > 0 ){
                     $mensaje .= "<div class='text-start'>La familia tiene $total registros en la tabla '$t'.</div>";
                     $eliminar = TRUE;
                 }
-            } */
+            }
 
             if( $eliminar ){
                 return $this->response->setJson(['status' => 'error', 'message' => $mensaje]);
@@ -972,14 +987,14 @@ class Pieza extends BaseController
             $eliminar = FALSE;
             $mensaje = "";
 
-            /* $tablas = ['pieza'];
+            $tablas = ['pieza'];
             foreach( $tablas as $t ){
                 $total = $this->modeloPieza->verificarMarcaTieneRegEnTablas($idmarca,$t)['total'];
                 if( $total > 0 ){
                     $mensaje .= "<div class='text-start'>La marca tiene $total registros en la tabla '$t'.</div>";
                     $eliminar = TRUE;
                 }
-            } */
+            }
 
             if( $eliminar ){
                 return $this->response->setJson(['status' => 'error', 'message' => $mensaje]);

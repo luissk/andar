@@ -255,6 +255,91 @@ class GuiaModel extends Model{
 
     public function obtenerDetalleTicket($idguia_dev_cab){
         $query = "SELECT 
+                c.gdc_numero_ticket,
+                c.gdc_fecha,
+                gs.gui_nro AS guia_salida_numero,
+                d.idguia,
+                d.idpieza,
+                d.dp_origen,
+                d.idproveedor,
+                d.gdd_observacion,
+                pre.dp_cod_hist,
+                pre.dp_desc_hist,
+                prov.pro_razon,
+                (
+                    SELECT IFNULL(SUM(gsd.cantidad_enviada), 0)
+                    FROM guia_salida_detalle gsd
+                    WHERE gsd.idguia = d.idguia 
+                    AND gsd.idpieza = d.idpieza 
+                    AND gsd.dp_origen = d.dp_origen
+                    AND (
+                        (d.dp_origen = 'propio' AND gsd.idproveedor IS NULL) 
+                        OR 
+                        (d.dp_origen = 'externo' AND gsd.idproveedor = d.idproveedor)
+                    )
+                ) AS cantidad_original_enviada,
+                d.cantidad_devuelta AS cantidad_devuelta_ticket,
+                (
+                    (
+                        SELECT IFNULL(SUM(gsd.cantidad_enviada), 0)
+                        FROM guia_salida_detalle gsd
+                        WHERE gsd.idguia = d.idguia 
+                        AND gsd.idpieza = d.idpieza 
+                        AND gsd.dp_origen = d.dp_origen
+                        AND (
+                            (d.dp_origen = 'propio' AND gsd.idproveedor IS NULL) 
+                            OR 
+                            (d.dp_origen = 'externo' AND gsd.idproveedor = d.idproveedor)
+                        )
+                    ) - (
+                        SELECT IFNULL(SUM(gdd_sub.cantidad_devuelta), 0)
+                        FROM guia_devolucion_detalle gdd_sub
+                        INNER JOIN guia_devolucion_cabecera gdc_sub 
+                            ON gdd_sub.idguia_dev_cab = gdc_sub.idguia_dev_cab
+                        WHERE gdd_sub.idguia = d.idguia
+                        AND gdd_sub.idpieza = d.idpieza
+                        AND gdd_sub.dp_origen = d.dp_origen
+                        AND (
+                            (d.dp_origen = 'propio' AND gdd_sub.idproveedor IS NULL) 
+                            OR 
+                            (d.dp_origen = 'externo' AND gdd_sub.idproveedor = d.idproveedor)
+                        )
+                        AND gdc_sub.gdc_fecha <= c.gdc_fecha
+                    )
+                ) AS saldo_quedo_en_obra
+            FROM guia_devolucion_cabecera c
+            INNER JOIN guia_devolucion_detalle d 
+                ON c.idguia_dev_cab = d.idguia_dev_cab
+            INNER JOIN guia gs 
+                ON d.idguia = gs.idguia
+            LEFT JOIN (
+                SELECT 
+                    idpresupuesto,
+                    idpieza,
+                    MIN(dp_cod_hist) AS dp_cod_hist,
+                    MIN(dp_desc_hist) AS dp_desc_hist
+                FROM detalle_presupuesto_piezas
+                GROUP BY idpresupuesto, idpieza
+            ) pre 
+                ON gs.idpresupuesto = pre.idpresupuesto 
+            AND d.idpieza = pre.idpieza
+            LEFT JOIN proveedor prov 
+                ON d.idproveedor = prov.idproveedor
+            WHERE c.idguia_dev_cab = ?";
+
+        $st = $this->db->query($query, [$idguia_dev_cab]);
+
+        return $st->getResultArray();
+    }
+
+}
+
+
+
+/*
+// SE CAMBI OESTE QUERY POR EL QUE ESTA, PORQUE SALIA DULICADOS LAS DEVOCLIONES, POR EL PRESUPUESTO, CUANDO 2 TORRES COMPARTEN LA MISMA PIEZA
+
+SELECT 
             c.gdc_numero_ticket,
             c.gdc_fecha,
             gs.gui_nro AS guia_salida_numero,
@@ -330,11 +415,6 @@ class GuiaModel extends Model{
         INNER JOIN guia gs ON d.idguia = gs.idguia
         INNER JOIN detalle_presupuesto_piezas pre ON gs.idpresupuesto = pre.idpresupuesto AND d.idpieza = pre.idpieza
         LEFT JOIN proveedor prov ON d.idproveedor = prov.idproveedor
-        WHERE c.idguia_dev_cab = ?";
+        WHERE c.idguia_dev_cab = ?
 
-        $st = $this->db->query($query, [$idguia_dev_cab]);
-
-        return $st->getResultArray();
-    }
-
-}
+*/
