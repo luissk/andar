@@ -108,3 +108,9 @@ $routes->get('proveedores', 'Proveedor::index');
 $routes->get('listar-proveedores', 'Proveedor::listarProveedores');
 $routes->post('registro-proveedor', 'Proveedor::registrarProveedor');
 $routes->post('eliminar-proveedor', 'Proveedor::eliminarProveedor');
+
+
+$routes->get('reportes-kardex', 'Reporte::index');
+$routes->get('kardex-buscar-pieza', 'Reporte::buscarPiezas');
+$routes->post('kardex-generar', 'Reporte::generarKardex');
+$routes->get('kardex-a-excel', 'Reporte::kardexExcel');

@@ -230,6 +230,23 @@ if(!session('idusuario')){
                                 </li>
                             </ul>
                         </li>
+                        <li class="nav-item menu-open">
+                            <a href="javascript:;" class="nav-link">
+                                <i class="nav-icon fa-solid fa-chart-column"></i>
+                                <p>
+                                    REPORTES
+                                    <i class="nav-arrow fa-solid fa-angle-right"></i>
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview">
+                                <li class="nav-item">
+                                    <a href="<?=base_url('reportes-kardex')?>" class="nav-link ps-4 <?php echo isset($kardexLinkActive) ? 'active': ''?>">
+                                        <i class="nav-icon fa-solid fa-table-list"></i>
+                                        <p>Kardex por Producto</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
                         <li class="nav-item">
                             <a href="<?=base_url('salir')?>" class="nav-link">
                                 <i class="nav-icon fa-solid fa-arrow-right-from-bracket"></i>
