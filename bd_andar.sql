@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 09-12-2026 a las 09:48:30
+-- Tiempo de generación: 13-12-2026 a las 08:15:17
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -20,6 +20,66 @@ SET time_zone = "+00:00";
 --
 -- Base de datos: `bd_andar`
 --
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `ajuste_inventario`
+--
+
+CREATE TABLE `ajuste_inventario` (
+  `idajuste` int(10) UNSIGNED NOT NULL,
+  `idbodega` int(10) UNSIGNED NOT NULL,
+  `aju_fecha` date NOT NULL,
+  `aju_alcance` varchar(10) NOT NULL COMMENT 'ANUAL | CICLICO | SELECTIVO',
+  `aju_modalidad` varchar(12) NOT NULL COMMENT 'PROGRAMADO | INOPINADO',
+  `aju_estado` varchar(10) NOT NULL DEFAULT 'BORRADOR' COMMENT 'BORRADOR | APLICADO | ANULADO',
+  `aju_obs` varchar(255) DEFAULT NULL,
+  `idusuario2` int(10) UNSIGNED NOT NULL COMMENT 'usuario que registro',
+  `aju_fechareg` datetime NOT NULL DEFAULT current_timestamp(),
+  `aju_ip` varchar(45) DEFAULT NULL,
+  `idusuario_apl` int(10) UNSIGNED DEFAULT NULL,
+  `aju_fechaapl` datetime DEFAULT NULL,
+  `idusuario_anu` int(10) UNSIGNED DEFAULT NULL,
+  `aju_fechaanu` datetime DEFAULT NULL,
+  `aju_motivoanu` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+
+--
+-- Volcado de datos para la tabla `ajuste_inventario`
+--
+
+INSERT INTO `ajuste_inventario` (`idajuste`, `idbodega`, `aju_fecha`, `aju_alcance`, `aju_modalidad`, `aju_estado`, `aju_obs`, `idusuario2`, `aju_fechareg`, `aju_ip`, `idusuario_apl`, `aju_fechaapl`, `idusuario_anu`, `aju_fechaanu`, `aju_motivoanu`) VALUES
+(1, 1, '2026-12-10', 'SELECTIVO', 'PROGRAMADO', 'APLICADO', 'PRUEBA 1', 20, '2026-12-10 22:15:20', '::1', 1, '2026-12-10 22:15:49', NULL, NULL, NULL),
+(2, 1, '2026-12-11', 'CICLICO', 'PROGRAMADO', 'APLICADO', 'XXXXXX', 1, '2026-12-11 17:45:55', '::1', 1, '2026-12-11 17:46:59', NULL, NULL, NULL),
+(3, 1, '2026-12-11', 'CICLICO', 'PROGRAMADO', 'ANULADO', 'SADASDASD', 20, '2026-12-11 17:49:33', '::1', 1, '2026-12-11 17:54:28', 1, '2026-12-11 17:54:55', 'INVENTARIO ERRADO POR PARTE DEL OPERADOR');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `ajuste_inventario_detalle`
+--
+
+CREATE TABLE `ajuste_inventario_detalle` (
+  `idajuste_det` int(10) UNSIGNED NOT NULL,
+  `idajuste` int(10) UNSIGNED NOT NULL,
+  `idpieza` int(10) UNSIGNED NOT NULL,
+  `ajd_stock_sistema` int(11) NOT NULL,
+  `ajd_conteo` int(11) NOT NULL,
+  `ajd_diferencia` int(11) NOT NULL,
+  `ajd_estado` varchar(10) NOT NULL COMMENT 'FALTANTE | SOBRANTE | CONFORME',
+  `idmotivo` int(10) UNSIGNED DEFAULT NULL,
+  `ajd_obs` varchar(255) DEFAULT NULL
+) ;
+
+--
+-- Volcado de datos para la tabla `ajuste_inventario_detalle`
+--
+
+INSERT INTO `ajuste_inventario_detalle` (`idajuste_det`, `idajuste`, `idpieza`, `ajd_stock_sistema`, `ajd_conteo`, `ajd_diferencia`, `ajd_estado`, `idmotivo`, `ajd_obs`) VALUES
+(1, 1, 274, 4, 3, -1, 'FALTANTE', 5, 'ES LO QUE HAY ACTUALMENTE'),
+(2, 2, 178, 192, 190, -2, 'FALTANTE', 4, 'ROBADO'),
+(3, 3, 172, 395, 400, 5, 'SOBRANTE', 6, 'XAAAAA');
 
 -- --------------------------------------------------------
 
@@ -315,6 +375,40 @@ CREATE TABLE `auditoria_usuario` (
   `usuario_bd` varchar(100) NOT NULL,
   `fecha_evento` datetime NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+
+--
+-- Volcado de datos para la tabla `auditoria_usuario`
+--
+
+INSERT INTO `auditoria_usuario` (`id_auditoria`, `idusuario`, `accion`, `antes_usu_dni`, `despues_usu_dni`, `antes_usu_nombres`, `despues_usu_nombres`, `antes_usu_apellidos`, `despues_usu_apellidos`, `antes_usu_usuario`, `despues_usu_usuario`, `antes_idtipousuario`, `despues_idtipousuario`, `antes_idusuario2`, `despues_idusuario2`, `usuario_bd`, `fecha_evento`) VALUES
+(1, 20, 'INSERT', NULL, '45487229', NULL, 'Luis', NULL, 'Calderón', NULL, 'lcalderons', NULL, 2, NULL, 1, 'root@localhost', '2026-12-09 23:05:01');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `bodega`
+--
+
+CREATE TABLE `bodega` (
+  `idbodega` int(10) UNSIGNED NOT NULL,
+  `bod_codigo` varchar(20) NOT NULL,
+  `bod_nombre` varchar(50) NOT NULL,
+  `bod_tipo` varchar(10) NOT NULL COMMENT 'FISICA | DERIVADA | INFORME',
+  `bod_manual` tinyint(4) NOT NULL DEFAULT 0 COMMENT '1 = admite movimientos manuales',
+  `bod_orden` tinyint(4) NOT NULL DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+
+--
+-- Volcado de datos para la tabla `bodega`
+--
+
+INSERT INTO `bodega` (`idbodega`, `bod_codigo`, `bod_nombre`, `bod_tipo`, `bod_manual`, `bod_orden`) VALUES
+(1, 'OPERATIVO', 'STOCK OPERATIVO', 'FISICA', 1, 1),
+(2, 'MANTENIMIENTO', 'STOCK EN MANTENIMIENTO', 'FISICA', 1, 2),
+(3, 'RESERVA', 'STOCK EN RESERVA', 'DERIVADA', 0, 3),
+(4, 'OBRA', 'STOCK EN OBRA', 'DERIVADA', 0, 4),
+(5, 'BAJA', 'STOCK PARA BAJA', 'FISICA', 1, 5),
+(6, 'PROVEEDORES', 'STOCK PROVEEDORES', 'INFORME', 0, 6);
 
 -- --------------------------------------------------------
 
@@ -16960,6 +17054,141 @@ INSERT INTO `guia_salida_detalle` (`idguia_salida_det`, `idguia`, `idtorre`, `id
 -- --------------------------------------------------------
 
 --
+-- Estructura de tabla para la tabla `motivo_ajuste`
+--
+
+CREATE TABLE `motivo_ajuste` (
+  `idmotivo` int(10) UNSIGNED NOT NULL,
+  `mot_codigo` varchar(30) NOT NULL,
+  `mot_nombre` varchar(60) NOT NULL,
+  `mot_signo` varchar(10) NOT NULL DEFAULT 'AMBOS' COMMENT 'NEGATIVO | POSITIVO | AMBOS',
+  `mot_sustento` tinyint(4) NOT NULL DEFAULT 0 COMMENT '1 = exige observacion',
+  `mot_estado` tinyint(4) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+
+--
+-- Volcado de datos para la tabla `motivo_ajuste`
+--
+
+INSERT INTO `motivo_ajuste` (`idmotivo`, `mot_codigo`, `mot_nombre`, `mot_signo`, `mot_sustento`, `mot_estado`) VALUES
+(1, 'DIF_CONTEO', 'Diferencia por conteo', 'AMBOS', 0, 1),
+(2, 'ERROR_REGISTRO', 'Error en registro', 'AMBOS', 1, 1),
+(3, 'ERROR_DESPACHO', 'Error de despacho', 'AMBOS', 1, 1),
+(4, 'ROBO', 'Robo', 'NEGATIVO', 1, 1),
+(5, 'REGULARIZACION', 'Regularización inicial', 'AMBOS', 0, 1),
+(6, 'SOBRANTE_DEVOLUCION', 'Sobrante en devolución', 'POSITIVO', 1, 1);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `motivo_traslado`
+--
+
+CREATE TABLE `motivo_traslado` (
+  `idmotivo_tra` int(10) UNSIGNED NOT NULL,
+  `mtr_codigo` varchar(30) NOT NULL,
+  `mtr_nombre` varchar(60) NOT NULL,
+  `mtr_estado` tinyint(4) NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+
+--
+-- Volcado de datos para la tabla `motivo_traslado`
+--
+
+INSERT INTO `motivo_traslado` (`idmotivo_tra`, `mtr_codigo`, `mtr_nombre`, `mtr_estado`) VALUES
+(1, 'CHANCADO', 'Chancado', 1),
+(2, 'ROTO', 'Roto', 1),
+(3, 'DESPINTADO', 'Despintado', 1),
+(4, 'RECUPERADO', 'Recuperado', 1);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `motivo_traslado_ruta`
+--
+
+CREATE TABLE `motivo_traslado_ruta` (
+  `idmotivo_tra` int(10) UNSIGNED NOT NULL,
+  `idbodega_origen` int(10) UNSIGNED NOT NULL,
+  `idbodega_destino` int(10) UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+
+--
+-- Volcado de datos para la tabla `motivo_traslado_ruta`
+--
+
+INSERT INTO `motivo_traslado_ruta` (`idmotivo_tra`, `idbodega_origen`, `idbodega_destino`) VALUES
+(1, 1, 2),
+(1, 1, 5),
+(1, 2, 5),
+(2, 1, 2),
+(2, 1, 5),
+(2, 2, 5),
+(3, 1, 2),
+(3, 1, 5),
+(3, 2, 5),
+(4, 2, 1);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `movimiento_stock`
+--
+
+CREATE TABLE `movimiento_stock` (
+  `idmovimiento` bigint(20) UNSIGNED NOT NULL,
+  `idbodega` int(10) UNSIGNED NOT NULL,
+  `idpieza` int(10) UNSIGNED NOT NULL,
+  `mov_tipo` varchar(20) NOT NULL COMMENT 'COMPRA | TRASLADO | AJUSTE | BAJA',
+  `mov_iddoc` int(10) UNSIGNED NOT NULL COMMENT 'id del documento de origen segun mov_tipo',
+  `mov_cantidad` int(11) NOT NULL COMMENT 'con signo: + entra, - sale',
+  `mov_fecha` datetime NOT NULL,
+  `mov_obs` varchar(255) DEFAULT NULL,
+  `idusuario2` int(10) UNSIGNED NOT NULL,
+  `mov_fechareg` datetime NOT NULL DEFAULT current_timestamp()
+) ;
+
+--
+-- Volcado de datos para la tabla `movimiento_stock`
+--
+
+INSERT INTO `movimiento_stock` (`idmovimiento`, `idbodega`, `idpieza`, `mov_tipo`, `mov_iddoc`, `mov_cantidad`, `mov_fecha`, `mov_obs`, `idusuario2`, `mov_fechareg`) VALUES
+(1, 1, 274, 'AJUSTE', 1, -1, '2026-12-10 22:15:49', 'AJU-000001 Regularización inicial', 1, '2026-12-10 22:15:49'),
+(2, 1, 273, 'TRASLADO', 1, -1, '2026-12-10 22:39:42', 'TRA-000001 Chancado INTERNO', 1, '2026-12-10 22:39:42'),
+(3, 2, 273, 'TRASLADO', 1, 1, '2026-12-10 22:39:42', 'TRA-000001 Chancado INTERNO', 1, '2026-12-10 22:39:42'),
+(4, 2, 273, 'TRASLADO', 2, -1, '2026-12-10 22:44:04', 'TRA-000002 Roto INTERNO', 1, '2026-12-10 22:44:04'),
+(5, 5, 273, 'TRASLADO', 2, 1, '2026-12-10 22:44:04', 'TRA-000002 Roto INTERNO', 1, '2026-12-10 22:44:04'),
+(6, 1, 272, 'TRASLADO', 3, -2, '2026-12-10 22:52:56', 'TRA-000003 Chancado INTERNO', 20, '2026-12-10 22:52:56'),
+(7, 2, 272, 'TRASLADO', 3, 2, '2026-12-10 22:52:56', 'TRA-000003 Chancado INTERNO', 20, '2026-12-10 22:52:56'),
+(8, 2, 272, 'TRASLADO', 4, -1, '2026-12-11 17:27:52', 'TRA-000004 Recuperado INTERNO', 1, '2026-12-11 17:27:52'),
+(9, 1, 272, 'TRASLADO', 4, 1, '2026-12-11 17:27:52', 'TRA-000004 Recuperado INTERNO', 1, '2026-12-11 17:27:52'),
+(10, 1, 178, 'AJUSTE', 2, -2, '2026-12-11 17:46:59', 'AJU-000002 Robo', 1, '2026-12-11 17:46:59'),
+(11, 1, 172, 'AJUSTE', 3, 5, '2026-12-11 17:54:28', 'AJU-000003 Sobrante en devolución', 1, '2026-12-11 17:54:28'),
+(12, 1, 172, 'AJUSTE', 3, -5, '2026-12-11 17:54:55', 'ANULACION AJU-000003: inventario errado por parte del operador', 1, '2026-12-11 17:54:55'),
+(13, 1, 198, 'TRASLADO', 5, -2, '2026-12-11 18:14:13', 'TRA-000005 Chancado INTERNO', 1, '2026-12-11 18:14:13'),
+(14, 2, 198, 'TRASLADO', 5, 2, '2026-12-11 18:14:13', 'TRA-000005 Chancado INTERNO', 1, '2026-12-11 18:14:13'),
+(15, 1, 168, 'TRASLADO', 5, -1, '2026-12-11 18:14:13', 'TRA-000005 Roto INTERNO', 1, '2026-12-11 18:14:13'),
+(16, 2, 168, 'TRASLADO', 5, 1, '2026-12-11 18:14:13', 'TRA-000005 Roto INTERNO', 1, '2026-12-11 18:14:13');
+
+--
+-- Disparadores `movimiento_stock`
+--
+DELIMITER $$
+CREATE TRIGGER `trg_movstock_bd` BEFORE DELETE ON `movimiento_stock` FOR EACH ROW BEGIN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'movimiento_stock no se borra: registre un movimiento de signo contrario';
+END
+$$
+DELIMITER ;
+DELIMITER $$
+CREATE TRIGGER `trg_movstock_bu` BEFORE UPDATE ON `movimiento_stock` FOR EACH ROW BEGIN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'movimiento_stock no se edita: registre un movimiento de signo contrario';
+END
+$$
+DELIMITER ;
+
+-- --------------------------------------------------------
+
+--
 -- Estructura de tabla para la tabla `parametros`
 --
 
@@ -18556,6 +18785,68 @@ INSERT INTO `transportista` (`idtransportista`, `tra_nombres`, `tra_apellidos`, 
 (11, 'CIRO', 'PIMENTEL RODRIGUEZ', '25847706', '999999999', 18, '2026-07-17 17:20:46'),
 (12, 'CAMILO FABRICCIO', 'TORRES SMITH', '72192697', '949252074', 18, '2026-08-03 13:07:41'),
 (13, 'JAHIRO ISAAC', 'HUALPA SANCHEZ', '46367617', '999999999', 18, '2026-08-14 12:13:14');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `traslado`
+--
+
+CREATE TABLE `traslado` (
+  `idtraslado` int(10) UNSIGNED NOT NULL,
+  `tra_fecha` date NOT NULL,
+  `idbodega_origen` int(10) UNSIGNED NOT NULL,
+  `idbodega_destino` int(10) UNSIGNED NOT NULL,
+  `tra_estado` varchar(10) NOT NULL DEFAULT 'REGISTRADO' COMMENT 'REGISTRADO | ANULADO',
+  `tra_obs` varchar(255) DEFAULT NULL,
+  `idusuario2` int(10) UNSIGNED NOT NULL,
+  `tra_fechareg` datetime NOT NULL DEFAULT current_timestamp(),
+  `tra_ip` varchar(45) DEFAULT NULL,
+  `idusuario_anu` int(10) UNSIGNED DEFAULT NULL,
+  `tra_fechaanu` datetime DEFAULT NULL,
+  `tra_motivoanu` varchar(255) DEFAULT NULL
+) ;
+
+--
+-- Volcado de datos para la tabla `traslado`
+--
+
+INSERT INTO `traslado` (`idtraslado`, `tra_fecha`, `idbodega_origen`, `idbodega_destino`, `tra_estado`, `tra_obs`, `idusuario2`, `tra_fechareg`, `tra_ip`, `idusuario_anu`, `tra_fechaanu`, `tra_motivoanu`) VALUES
+(1, '2026-12-10', 1, 2, 'REGISTRADO', 'PARA MANTENIMIENTO', 1, '2026-12-10 22:39:42', '::1', NULL, NULL, NULL),
+(2, '2026-12-10', 2, 5, 'REGISTRADO', 'PARA BAJA', 1, '2026-12-10 22:44:04', '::1', NULL, NULL, NULL),
+(3, '2026-12-10', 1, 2, 'REGISTRADO', 'PARA MANTENIMIENTO', 20, '2026-12-10 22:52:56', '::1', NULL, NULL, NULL),
+(4, '2026-12-11', 2, 1, 'REGISTRADO', 'REGRESAA', 1, '2026-12-11 17:27:52', '::1', NULL, NULL, NULL),
+(5, '2026-12-11', 1, 2, 'REGISTRADO', 'XXXXXX', 1, '2026-12-11 18:14:13', '::1', NULL, NULL, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `traslado_detalle`
+--
+
+CREATE TABLE `traslado_detalle` (
+  `idtraslado_det` int(10) UNSIGNED NOT NULL,
+  `idtraslado` int(10) UNSIGNED NOT NULL,
+  `idpieza` int(10) UNSIGNED NOT NULL,
+  `trd_cantidad` int(11) NOT NULL,
+  `idmotivo_tra` int(10) UNSIGNED NOT NULL,
+  `trd_interno` tinyint(4) NOT NULL DEFAULT 0 COMMENT '1 = referencia INTERNO',
+  `idguia` int(10) UNSIGNED DEFAULT NULL,
+  `trd_guia_nro` varchar(20) DEFAULT NULL,
+  `trd_obs` varchar(255) DEFAULT NULL
+) ;
+
+--
+-- Volcado de datos para la tabla `traslado_detalle`
+--
+
+INSERT INTO `traslado_detalle` (`idtraslado_det`, `idtraslado`, `idpieza`, `trd_cantidad`, `idmotivo_tra`, `trd_interno`, `idguia`, `trd_guia_nro`, `trd_obs`) VALUES
+(1, 1, 273, 1, 1, 1, NULL, NULL, 'PARA REPARAR'),
+(2, 2, 273, 1, 2, 1, NULL, NULL, 'SE DA DE BAJA'),
+(3, 3, 272, 2, 1, 1, NULL, NULL, 'XXXXXX'),
+(4, 4, 272, 1, 4, 1, NULL, NULL, 'REGRESA 1 AOPERATIVO'),
+(5, 5, 198, 2, 1, 1, NULL, NULL, 'AAAAA'),
+(6, 5, 168, 1, 2, 1, NULL, NULL, 'BBBBB');
 
 -- --------------------------------------------------------
 
@@ -20693,7 +20984,8 @@ INSERT INTO `usuario` (`idusuario`, `usu_dni`, `usu_nombres`, `usu_apellidos`, `
 (1, '25836457', 'Alland', 'Ortega Reyna', 'alan_or', '$2a$12$YmtIBS/VsxVywSQHV4A2.uFU8VcIdeY.pJDE0ZjKocqkKMwFw/Hka', '2025-01-25 21:50:43', 1, 1),
 (17, '52637383', 'Ethel', 'Piscoya', 'episcoya', '$2a$12$YmtIBS/VsxVywSQHV4A2.uFU8VcIdeY.pJDE0ZjKocqkKMwFw/Hka', '2025-03-30 22:58:04', 2, 1),
 (18, '10867105', 'Rosario', 'Heredia', 'rheredia', '$2a$12$YmtIBS/VsxVywSQHV4A2.uuvwrZpTMXuW0a73suixwUC.O37JPA1y', '2025-05-02 00:59:23', 1, 1),
-(19, '04810188', 'Scarlet', 'Alcalá', 'salcala', '$2a$12$YmtIBS/VsxVywSQHV4A2.uNYT2lyR4KCA7Vzg9A6r5cbL6xOxy7Z6', '2026-08-29 13:30:44', 1, 18);
+(19, '04810188', 'Scarlet', 'Alcalá', 'salcala', '$2a$12$YmtIBS/VsxVywSQHV4A2.uNYT2lyR4KCA7Vzg9A6r5cbL6xOxy7Z6', '2026-08-29 13:30:44', 1, 18),
+(20, '45487229', 'Luis', 'Calderón', 'lcalderons', '$2a$12$YmtIBS/VsxVywSQHV4A2.uFU8VcIdeY.pJDE0ZjKocqkKMwFw/Hka', '2026-12-09 23:05:01', 2, 1);
 
 --
 -- Disparadores `usuario`
@@ -20771,6 +21063,24 @@ DELIMITER ;
 --
 
 --
+-- Indices de la tabla `ajuste_inventario`
+--
+ALTER TABLE `ajuste_inventario`
+  ADD PRIMARY KEY (`idajuste`),
+  ADD KEY `idx_aju_fecha` (`aju_fecha`),
+  ADD KEY `idx_aju_estado` (`aju_estado`),
+  ADD KEY `idx_aju_bodega` (`idbodega`);
+
+--
+-- Indices de la tabla `ajuste_inventario_detalle`
+--
+ALTER TABLE `ajuste_inventario_detalle`
+  ADD PRIMARY KEY (`idajuste_det`),
+  ADD UNIQUE KEY `uq_ajd_ajuste_pieza` (`idajuste`,`idpieza`),
+  ADD KEY `idx_ajd_pieza` (`idpieza`),
+  ADD KEY `idx_ajd_motivo` (`idmotivo`);
+
+--
 -- Indices de la tabla `auditoria_pieza`
 --
 ALTER TABLE `auditoria_pieza`
@@ -20785,6 +21095,13 @@ ALTER TABLE `auditoria_usuario`
   ADD PRIMARY KEY (`id_auditoria`),
   ADD KEY `idx_idusuario` (`idusuario`),
   ADD KEY `idx_fecha_evento` (`fecha_evento`);
+
+--
+-- Indices de la tabla `bodega`
+--
+ALTER TABLE `bodega`
+  ADD PRIMARY KEY (`idbodega`),
+  ADD UNIQUE KEY `uq_bodega_codigo` (`bod_codigo`);
 
 --
 -- Indices de la tabla `cliente`
@@ -20862,6 +21179,38 @@ ALTER TABLE `guia_salida_detalle`
   ADD KEY `idx_salida_torre` (`idtorre`);
 
 --
+-- Indices de la tabla `motivo_ajuste`
+--
+ALTER TABLE `motivo_ajuste`
+  ADD PRIMARY KEY (`idmotivo`),
+  ADD UNIQUE KEY `uq_motivo_codigo` (`mot_codigo`);
+
+--
+-- Indices de la tabla `motivo_traslado`
+--
+ALTER TABLE `motivo_traslado`
+  ADD PRIMARY KEY (`idmotivo_tra`),
+  ADD UNIQUE KEY `uq_mtr_codigo` (`mtr_codigo`);
+
+--
+-- Indices de la tabla `motivo_traslado_ruta`
+--
+ALTER TABLE `motivo_traslado_ruta`
+  ADD PRIMARY KEY (`idmotivo_tra`,`idbodega_origen`,`idbodega_destino`),
+  ADD KEY `fk_mtrr_origen` (`idbodega_origen`),
+  ADD KEY `fk_mtrr_destino` (`idbodega_destino`);
+
+--
+-- Indices de la tabla `movimiento_stock`
+--
+ALTER TABLE `movimiento_stock`
+  ADD PRIMARY KEY (`idmovimiento`),
+  ADD KEY `idx_mov_pieza_bodega` (`idpieza`,`idbodega`),
+  ADD KEY `idx_mov_doc` (`mov_tipo`,`mov_iddoc`),
+  ADD KEY `idx_mov_fecha` (`mov_fecha`),
+  ADD KEY `fk_mov_bodega` (`idbodega`);
+
+--
 -- Indices de la tabla `parametros`
 --
 ALTER TABLE `parametros`
@@ -20929,6 +21278,26 @@ ALTER TABLE `transportista`
   ADD PRIMARY KEY (`idtransportista`);
 
 --
+-- Indices de la tabla `traslado`
+--
+ALTER TABLE `traslado`
+  ADD PRIMARY KEY (`idtraslado`),
+  ADD KEY `idx_tra_fecha` (`tra_fecha`),
+  ADD KEY `idx_tra_estado` (`tra_estado`),
+  ADD KEY `idx_tra_origen` (`idbodega_origen`),
+  ADD KEY `idx_tra_destino` (`idbodega_destino`);
+
+--
+-- Indices de la tabla `traslado_detalle`
+--
+ALTER TABLE `traslado_detalle`
+  ADD PRIMARY KEY (`idtraslado_det`),
+  ADD UNIQUE KEY `uq_trd_traslado_pieza` (`idtraslado`,`idpieza`),
+  ADD KEY `idx_trd_pieza` (`idpieza`),
+  ADD KEY `idx_trd_motivo` (`idmotivo_tra`),
+  ADD KEY `idx_trd_guia` (`idguia`);
+
+--
 -- Indices de la tabla `ubigeo`
 --
 ALTER TABLE `ubigeo`
@@ -20946,6 +21315,18 @@ ALTER TABLE `usuario`
 --
 
 --
+-- AUTO_INCREMENT de la tabla `ajuste_inventario`
+--
+ALTER TABLE `ajuste_inventario`
+  MODIFY `idajuste` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- AUTO_INCREMENT de la tabla `ajuste_inventario_detalle`
+--
+ALTER TABLE `ajuste_inventario_detalle`
+  MODIFY `idajuste_det` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT de la tabla `auditoria_pieza`
 --
 ALTER TABLE `auditoria_pieza`
@@ -20955,7 +21336,13 @@ ALTER TABLE `auditoria_pieza`
 -- AUTO_INCREMENT de la tabla `auditoria_usuario`
 --
 ALTER TABLE `auditoria_usuario`
-  MODIFY `id_auditoria` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_auditoria` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT de la tabla `bodega`
+--
+ALTER TABLE `bodega`
+  MODIFY `idbodega` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de la tabla `cliente`
@@ -20998,6 +21385,24 @@ ALTER TABLE `guia_devolucion_detalle`
 --
 ALTER TABLE `guia_salida_detalle`
   MODIFY `idguia_salida_det` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1712;
+
+--
+-- AUTO_INCREMENT de la tabla `motivo_ajuste`
+--
+ALTER TABLE `motivo_ajuste`
+  MODIFY `idmotivo` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT de la tabla `motivo_traslado`
+--
+ALTER TABLE `motivo_traslado`
+  MODIFY `idmotivo_tra` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT de la tabla `movimiento_stock`
+--
+ALTER TABLE `movimiento_stock`
+  MODIFY `idmovimiento` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `parametros`
@@ -21060,14 +21465,40 @@ ALTER TABLE `transportista`
   MODIFY `idtransportista` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
+-- AUTO_INCREMENT de la tabla `traslado`
+--
+ALTER TABLE `traslado`
+  MODIFY `idtraslado` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `traslado_detalle`
+--
+ALTER TABLE `traslado_detalle`
+  MODIFY `idtraslado_det` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT de la tabla `usuario`
 --
 ALTER TABLE `usuario`
-  MODIFY `idusuario` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+  MODIFY `idusuario` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=21;
 
 --
 -- Restricciones para tablas volcadas
 --
+
+--
+-- Filtros para la tabla `ajuste_inventario`
+--
+ALTER TABLE `ajuste_inventario`
+  ADD CONSTRAINT `fk_aju_bodega` FOREIGN KEY (`idbodega`) REFERENCES `bodega` (`idbodega`);
+
+--
+-- Filtros para la tabla `ajuste_inventario_detalle`
+--
+ALTER TABLE `ajuste_inventario_detalle`
+  ADD CONSTRAINT `fk_ajd_ajuste` FOREIGN KEY (`idajuste`) REFERENCES `ajuste_inventario` (`idajuste`),
+  ADD CONSTRAINT `fk_ajd_motivo` FOREIGN KEY (`idmotivo`) REFERENCES `motivo_ajuste` (`idmotivo`),
+  ADD CONSTRAINT `fk_ajd_pieza` FOREIGN KEY (`idpieza`) REFERENCES `pieza` (`idpieza`) ON UPDATE CASCADE;
 
 --
 -- Filtros para la tabla `detalle_factura`
@@ -21113,11 +21544,41 @@ ALTER TABLE `guia_salida_detalle`
   ADD CONSTRAINT `fk_salida_det_pieza` FOREIGN KEY (`idpieza`) REFERENCES `pieza` (`idpieza`) ON UPDATE CASCADE;
 
 --
+-- Filtros para la tabla `motivo_traslado_ruta`
+--
+ALTER TABLE `motivo_traslado_ruta`
+  ADD CONSTRAINT `fk_mtrr_destino` FOREIGN KEY (`idbodega_destino`) REFERENCES `bodega` (`idbodega`),
+  ADD CONSTRAINT `fk_mtrr_motivo` FOREIGN KEY (`idmotivo_tra`) REFERENCES `motivo_traslado` (`idmotivo_tra`),
+  ADD CONSTRAINT `fk_mtrr_origen` FOREIGN KEY (`idbodega_origen`) REFERENCES `bodega` (`idbodega`);
+
+--
+-- Filtros para la tabla `movimiento_stock`
+--
+ALTER TABLE `movimiento_stock`
+  ADD CONSTRAINT `fk_mov_bodega` FOREIGN KEY (`idbodega`) REFERENCES `bodega` (`idbodega`),
+  ADD CONSTRAINT `fk_mov_pieza` FOREIGN KEY (`idpieza`) REFERENCES `pieza` (`idpieza`) ON UPDATE CASCADE;
+
+--
 -- Filtros para la tabla `presupuesto`
 --
 ALTER TABLE `presupuesto`
   ADD CONSTRAINT `fk_presupuesto_cliente1` FOREIGN KEY (`idcliente`) REFERENCES `cliente` (`idcliente`) ON DELETE NO ACTION ON UPDATE NO ACTION,
   ADD CONSTRAINT `fk_presupuesto_usuario1` FOREIGN KEY (`idusuario2`) REFERENCES `usuario` (`idusuario`) ON DELETE NO ACTION ON UPDATE NO ACTION;
+
+--
+-- Filtros para la tabla `traslado`
+--
+ALTER TABLE `traslado`
+  ADD CONSTRAINT `fk_tra_destino` FOREIGN KEY (`idbodega_destino`) REFERENCES `bodega` (`idbodega`),
+  ADD CONSTRAINT `fk_tra_origen` FOREIGN KEY (`idbodega_origen`) REFERENCES `bodega` (`idbodega`);
+
+--
+-- Filtros para la tabla `traslado_detalle`
+--
+ALTER TABLE `traslado_detalle`
+  ADD CONSTRAINT `fk_trd_motivo` FOREIGN KEY (`idmotivo_tra`) REFERENCES `motivo_traslado` (`idmotivo_tra`),
+  ADD CONSTRAINT `fk_trd_pieza` FOREIGN KEY (`idpieza`) REFERENCES `pieza` (`idpieza`) ON UPDATE CASCADE,
+  ADD CONSTRAINT `fk_trd_traslado` FOREIGN KEY (`idtraslado`) REFERENCES `traslado` (`idtraslado`);
 
 --
 -- Filtros para la tabla `usuario`

@@ -244,6 +244,8 @@ class Guia extends BaseController
             $db = \Config\Database::connect();
             $db->transStart();
 
+            $guia_ok = false;//solo es true si se edito una guia en estado 2 o se creo una nueva desde un presupuesto valido
+
             if( $idguia != '' && $guia = $this->modeloGuia->getGuia($idguia, [2]) ){
                 $nroGuia_bd = $guia['gui_nro'];
                 if( $nroGuia != $nroGuia_bd ){
@@ -263,6 +265,7 @@ class Guia extends BaseController
                 $db->query($sql_update, [$fechatrasl,$motivo,$desc_trasl,$ubigeop,$direccionp,$ubigeoll,$direccionll,$placa,$transportista,$opt,2,$nroGuia,$clienterecoge,$idguia]);
 
                 $db->query("DELETE FROM guia_salida_detalle WHERE idguia = ?", [$idguia]);
+                $guia_ok = true;
 
                 /* if( $this->modeloGuia->modificarGuia($idguia,$fechatrasl,$motivo,$desc_trasl,$ubigeop,$direccionp,$ubigeoll,$direccionll,$placa,$transportista,$opt,2,$nroGuia,$clienterecoge) ){
                     echo '<script>
@@ -314,7 +317,41 @@ class Guia extends BaseController
                     } */
 
                     $this->modeloPresupuesto->modificaStatusPre($idpre, 2);
+                    $guia_ok = true;
 
+                }
+            }
+
+            // VALIDACIONES DE SERVIDOR (el JS no es suficiente: se puede manipular o quedar desactualizado)
+            if( !$guia_ok ){
+                $db->transRollback();
+                echo '<script>Swal.fire({title: "No se pudo procesar la guía", text: "La guía o el presupuesto no están en un estado válido.", icon: "error"});</script>';
+                return;
+            }
+
+            // Stock propio suficiente. Si se edita una guía, sus cantidades anteriores ya fueron liberadas arriba (DELETE),
+            // por eso el stock leído aquí es el disponible real para esta guía.
+            $idsValidar = [];
+            foreach ($piezas as $idpieza => $datos) {
+                $idsValidar[] = intval($idpieza);
+            }
+            $stockValidar = [];
+            foreach ($this->modeloPieza->listarStockDePiezas($idsValidar) as $sv) {
+                $stockValidar[intval($sv['idpieza'])] = intval($sv['stock_actual_real']);
+            }
+            foreach ($piezas as $idpieza => $datos) {
+                $cant_validar = isset($datos['propio']) ? intval($datos['propio']) : 0;
+                $stock_disp   = isset($stockValidar[intval($idpieza)]) ? $stockValidar[intval($idpieza)] : 0;
+
+                if ($cant_validar > $stock_disp) {
+                    $db->transRollback();
+
+                    $pieza_val = $this->modeloPieza->getPieza($idpieza);
+                    $cod_val   = $pieza_val ? $pieza_val['pie_codigo'] : $idpieza;
+                    $msj_val   = "Stock insuficiente de la pieza $cod_val: se pidieron $cant_validar y hay $stock_disp disponibles. Actualice la pantalla e intente de nuevo.";
+
+                    echo '<script>Swal.fire({title: "Stock insuficiente", text: ' . json_encode($msj_val) . ', icon: "error"});</script>';
+                    return;
                 }
             }
 
@@ -764,8 +801,21 @@ class Guia extends BaseController
 
 
 
+    //PENDIENTE EN OBRA de una pieza para una guia (enviado - devuelto), por origen y proveedor
+    private function pendienteEnObra($db, $idguia, $idpieza, $origen, $idproveedor = null){
+        $sql = "select
+            IFNULL((select sum(cantidad_enviada) from guia_salida_detalle where idguia=? and idpieza=? and dp_origen=? and IFNULL(idproveedor,0)=?),0)
+            - IFNULL((select sum(cantidad_devuelta) from guia_devolucion_detalle where idguia=? and idpieza=? and dp_origen=? and IFNULL(idproveedor,0)=?),0) as pendiente";
+
+        $idprov = intval($idproveedor);
+
+        return intval($db->query($sql, [$idguia, $idpieza, $origen, $idprov, $idguia, $idpieza, $origen, $idprov])->getRow()->pendiente);
+    }
+
     public function guardar_devolucion()
     {
+        if( !$this->request->isAJAX() || !session('idusuario') ) exit();
+
         // 1. Capturamos los datos clave de la vista
         $idguia           = $this->request->getPost('idguia'); 
         $idpresupuesto    = $this->request->getPost('idpresupuesto');
@@ -777,6 +827,14 @@ class Guia extends BaseController
             echo '<script>Swal.fire("Error", "No se recibieron datos válidos para procesar.", "error");</script>';
             return;
         }
+
+        // Validacion de servidor: la guia debe existir y admitir devoluciones (estados 2 y 3)
+        $guia_dev = $this->modeloGuia->getGuia($idguia, [2,3]);
+        if( !$guia_dev ){
+            echo '<script>Swal.fire("Error", "La guía no existe o no admite devoluciones.", "error");</script>';
+            return;
+        }
+        $idpresupuesto = $guia_dev['idpresupuesto'];//no confiar en el id de presupuesto que llega del formulario
 
         // Preparar la fecha final uniendo la del calendario con la hora actual del servidor
         if (empty($fecha_form)) {
@@ -833,6 +891,11 @@ class Guia extends BaseController
                 $obs_propia  = isset($datos['propio_observacion']) ? trim($datos['propio_observacion']) : null;
 
                 if ($cant_propia > 0) {
+                    $pend_propio = $this->pendienteEnObra($db, $idguia, $idpieza, 'propio');
+                    if ($cant_propia > $pend_propio) {
+                        throw new \Exception("Devolución mayor a lo pendiente en obra (pieza ID $idpieza): se intentó devolver $cant_propia y solo hay $pend_propio pendientes.");
+                    }
+
                     // Modificado para incluir el idguia_dev_cab y gdd_observacion usando parámetros '?'
                     $sql_ins_propio = "INSERT INTO guia_devolucion_detalle (
                         idguia_dev_cab, idguia, idtorre, idpieza, cantidad_devuelta, dp_origen, idproveedor, gdd_observacion
@@ -849,6 +912,11 @@ class Guia extends BaseController
                         $obs_externa   = isset($alquiler['observacion']) ? trim($alquiler['observacion']) : null;
 
                         if ($cant_alquiler > 0) {
+                            $pend_ext = $this->pendienteEnObra($db, $idguia, $idpieza, 'externo', $id_prov);
+                            if ($cant_alquiler > $pend_ext) {
+                                throw new \Exception("Devolución externa mayor a lo pendiente en obra (pieza ID $idpieza): se intentó devolver $cant_alquiler y solo hay $pend_ext pendientes.");
+                            }
+
                             // Modificado para incluir el idguia_dev_cab y gdd_observacion usando parámetros '?'
                             $sql_ins_externo = "INSERT INTO guia_devolucion_detalle (
                                 idguia_dev_cab, idguia, idtorre, idpieza, cantidad_devuelta, dp_origen, idproveedor, gdd_observacion
@@ -923,6 +991,8 @@ class Guia extends BaseController
 
     public function eliminar_devolucion_item()
     {
+        if( !$this->request->isAJAX() || !session('idusuario') ) exit();
+
         // 1. Capturamos los parámetros que envía el script de la vista
         $idguia_dev_det = $this->request->getPost('idguia_dev_det');
         $idguia         = $this->request->getPost('idguia');
@@ -939,8 +1009,12 @@ class Guia extends BaseController
             $db->transStart();
 
             // 2. AUDITORÍA PRE-ELIMINACIÓN: Buscamos a qué cabecera pertenece este ítem antes de borrarlo
-            $sql_buscar_cab = "SELECT idguia_dev_cab FROM guia_devolucion_detalle WHERE idguia_dev_det = ? LIMIT 1";
+            $sql_buscar_cab = "SELECT idguia_dev_cab, idguia FROM guia_devolucion_detalle WHERE idguia_dev_det = ? LIMIT 1";
             $fila_det = $db->query($sql_buscar_cab, [$idguia_dev_det])->getRow();
+
+            if (!empty($fila_det) && intval($fila_det->idguia) !== intval($idguia)) {
+                throw new \Exception("El registro de devolución no pertenece a la guía indicada.");
+            }
 
             if (!empty($fila_det)) {
                 $idguia_dev_cab = $fila_det->idguia_dev_cab;

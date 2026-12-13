@@ -77,39 +77,90 @@ class PiezaModel extends Model{
         return $st->getRowArray();
     }
 
+    //ID de la bodega OPERATIVO (tabla bodega)
+    const BODEGA_OPERATIVO     = 1;
+    const BODEGA_MANTENIMIENTO = 2;
+    const BODEGA_BAJA          = 5;
+
+    /* ==================================================================================
+       UNICA FUENTE DE VERDAD DEL STOCK
+       Todas las consultas de stock deben usar estas expresiones. Si la regla de stock
+       cambia, se cambia SOLO aqui.
+       $alias = alias de la tabla pieza en la consulta que la usa.
+
+       Stock actual (Operativo) = pie_cant (stock inicial)
+                                  - (salidas propio - devoluciones propio)   [solo guias en estado 2 y 3]
+                                  + movimientos manuales de Operativo        [movimiento_stock]
+       ================================================================================== */
+    public function sqlStock($alias = 'p'){
+        $op = self::BODEGA_OPERATIVO;
+
+        $salidasPropio = "IFNULL((SELECT SUM(gsd.cantidad_enviada) FROM guia_salida_detalle gsd INNER JOIN guia g ON g.idguia=gsd.idguia WHERE gsd.idpieza=$alias.idpieza AND gsd.dp_origen='propio' AND g.gui_status IN (2,3)),0)";
+        $devueltoPropio = "IFNULL((SELECT SUM(gdd.cantidad_devuelta) FROM guia_devolucion_detalle gdd INNER JOIN guia g ON g.idguia=gdd.idguia WHERE gdd.idpieza=$alias.idpieza AND gdd.dp_origen='propio' AND g.gui_status IN (2,3)),0)";
+        $salidasExterno = "IFNULL((SELECT SUM(gsd.cantidad_enviada) FROM guia_salida_detalle gsd INNER JOIN guia g ON g.idguia=gsd.idguia WHERE gsd.idpieza=$alias.idpieza AND gsd.dp_origen='externo' AND g.gui_status IN (2,3)),0)";
+        $devueltoExterno = "IFNULL((SELECT SUM(gdd.cantidad_devuelta) FROM guia_devolucion_detalle gdd INNER JOIN guia g ON g.idguia=gdd.idguia WHERE gdd.idpieza=$alias.idpieza AND gdd.dp_origen='externo' AND g.gui_status IN (2,3)),0)";
+        $manual = "IFNULL((SELECT SUM(ms.mov_cantidad) FROM movimiento_stock ms WHERE ms.idpieza=$alias.idpieza AND ms.idbodega=$op),0)";
+
+        return [
+            'en_obra' => "($salidasPropio - $devueltoPropio)",   //propio que esta en obra
+            'externo' => "($salidasExterno - $devueltoExterno)", //de proveedores, en obra
+            'manual'  => "($manual)",                            //compras, traslados, ajustes, bajas en Operativo
+            'actual'  => "($alias.pie_cant - ($salidasPropio - $devueltoPropio) + $manual)",
+        ];
+    }
+
+    //STOCK DE UNA BODEGA POR PIEZA: devuelve [idpieza, stock]
+    //Operativo usa la formula completa (guias + movimientos). Mantenimiento y Baja solo tienen movimientos manuales.
+    public function listarStockBodega($idsPiezas = [], $idbodega = 1){
+        if( empty($idsPiezas) ) return [];
+
+        if( (int)$idbodega === self::BODEGA_OPERATIVO ){
+            $res = [];
+            foreach( $this->listarStockDePiezas($idsPiezas) as $r ){
+                $res[] = ['idpieza' => $r['idpieza'], 'stock' => (int)$r['stock_actual_real']];
+            }
+            return $res;
+        }
+
+        $query = "SELECT p.idpieza, IFNULL(SUM(ms.mov_cantidad),0) AS stock
+                  FROM pieza p
+                  LEFT JOIN movimiento_stock ms ON ms.idpieza = p.idpieza AND ms.idbodega = ?
+                  WHERE p.idpieza IN ?
+                  GROUP BY p.idpieza";
+
+        $st = $this->db->query($query, [(int)$idbodega, $idsPiezas]);
+
+        return $st->getResultArray();
+    }
+
+    //VERIFICAR SI LA PIEZA YA TIENE MOVIMIENTOS (guias, devoluciones o movimientos manuales)
+    public function verificarPiezaTieneMovimientos($idpieza){
+        $query = "select (
+            (select count(*) from guia_salida_detalle where idpieza=?) +
+            (select count(*) from guia_devolucion_detalle where idpieza=?) +
+            (select count(*) from movimiento_stock where idpieza=?)
+        ) as total";
+
+        $st = $this->db->query($query, [$idpieza, $idpieza, $idpieza]);
+
+        return intval($st->getRow()->total) > 0;
+    }
+
     public function listarStockDePiezas($idsPiezas = []) {
         // Si por alguna razón el array llega vacío, evitamos lanzar un error de sintaxis en el IN de SQL
         if (empty($idsPiezas)) {
             return [];
         }
 
-        $query = "SELECT 
+        $s = $this->sqlStock('p');
+
+        $query = "SELECT
                         p.idpieza,
                         p.pie_cant AS stock_inicial,
-                        
-                        -- 1. STOCK ALQUILADO: Lo que realmente está afuera en obra hoy (Salidas - Devoluciones)
-                        (
-                            IFNULL((SELECT SUM(gsd.cantidad_enviada) 
-                                    FROM guia_salida_detalle gsd 
-                                    WHERE gsd.idpieza = p.idpieza AND gsd.dp_origen = 'propio'), 0) 
-                            - 
-                            IFNULL((SELECT SUM(gdd.cantidad_devuelta) 
-                                    FROM guia_devolucion_detalle gdd 
-                                    WHERE gdd.idpieza = p.idpieza AND gdd.dp_origen = 'propio'), 0)
-                        ) AS stock_alquilado,
-
-                        -- 2. STOCK ACTUAL REAL: El físico disponible en tu almacén en este microsegundo
-                        (p.pie_cant - (
-                            IFNULL((SELECT SUM(gsd.cantidad_enviada) 
-                                    FROM guia_salida_detalle gsd 
-                                    WHERE gsd.idpieza = p.idpieza AND gsd.dp_origen = 'propio'), 0) 
-                            - 
-                            IFNULL((SELECT SUM(gdd.cantidad_devuelta) 
-                                    FROM guia_devolucion_detalle gdd 
-                                    WHERE gdd.idpieza = p.idpieza AND gdd.dp_origen = 'propio'), 0)
-                        )) AS stock_actual_real
-
-                    FROM pieza p 
+                        {$s['en_obra']} AS stock_alquilado,
+                        {$s['manual']} AS stock_manual,
+                        {$s['actual']} AS stock_actual_real
+                    FROM pieza p
                     WHERE p.idpieza IN ?";
 
         // Se ejecuta pasando el array limpio con tu estructura original
@@ -119,6 +170,8 @@ class PiezaModel extends Model{
 
     public function getPiezasAjax($cri = ''){
         $sql = $cri != '' ? " and p.pie_desc LIKE '%" . $this->db->escapeLikeString($cri) . "%' " : '';
+        $s = $this->sqlStock('p');
+
         $query = "SELECT 
             p.idpieza,
             p.pie_codigo,
@@ -133,38 +186,9 @@ class PiezaModel extends Model{
             p.pie_correlativo, p.pie_producto, p.pie_caract, p.pie_medida, p.pie_tipocorrelativo, p.pie_codproveedor,
             p.pie_fechaupd,usu.usu_usuario as creador, usu2.usu_usuario as modificador,
             
-            -- 1. EN OBRA (PROPIO): Tu material físico que está fuera del almacén actualmente
-            (
-                IFNULL((SELECT SUM(gsd.cantidad_enviada) 
-                        FROM guia_salida_detalle gsd 
-                        WHERE gsd.idpieza = p.idpieza AND gsd.dp_origen = 'propio'), 0) 
-                - 
-                IFNULL((SELECT SUM(gdd.cantidad_devuelta) 
-                        FROM guia_devolucion_detalle gdd 
-                        WHERE gdd.idpieza = p.idpieza AND gdd.dp_origen = 'propio'), 0)
-            ) AS stock_en_obra,
-
-            -- 2. ALQUILADO A TERCEROS (EXTERNO): Lo que traes de proveedores externos para cubrir faltantes
-            (
-                IFNULL((SELECT SUM(gsd.cantidad_enviada) 
-                        FROM guia_salida_detalle gsd 
-                        WHERE gsd.idpieza = p.idpieza AND gsd.dp_origen = 'externo'), 0) 
-                - 
-                IFNULL((SELECT SUM(gdd.cantidad_devuelta) 
-                        FROM guia_devolucion_detalle gdd 
-                        WHERE gdd.idpieza = p.idpieza AND gdd.dp_origen = 'externo'), 0)
-            ) AS stock_alquilado_externo,
-
-            -- 3. STOCK ACTUAL REAL: Tu inventario físico disponible en patio (Stock Inicial - Lo que está en obra)
-            (p.pie_cant - (
-                IFNULL((SELECT SUM(gsd.cantidad_enviada) 
-                        FROM guia_salida_detalle gsd 
-                        WHERE gsd.idpieza = p.idpieza AND gsd.dp_origen = 'propio'), 0) 
-                - 
-                IFNULL((SELECT SUM(gdd.cantidad_devuelta) 
-                        FROM guia_devolucion_detalle gdd 
-                        WHERE gdd.idpieza = p.idpieza AND gdd.dp_origen = 'propio'), 0)
-            )) AS stock_actual_real
+            {$s['en_obra']} AS stock_en_obra,
+            {$s['externo']} AS stock_alquilado_externo,
+            {$s['actual']} AS stock_actual_real
 
         FROM pieza p 
         inner join usuario usu on p.idusuario2=usu.idusuario 
@@ -177,6 +201,7 @@ class PiezaModel extends Model{
         return $st->getResultArray();
     }
 
+    //OBSOLETO: usa calcularStock() sobre presupuesto.pre_piezas (logica antigua). No usar: el stock vigente es sqlStock().
     public function getPiezas($desde, $hasta, $cri = '', $campo = 'pie_desc', $order = 'ASC'){//MODIFICAR MAS ADELANTE
         $sql = $cri != '' ? " and (pie_codigo LIKE '%" . $this->db->escapeLikeString($cri) . "%' or pie_desc LIKE '%" . $this->db->escapeLikeString($cri) . "%') " : '';
 

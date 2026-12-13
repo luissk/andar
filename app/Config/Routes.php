@@ -114,3 +114,41 @@ $routes->get('reportes-kardex', 'Reporte::index');
 $routes->get('kardex-buscar-pieza', 'Reporte::buscarPiezas');
 $routes->post('kardex-generar', 'Reporte::generarKardex');
 $routes->get('kardex-a-excel', 'Reporte::kardexExcel');
+
+
+$routes->get('ajustes', 'Ajuste::index');
+$routes->post('listar-ajustes', 'Ajuste::listarAjustes');
+$routes->get('nuevo-ajuste', 'Ajuste::nuevoAjuste');
+$routes->get('editar-ajuste-(:num)', 'Ajuste::nuevoAjuste/$1');
+$routes->get('ver-ajuste-(:num)', 'Ajuste::nuevoAjuste/$1');
+$routes->get('ajuste-buscar-pieza', 'Ajuste::buscarPiezas');
+$routes->post('ajuste-todas-piezas', 'Ajuste::todasPiezas');
+$routes->post('registro-ajuste', 'Ajuste::registrarAjuste');
+$routes->post('aplicar-ajuste', 'Ajuste::aplicarAjuste');
+$routes->post('anular-ajuste', 'Ajuste::anularAjuste');
+$routes->get('ajustes-a-excel', 'Ajuste::ajustesExcel');
+
+
+$routes->get('traslados', 'Traslado::index');
+$routes->post('listar-traslados', 'Traslado::listarTraslados');
+$routes->get('nuevo-traslado', 'Traslado::nuevoTraslado');
+$routes->get('ver-traslado-(:num)', 'Traslado::nuevoTraslado/$1');
+$routes->get('traslado-buscar-pieza', 'Traslado::buscarPiezas');
+$routes->get('traslado-buscar-guia', 'Traslado::buscarGuias');
+$routes->post('registro-traslado', 'Traslado::registrarTraslado');
+$routes->post('anular-traslado', 'Traslado::anularTraslado');
+ 
+$routes->get('stock-bodegas', 'Traslado::stockBodegas');
+$routes->post('listar-stock-bodegas', 'Traslado::listarStockBodegas');
+$routes->get('stock-bodegas-a-excel', 'Traslado::stockBodegasExcel');
+
+
+$routes->get('reportes-traslados', 'Reporte::trasladosReporte');
+$routes->post('traslados-reporte-generar', 'Reporte::generarTrasladosReporte');
+$routes->get('traslados-reporte-excel', 'Reporte::trasladosReporteExcel');
+$routes->get('traslados-reporte-pdf', 'Reporte::trasladosReportePdf');
+
+
+$routes->get('reportes-leadtime', 'Reporte::leadTime');
+$routes->post('leadtime-generar', 'Reporte::generarLeadTime');
+$routes->get('leadtime-a-excel', 'Reporte::leadTimeExcel');

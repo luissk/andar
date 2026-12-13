@@ -228,6 +228,18 @@ if(!session('idusuario')){
                                         <p>Devolución</p>
                                     </a>
                                 </li>
+                                <li class="nav-item">
+                                    <a href="<?=base_url('ajustes')?>" class="nav-link ps-4 <?php echo isset($ajusteLinkActive) ? 'active': ''?>">
+                                        <i class="nav-icon fa-solid fa-scale-balanced"></i>
+                                        <p>Ajuste de Inventario</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="<?=base_url('traslados')?>" class="nav-link ps-4 <?php echo isset($trasladoLinkActive) ? 'active': ''?>">
+                                        <i class="nav-icon fa-solid fa-right-left"></i>
+                                        <p>Traslados Internos</p>
+                                    </a>
+                                </li>
                             </ul>
                         </li>
                         <li class="nav-item menu-open">
@@ -245,6 +257,24 @@ if(!session('idusuario')){
                                         <p>Kardex por Producto</p>
                                     </a>
                                 </li>
+                                <li class="nav-item">
+                                    <a href="<?=base_url('stock-bodegas')?>" class="nav-link ps-4 <?php echo isset($stockLinkActive) ? 'active': ''?>">
+                                        <i class="nav-icon fa-solid fa-warehouse"></i>
+                                        <p>Stock por Bodega</p>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="<?=base_url('reportes-traslados')?>" class="nav-link ps-4 <?php echo isset($repTrasladosLinkActive) ? 'active': ''?>">
+                                        <i class="nav-icon fa-solid fa-right-left"></i>
+                                        <p>Traslados Internos</p>
+                                    </a>
+                                </li>
+                                <!-- <li class="nav-item">
+                                    <a href="<?=base_url('reportes-leadtime')?>" class="nav-link ps-4 <?php echo isset($leadTimeLinkActive) ? 'active': ''?>">
+                                        <i class="nav-icon fa-solid fa-hourglass-half"></i>
+                                        <p>Lead Time Mantenimiento</p>
+                                    </a>
+                                </li> -->
                             </ul>
                         </li>
                         <li class="nav-item">

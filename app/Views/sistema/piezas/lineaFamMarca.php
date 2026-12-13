@@ -227,9 +227,9 @@ $(function(){
                 "data": null,
                 "render": function(data, type, row) {
                     return `
-                        <button class="btn btn-sm text-success" onclick="editarLinea(${row.id})"><i class="fas fa-edit"></i></button>
-                        <button class="btn btn-sm text-danger" onclick="eliminarLinea(${row.id})"><i class="fas fa-trash"></i></button>
+                        <button class="btn btn-sm text-success" onclick="editarLinea(${row.id})"><i class="fas fa-edit"></i></button>                        
                     `;
+                    //<button class="btn btn-sm text-danger" onclick="eliminarLinea(${row.id})"><i class="fas fa-trash"></i></button>
                 }
             }
         ],
@@ -253,9 +253,9 @@ $(function(){
                 "data": null,
                 "render": function(data, type, row) {
                     return `
-                        <button class="btn btn-sm text-success" onclick="editarFamilia(${row.id})"><i class="fas fa-edit"></i></button>
-                        <button class="btn btn-sm text-danger" onclick="eliminarFamilia(${row.id})"><i class="fas fa-trash"></i></button>
+                        <button class="btn btn-sm text-success" onclick="editarFamilia(${row.id})"><i class="fas fa-edit"></i></button>                        
                     `;
+                    //<button class="btn btn-sm text-danger" onclick="eliminarFamilia(${row.id})"><i class="fas fa-trash"></i></button>
                 }
             }
         ],
@@ -280,8 +280,8 @@ $(function(){
                 "render": function(data, type, row) {
                     return `
                         <button class="btn btn-sm text-success" onclick="editarMarca(${row.id})"><i class="fas fa-edit"></i></button>
-                        <button class="btn btn-sm text-danger" onclick="eliminarMarca(${row.id})"><i class="fas fa-trash"></i></button>
                     `;
+                    //<button class="btn btn-sm text-danger" onclick="eliminarMarca(${row.id})"><i class="fas fa-trash"></i></button>
                 }
             }
         ],

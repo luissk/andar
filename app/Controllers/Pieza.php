@@ -361,6 +361,18 @@ class Pieza extends BaseController
                         exit();
                     }
                 }
+                //El stock inicial (pie_cant) NO se edita si la pieza ya tiene movimientos: se corrige con un Ajuste de Inventario
+                if( intval($cantidad) != intval($pieza_bd['pie_cant']) && $this->modeloPieza->verificarPiezaTieneMovimientos($idpieza) ){
+                    echo '<script>
+                        Swal.fire({
+                            title: "No se puede modificar la cantidad inicial",
+                            text: "La pieza ya tiene movimientos. Para corregir su stock use un Ajuste de Inventario.",
+                            icon: "error"
+                        });
+                    </script>';
+                    exit();
+                }
+
                 if( $this->modeloPieza->modificarPieza(
                     $codigo,$desc,$peso,$precio,$cantidad,$idpieza, $linea,$familia,$marca,
                     $correlativo,$tcorrelativo,$producto,$caract,$medida,$umedida,$largo,$ancho,$alto,$espesor,
@@ -459,7 +471,7 @@ class Pieza extends BaseController
             $eliminar = FALSE;
             $mensaje = "";
 
-            $tablas = ['detalle_torre','detalle_presupuesto_piezas','guia_salida_detalle','guia_devolucion_detalle'];
+            $tablas = ['detalle_torre','detalle_presupuesto_piezas','guia_salida_detalle','guia_devolucion_detalle','movimiento_stock','ajuste_inventario_detalle','traslado_detalle'];
             foreach( $tablas as $t ){
                 $total = $this->modeloPieza->verificarPieTieneRegEnTablas($idpieza,$t)['total'];
                 if( $total > 0 ){
@@ -743,6 +755,7 @@ class Pieza extends BaseController
         if( $this->request->isAJAX() ){
             if(!session('idusuario')) exit();
 
+            exit();// POR EL MOMENTO NO DEBE ELIMINAR
             $idlinea = $this->request->getVar('id');
 
             $eliminar = FALSE;
@@ -862,7 +875,8 @@ class Pieza extends BaseController
     public function eliminarFamilia(){
         if( $this->request->isAJAX() ){
             if(!session('idusuario')) exit();
-
+            
+            exit();// POR EL MOMENTO NO DEBE ELIMINAR
             $idfamilia = $this->request->getVar('id');
 
             $eliminar = FALSE;
@@ -982,6 +996,7 @@ class Pieza extends BaseController
         if( $this->request->isAJAX() ){
             if(!session('idusuario')) exit();
 
+            exit();// POR EL MOMENTO NO DEBE ELIMINAR
             $idmarca = $this->request->getVar('id');
 
             $eliminar = FALSE;

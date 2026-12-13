@@ -41,7 +41,12 @@
                             </div>
                             <div class="col-md-2">
                                 <label class="form-label fw-semibold">Bodega</label>
-                                <input type="text" class="form-control" value="STOCK OPERATIVO" disabled>
+                                <select id="selBodega" class="form-select">
+                                    <?php foreach( $bodegas as $b ){ ?>
+                                        <option value="<?=$b['idbodega']?>"><?=esc($b['bod_nombre'])?></option>
+                                    <?php } ?>
+                                </select>
+                                <small class="text-danger" id="err_idbodega"></small>
                             </div>
 
                             <div class="col-md-2">
@@ -91,7 +96,7 @@ function esc(t){
 }
 
 function limpiarErrores(){
-    $("#err_idpieza,#err_desde,#err_hasta").text('');
+    $("#err_idpieza,#err_desde,#err_hasta,#err_idbodega").text('');
 }
 
 function limpiarDatosPieza(){
@@ -101,7 +106,7 @@ function limpiarDatosPieza(){
 }
 
 function pintarKardex(k){
-    $("#tituloKardex").text('Del ' + k.desde_f + ' al ' + k.hasta_f + ' | ' + k.codigo + ' - ' + k.desc);
+    $("#tituloKardex").text(k.bodega + ' | Del ' + k.desde_f + ' al ' + k.hasta_f + ' | ' + k.codigo + ' - ' + k.desc);
 
     let html = '<table class="table table-bordered table-sm table-hover align-middle">' +
         '<thead class="table-light text-center"><tr>' +
@@ -172,6 +177,12 @@ $(function(){
 
     $("#selPieza").on('select2:clear', limpiarDatosPieza);
 
+    //Al cambiar de bodega el kardex mostrado ya no corresponde
+    $("#selBodega").on('change', function(){
+        $("#btnExcel").prop('disabled', true);
+        $("#cardResultado").hide();
+    });
+
     $("#btnGenerar").on('click', function(){
         limpiarErrores();
         let btn = $(this);
@@ -181,6 +192,7 @@ $(function(){
         $("#cardResultado").show();
 
         $.post('kardex-generar', {
+            idbodega: $("#selBodega").val(),
             idpieza: $("#selPieza").val(),
             desde: $("#txtDesde").val(),
             hasta: $("#txtHasta").val()
@@ -204,6 +216,7 @@ $(function(){
 
     $("#btnExcel").on('click', function(){
         let q = $.param({
+            idbodega: $("#selBodega").val(),
             idpieza: $("#selPieza").val(),
             desde: $("#txtDesde").val(),
             hasta: $("#txtHasta").val()
