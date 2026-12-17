@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 13-12-2026 a las 08:15:17
+-- Tiempo de generación: 17-12-2026 a las 18:44:04
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -348,7 +348,11 @@ INSERT INTO `auditoria_pieza` (`id_auditoria`, `idpieza`, `accion`, `antes_pie_c
 (209, 141, 'UPDATE', '23184', '15161257', 0, 257, '', '', '', 'PLATAFORMA', 'PLAT. ALU. P/TUBO T9 2.57X0.19M', 'PLATAFORMA ALUMINIO P/TUBO T9 M_LY 2.57 X 0.19 m', '', 'ALUMINIO P/TUBO T9', '', '2.57 X 0.19', '', 'm', 441.00, 441.00, 0, 0, 13.00, 13.00, 0, 6, 0, 9, 0, 2, NULL, NULL, 'activo', 'activo', 18, 18, 0, 18, 'andamios@localhost', '2026-12-05 16:08:54'),
 (210, 142, 'UPDATE', '52786', '15161307', 0, 307, '', '', '', 'PLATAFORMA', 'PLAT. ALU. P/TUBO T9 3.07X0.19M', 'PLATAFORMA ALUMINIO P/TUBO T9 M_LY 3.07 X 0.19 m', '', 'ALUMINIO P/TUBO T9', '', '3.07 X 0.19', '', 'm', 450.00, 450.00, 0, 0, 15.00, 15.00, 0, 6, 0, 9, 0, 2, NULL, NULL, 'activo', 'activo', 18, 18, 0, 18, 'andamios@localhost', '2026-12-05 16:12:14'),
 (211, 276, 'INSERT', NULL, '15140026', NULL, 26, NULL, '', NULL, 'N. HORIZONTAL 1,09', NULL, 'N. HORIZONTAL 1,09  M_LY', NULL, '', NULL, '', NULL, '', NULL, 4.00, NULL, 1, NULL, 40.00, NULL, 6, NULL, 5, NULL, 2, NULL, NULL, NULL, 'activo', NULL, 19, NULL, 0, 'andamios@localhost', '2026-12-08 08:42:46'),
-(212, 276, 'DELETE', '15140026', NULL, 26, NULL, '', NULL, 'N. HORIZONTAL 1,09', NULL, 'N. HORIZONTAL 1,09  M_LY', NULL, '', NULL, '', NULL, '', NULL, 4.00, NULL, 1, NULL, 40.00, NULL, 6, NULL, 5, NULL, 2, NULL, NULL, NULL, 'activo', NULL, 19, NULL, 0, NULL, 'andamios@localhost', '2026-12-08 08:44:01');
+(212, 276, 'DELETE', '15140026', NULL, 26, NULL, '', NULL, 'N. HORIZONTAL 1,09', NULL, 'N. HORIZONTAL 1,09  M_LY', NULL, '', NULL, '', NULL, '', NULL, 4.00, NULL, 1, NULL, 40.00, NULL, 6, NULL, 5, NULL, 2, NULL, NULL, NULL, 'activo', NULL, 19, NULL, 0, NULL, 'andamios@localhost', '2026-12-08 08:44:01'),
+(213, 226, 'DELETE', '0000000', NULL, 0, NULL, '', NULL, '', NULL, 'KIT DE POLEA CON FRENO(CUERDA BLANCA)', NULL, '', NULL, '', NULL, '', NULL, 3410.00, NULL, 0, NULL, 30.00, NULL, 0, NULL, 0, NULL, 0, NULL, NULL, NULL, 'activo', NULL, 18, NULL, 0, NULL, 'root@localhost', '2026-12-14 23:00:34'),
+(214, 219, 'DELETE', '0000000000', NULL, 0, NULL, '', NULL, '', NULL, 'ANDAMIOS ITALIANOS DE 8.00 m CON BARANDA DE SEGURIDAD Y RUEDAS CON NIVELADORES', NULL, '', NULL, '', NULL, '', NULL, 150.00, NULL, 0, NULL, 1.00, NULL, 0, NULL, 0, NULL, 0, NULL, NULL, NULL, 'activo', NULL, 18, NULL, 0, NULL, 'root@localhost', '2026-12-14 23:06:56'),
+(215, 203, 'DELETE', '0000', NULL, 0, NULL, '', NULL, '', NULL, 'Andamios Italianos 2 torres de 3 cuerpos con niveladores y escalera interior medidas 1.80x1mt x6 mt', NULL, '', NULL, '', NULL, '', NULL, 2400.00, NULL, 0, NULL, 1.00, NULL, 0, NULL, 0, NULL, 0, NULL, NULL, NULL, 'activo', NULL, 18, NULL, 0, NULL, 'root@localhost', '2026-12-14 23:10:05'),
+(216, 135, 'DELETE', '0', NULL, 0, NULL, '', NULL, '', NULL, 'ARMADO Y DESARMADO 10 MTS LINEALES', NULL, '', NULL, '', NULL, '', NULL, 19000.00, NULL, 0, NULL, 0.00, NULL, 0, NULL, 0, NULL, 0, NULL, NULL, NULL, 'activo', NULL, 18, NULL, 0, NULL, 'root@localhost', '2026-12-14 23:11:03');
 
 -- --------------------------------------------------------
 
@@ -640,7 +644,6 @@ INSERT INTO `detalle_presupuesto` (`idpresupuesto`, `idtorre`, `dp_torredesc`, `
 (29, 153, 'TF 2.57 X 257, H=20M PU', 1, 7292.63),
 (30, 403, 'TM 1.57 X 2.57, H=5.00 M PU_FM CONTROL', 2, 1300.05),
 (32, 369, '01 ANDAMIO C/BASE INCLINADA DE 1.57X2.57 M ;H=8.00 M; PLATAFORMA TODOS LOS NIVELES +ARRIOSTRE +RUEDAS +ADAPTADORES DE RUEDA ADICIONALES', 1, 2702.10),
-(33, 405, 'ANDAMIOS ITALIANOS 2 TORRES DE 3 CUERPOS CON NIVELADORES Y ESCALERA INTERIOR MEDIDAS 1.80X1MT X6 MT', 1, 1584.00),
 (34, 306, 'TORRE MOVIL 1.09 X 2.07, H=4M_AMERICORP', 2, 2717.34),
 (35, 417, 'TORRE FIJA 1.57 X 2.57, H=6M PU', 2, 3461.20),
 (35, 418, '02 BASES+02 COLLARINES_ADICIONAL', 1, 24.28),
@@ -679,7 +682,6 @@ INSERT INTO `detalle_presupuesto` (`idpresupuesto`, `idtorre`, `dp_torredesc`, `
 (56, 443, 'ESCALERILLA 7 PELD. - AMERICORP', 1, 90.00),
 (57, 444, 'TORRE MOVIL DE 1.57X2.07 M;H=4.00 M+1.00 M DE BARANDA', 1, 1043.84),
 (59, 446, 'TM 2.57X2.57X H=10MT PU', 1, 1800.08),
-(61, 447, 'ANDAMIOS ITALIANOS DE 8.00 M CON BARANDA DE SEGURIDAD Y RUEDAS CON NIVELADORES', 4, 600.09),
 (62, 422, '01 TORRE DE 2.07X2.07 M;H=8.00 M+1.00 DE BARANDA_JM', 1, 1755.28),
 (63, 449, 'TORRE MOVIL DE 1.09X2.57 M;H=4.00+2.00M DE BARANDA +CONTRANDAMIO DE 2.07X1.09 M', 1, 900.00),
 (64, 450, 'ANDAMIO DE 1.57X19.43 M;H=4.00 M + 1.00 DE BARANDA', 1, 6242.96),
@@ -1267,7 +1269,6 @@ INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, 
 (1072, 30, 403, 20, '2601257', 'N. HORIZONTAL 2,57', 8.50, 68.00, 20, 2, 40),
 (1073, 30, 403, 18, '2601157', 'N. HORIZONTAL 1,57', 5.50, 51.00, 10, 2, 20),
 (1074, 30, 403, 16, '2601073', 'N. HORIZONTAL 0,73', 2.90, 34.87, 8, 2, 16),
-(1105, 33, 405, 203, '0000', 'Andamios Italianos 2 torres de 3 cuerpos con niveladores y escalera interior medidas 1.80x1mt x6 mt', 1.00, 2400.00, 1, 1, 1),
 (1167, 27, 401, 117, '4706022', 'ESPIGA P/GRAPAR A TUBO DE 48', 1.81, 39.90, 8, 1, 8),
 (1168, 27, 401, 114, '4700022', 'GRAPA ORTOGONAL 0,22', 1.30, 16.49, 56, 1, 56),
 (1169, 27, 401, 110, '4600300', 'TUBO ACERO DE 3,00', 13.50, 58.81, 6, 1, 6),
@@ -1582,10 +1583,10 @@ INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, 
 (2973, 53, 435, 71, '3890257', 'PLAT. ACERO T9 LW DE 2,57 X 0,32 M', 17.20, 147.46, 34, 1, 34),
 (2974, 53, 435, 66, '2683257', 'AR DIAGONAL LW 2,57X2,00M', 9.50, 81.19, 14, 1, 14),
 (2975, 53, 435, 65, '2683207', 'AR DIAGONAL LW 2,07X2,00M', 8.85, 75.99, 12, 1, 12),
-(2976, 53, 435, 63, '2683109', 'AR DIAGONAL LW 1,09X2,00M', 7.00, 70.78, 28, 1, 28);
-INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, `idtorre`, `idpieza`, `dp_cod_hist`, `dp_desc_hist`, `dp_peso_hist`, `dp_precio_hist`, `dp_cant_x_torre`, `dp_cant_x_presu`, `dp_cant_hist`) VALUES
+(2976, 53, 435, 63, '2683109', 'AR DIAGONAL LW 1,09X2,00M', 7.00, 70.78, 28, 1, 28),
 (2977, 53, 435, 55, '2642257', 'RODAPIE 2,57  PL/ TUBO', 5.70, 33.31, 24, 1, 24),
-(2978, 53, 435, 53, '2642157', 'RODAPIE 1,57 PL/ TUBO', 3.50, 28.98, 8, 1, 8),
+(2978, 53, 435, 53, '2642157', 'RODAPIE 1,57 PL/ TUBO', 3.50, 28.98, 8, 1, 8);
+INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, `idtorre`, `idpieza`, `dp_cod_hist`, `dp_desc_hist`, `dp_peso_hist`, `dp_precio_hist`, `dp_cant_x_torre`, `dp_cant_x_presu`, `dp_cant_hist`) VALUES
 (2979, 53, 435, 52, '2642109', 'RODAPIE 1,09  PL/ TUBO', 2.50, 26.90, 24, 1, 24),
 (2980, 53, 435, 40, '2619100', 'AR VERTICAL LW 1,00M SIN ESPIGA', 4.60, 48.57, 8, 1, 8),
 (2981, 53, 435, 39, '2617300', 'N. VERTICAL 3,00', 13.70, 116.92, 6, 1, 6),
@@ -1680,7 +1681,6 @@ INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, 
 (3316, 59, 446, 79, '3872257', 'PLATAFORMA ROBUST C/T + ESCA/TUBO 2,57', 25.90, 497.03, 5, 1, 5),
 (3317, 59, 446, 117, '4706022', 'ESPIGA P/GRAPAR A TUBO DE 48', 1.81, 39.90, 8, 1, 8),
 (3318, 59, 446, 141, '23184', 'PLAT. ALU. P/TUBO T9 2.57X0.19M', 13.00, 441.00, 1, 1, 1),
-(3320, 61, 447, 219, '0000000000', 'ANDAMIOS ITALIANOS DE 8.00 m CON BARANDA DE SEGURIDAD Y RUEDAS CON NIVELADORES', 1.00, 150.00, 1, 4, 4),
 (3321, 46, 420, 16, '2601073', 'N. HORIZONTAL 0,73', 2.90, 34.87, 4, 1, 4),
 (3322, 46, 420, 19, '2601207', 'N. HORIZONTAL 2,07', 7.00, 59.67, 22, 1, 22),
 (3323, 46, 420, 22, '2602000', 'BASE COLLARIN', 1.41, 20.99, 4, 1, 4),
@@ -2209,11 +2209,11 @@ INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, 
 (5072, 85, 466, 57, '2660000', 'COLLARIN ALTO', 2.20, 54.12, 4, 1, 4),
 (5073, 85, 466, 63, '2683109', 'AR DIAGONAL LW 1,09X2,00M', 7.00, 70.78, 4, 1, 4),
 (5074, 85, 466, 65, '2683207', 'AR DIAGONAL LW 2,07X2,00M', 8.85, 75.99, 4, 1, 4),
-(5075, 85, 466, 70, '3890207', 'PLAT. ACERO T9 LW DE 2,07 X 0,32 M', 14.20, 129.25, 5, 1, 5);
-INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, `idtorre`, `idpieza`, `dp_cod_hist`, `dp_desc_hist`, `dp_peso_hist`, `dp_precio_hist`, `dp_cant_x_torre`, `dp_cant_x_presu`, `dp_cant_hist`) VALUES
+(5075, 85, 466, 70, '3890207', 'PLAT. ACERO T9 LW DE 2,07 X 0,32 M', 14.20, 129.25, 5, 1, 5),
 (5076, 85, 466, 78, '3871207', 'PLAT. ALU. TB C/T T9 2,07 M', 17.90, 441.33, 2, 1, 2),
 (5077, 85, 466, 103, '4008007', 'ZB ESCALERILLA 7 PELD. T15', 7.80, 99.57, 2, 1, 2),
-(5078, 85, 466, 123, '4444', 'RUEDA NO LAYHER HASTA 4M', 6.30, 227.53, 4, 1, 4),
+(5078, 85, 466, 123, '4444', 'RUEDA NO LAYHER HASTA 4M', 6.30, 227.53, 4, 1, 4);
+INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, `idtorre`, `idpieza`, `dp_cod_hist`, `dp_desc_hist`, `dp_peso_hist`, `dp_precio_hist`, `dp_cant_x_torre`, `dp_cant_x_presu`, `dp_cant_hist`) VALUES
 (5079, 85, 467, 70, '3890207', 'PLAT. ACERO T9 LW DE 2,07 X 0,32 M', 14.20, 129.25, 2, 1, 2),
 (5080, 85, 467, 133, '2619050', 'N. VERTICAL 0.50 S/E', 2.70, 38.17, 4, 1, 4),
 (5081, 89, 375, 14, '1754095', 'TUBO ANCLAJE 0,95', 3.70, 29.32, 4, 1, 4),
@@ -2830,11 +2830,11 @@ INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, 
 (7858, 128, 506, 78, '3871207', 'PLAT. ALU. TB C/T T9 2,07 M', 17.90, 441.33, 2, 1, 2),
 (7859, 128, 506, 70, '3890207', 'PLAT. ACERO T9 LW DE 2,07 X 0,32 M', 14.20, 129.25, 2, 1, 2),
 (7860, 128, 506, 65, '2683207', 'AR DIAGONAL LW 2,07X2,00M', 8.85, 75.99, 4, 1, 4),
-(7861, 128, 506, 63, '2683109', 'AR DIAGONAL LW 1,09X2,00M', 7.00, 70.78, 4, 1, 4);
-INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, `idtorre`, `idpieza`, `dp_cod_hist`, `dp_desc_hist`, `dp_peso_hist`, `dp_precio_hist`, `dp_cant_x_torre`, `dp_cant_x_presu`, `dp_cant_hist`) VALUES
+(7861, 128, 506, 63, '2683109', 'AR DIAGONAL LW 1,09X2,00M', 7.00, 70.78, 4, 1, 4),
 (7862, 128, 506, 57, '2660000', 'COLLARIN ALTO', 2.20, 54.12, 4, 1, 4),
 (7863, 128, 506, 54, '2642207', 'RODAPIE 2,07  PL/ TUBO', 4.30, 31.05, 2, 1, 2),
-(7864, 128, 506, 52, '2642109', 'RODAPIE 1,09  PL/ TUBO', 2.50, 28.10, 2, 1, 2),
+(7864, 128, 506, 52, '2642109', 'RODAPIE 1,09  PL/ TUBO', 2.50, 28.10, 2, 1, 2);
+INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, `idtorre`, `idpieza`, `dp_cod_hist`, `dp_desc_hist`, `dp_peso_hist`, `dp_precio_hist`, `dp_cant_x_torre`, `dp_cant_x_presu`, `dp_cant_hist`) VALUES
 (7865, 128, 506, 39, '2617300', 'N. VERTICAL 3,00', 13.70, 122.01, 4, 1, 4),
 (7866, 128, 506, 37, '2617150', 'N. VERTICAL 1,50', 7.10, 68.88, 4, 1, 4),
 (7867, 128, 506, 19, '2601207', 'N. HORIZONTAL 2,07', 7.00, 59.67, 14, 1, 14),
@@ -3444,11 +3444,11 @@ INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, 
 (11510, 173, 319, 54, '2642207', 'RODAPIE 2,07  PL/ TUBO', 4.30, 31.05, 16, 1, 16),
 (11511, 173, 319, 57, '2660000', 'COLLARIN ALTO', 2.20, 54.12, 4, 1, 4),
 (11512, 173, 319, 59, '2672207', 'VIGA PUENTE REDON. LW 2,07', 11.40, 126.64, 8, 1, 8),
-(11513, 173, 319, 65, '2683207', 'AR DIAGONAL LW 2,07X2,00M', 8.85, 75.99, 16, 1, 16);
-INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, `idtorre`, `idpieza`, `dp_cod_hist`, `dp_desc_hist`, `dp_peso_hist`, `dp_precio_hist`, `dp_cant_x_torre`, `dp_cant_x_presu`, `dp_cant_hist`) VALUES
+(11513, 173, 319, 65, '2683207', 'AR DIAGONAL LW 2,07X2,00M', 8.85, 75.99, 16, 1, 16),
 (11514, 173, 319, 70, '3890207', 'PLAT. ACERO T9 LW DE 2,07 X 0,32 M', 14.20, 129.25, 18, 1, 18),
 (11515, 173, 319, 78, '3871207', 'PLAT. ALU. TB C/T T9 2,07 M', 17.90, 441.33, 4, 1, 4),
-(11516, 173, 319, 103, '4008007', 'ZB ESCALERILLA 7 PELD. T15', 7.80, 99.57, 4, 1, 4),
+(11516, 173, 319, 103, '4008007', 'ZB ESCALERILLA 7 PELD. T15', 7.80, 99.57, 4, 1, 4);
+INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, `idtorre`, `idpieza`, `dp_cod_hist`, `dp_desc_hist`, `dp_peso_hist`, `dp_precio_hist`, `dp_cant_x_torre`, `dp_cant_x_presu`, `dp_cant_hist`) VALUES
 (11755, 175, 561, 17, '2601109', 'N. HORIZONTAL 1,09', 4.00, 43.44, 8, 4, 32),
 (11756, 175, 561, 19, '2601207', 'N. HORIZONTAL 2,07', 7.00, 59.67, 8, 4, 32),
 (11757, 175, 561, 22, '2602000', 'BASE COLLARIN', 1.41, 21.94, 4, 4, 16),
@@ -4054,11 +4054,11 @@ INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, 
 (14498, 207, 610, 108, '4600200', 'TUBO ACERO DE 2,00', 9.00, 39.21, 15, 1, 15),
 (14499, 207, 610, 114, '4700022', 'GRAPA ORTOGONAL 0,22', 1.30, 17.49, 30, 1, 30),
 (14511, 194, 611, 16, '2601073', 'N. HORIZONTAL 0,73', 2.90, 34.87, 66, 1, 66),
-(14512, 194, 611, 21, '2601307', 'N. HORIZONTAL 3,07', 10.10, 80.00, 32, 1, 32);
-INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, `idtorre`, `idpieza`, `dp_cod_hist`, `dp_desc_hist`, `dp_peso_hist`, `dp_precio_hist`, `dp_cant_x_torre`, `dp_cant_x_presu`, `dp_cant_hist`) VALUES
+(14512, 194, 611, 21, '2601307', 'N. HORIZONTAL 3,07', 10.10, 80.00, 32, 1, 32),
 (14513, 194, 611, 40, '2619100', 'AR VERTICAL LW 1,00M SIN ESPIGA', 4.60, 48.57, 8, 1, 8),
 (14514, 194, 611, 48, '2631073', 'MENSULA O 0,73', 6.80, 71.47, 8, 1, 8),
-(14515, 194, 611, 51, '2642073', 'RODAPIE 0,73  PL/ TUBO', 1.50, 27.10, 8, 1, 8),
+(14515, 194, 611, 51, '2642073', 'RODAPIE 0,73  PL/ TUBO', 1.50, 27.10, 8, 1, 8);
+INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, `idtorre`, `idpieza`, `dp_cod_hist`, `dp_desc_hist`, `dp_peso_hist`, `dp_precio_hist`, `dp_cant_x_torre`, `dp_cant_x_presu`, `dp_cant_hist`) VALUES
 (14516, 194, 611, 56, '2642307', 'RODAPIE 3,07  PL/ TUBO', 6.30, 36.85, 4, 1, 4),
 (14517, 194, 611, 70, '3890207', 'PLAT. ACERO T9 LW DE 2,07 X 0,32 M', 14.20, 129.25, 10, 1, 10),
 (14518, 194, 611, 72, '3890307', 'PLAT. ACERO T9 LW DE 3,07 X 0,32 M', 20.10, 168.18, 8, 1, 8),
@@ -4662,11 +4662,11 @@ INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, 
 (17655, 232, 636, 16, '20140073', 'N. HORIZONTAL 0,73', 2.90, 34.87, 204, 1, 204),
 (17656, 232, 636, 14, '20221095', 'TUBO ANCLAJE 0,95', 3.70, 29.32, 18, 1, 18),
 (17693, 233, 333, 123, '10181100', 'RUEDA A. DE 1000 Kg.', 6.30, 100.00, 4, 1, 4),
-(17694, 233, 333, 79, '20162257', 'PLATAFORMA ROBUST C/T + ESCA/TUBO 2,57', 25.90, 497.03, 2, 1, 2);
-INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, `idtorre`, `idpieza`, `dp_cod_hist`, `dp_desc_hist`, `dp_peso_hist`, `dp_precio_hist`, `dp_cant_x_torre`, `dp_cant_x_presu`, `dp_cant_hist`) VALUES
+(17694, 233, 333, 79, '20162257', 'PLATAFORMA ROBUST C/T + ESCA/TUBO 2,57', 25.90, 497.03, 2, 1, 2),
 (17695, 233, 333, 71, '20161257', 'PLAT. ACERO T9 DE 2,57 X 0,32 M', 17.20, 147.46, 5, 1, 5),
 (17696, 233, 333, 66, '20110257', 'AR DIAGONAL 2,57X2,00M', 9.50, 81.19, 4, 1, 4),
-(17697, 233, 333, 63, '20110109', 'AR DIAGONAL 1,09X2,00M', 7.00, 70.78, 4, 1, 4),
+(17697, 233, 333, 63, '20110109', 'AR DIAGONAL 1,09X2,00M', 7.00, 70.78, 4, 1, 4);
+INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, `idtorre`, `idpieza`, `dp_cod_hist`, `dp_desc_hist`, `dp_peso_hist`, `dp_precio_hist`, `dp_cant_x_torre`, `dp_cant_x_presu`, `dp_cant_hist`) VALUES
 (17698, 233, 333, 57, '20100101', 'COLLARIN ALTO', 2.20, 54.12, 4, 1, 4),
 (17699, 233, 333, 55, '20170257', 'RODAPIE 2,57  PL/ TUBO', 5.70, 33.31, 4, 1, 4),
 (17700, 233, 333, 52, '20170109', 'RODAPIE 1,09  PL/ TUBO', 2.50, 28.10, 4, 1, 4),
@@ -5259,12 +5259,12 @@ INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, 
 (19959, 267, 685, 66, '20110257', 'AR DIAGONAL 2,57X2,00M', 9.50, 81.19, 6, 1, 6),
 (19960, 267, 685, 65, '20110207', 'AR DIAGONAL 2,07X2,00M', 8.85, 75.99, 3, 1, 3),
 (19961, 267, 685, 59, '20200207', 'VIGA PUENTE REDON. LW 2,07', 11.40, 126.64, 1, 1, 1),
-(19962, 267, 685, 57, '20100101', 'COLLARIN ALTO', 2.20, 54.12, 4, 1, 4);
-INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, `idtorre`, `idpieza`, `dp_cod_hist`, `dp_desc_hist`, `dp_peso_hist`, `dp_precio_hist`, `dp_cant_x_torre`, `dp_cant_x_presu`, `dp_cant_hist`) VALUES
+(19962, 267, 685, 57, '20100101', 'COLLARIN ALTO', 2.20, 54.12, 4, 1, 4),
 (19963, 267, 685, 54, '20170207', 'RODAPIE 2,07  PL/ TUBO', 4.30, 31.05, 1, 1, 1),
 (19964, 267, 685, 40, '20190100', 'VERTICAL 1,00M s/e', 4.60, 48.57, 6, 1, 6),
 (19965, 267, 685, 39, '20191300', 'VERTICAL 3,00M', 13.70, 122.01, 4, 1, 4),
-(19966, 267, 685, 31, '20190200', 'VERTICAL 2,00M s/e', 8.96, 74.08, 2, 1, 2),
+(19966, 267, 685, 31, '20190200', 'VERTICAL 2,00M s/e', 8.96, 74.08, 2, 1, 2);
+INSERT INTO `detalle_presupuesto_piezas` (`iddetalle_pre_pie`, `idpresupuesto`, `idtorre`, `idpieza`, `dp_cod_hist`, `dp_desc_hist`, `dp_peso_hist`, `dp_precio_hist`, `dp_cant_x_torre`, `dp_cant_x_presu`, `dp_cant_hist`) VALUES
 (19967, 267, 685, 20, '20140257', 'N. HORIZONTAL 2,57', 8.50, 68.00, 16, 1, 16),
 (19968, 267, 685, 19, '20140207', 'N. HORIZONTAL 2,07', 7.00, 59.67, 17, 1, 17),
 (19969, 267, 685, 17, '20140109', 'N. HORIZONTAL 1,09', 4.00, 43.44, 2, 1, 2),
@@ -8909,7 +8909,6 @@ INSERT INTO `detalle_torre` (`idtorre`, `idpieza`, `dt_cantidad`) VALUES
 (257, 66, 13),
 (257, 70, 39),
 (257, 71, 78),
-(258, 135, 1),
 (259, 17, 98),
 (259, 19, 28),
 (259, 20, 534),
@@ -9710,9 +9709,9 @@ INSERT INTO `detalle_torre` (`idtorre`, `idpieza`, `dt_cantidad`) VALUES
 (314, 71, 37),
 (314, 76, 6),
 (314, 79, 18),
-(314, 99, 4);
+(314, 99, 4),
+(314, 103, 2);
 INSERT INTO `detalle_torre` (`idtorre`, `idpieza`, `dt_cantidad`) VALUES
-(314, 103, 2),
 (314, 114, 8),
 (314, 117, 24),
 (314, 123, 8),
@@ -10768,7 +10767,6 @@ INSERT INTO `detalle_torre` (`idtorre`, `idpieza`, `dt_cantidad`) VALUES
 (403, 117, 4),
 (403, 123, 4),
 (403, 141, 1),
-(405, 203, 1),
 (406, 17, 4),
 (406, 18, 14),
 (406, 20, 22),
@@ -11348,7 +11346,6 @@ INSERT INTO `detalle_torre` (`idtorre`, `idpieza`, `dt_cantidad`) VALUES
 (446, 76, 1),
 (446, 79, 5),
 (446, 117, 8),
-(447, 219, 1),
 (448, 17, 8),
 (448, 52, 2),
 (448, 55, 2),
@@ -13694,11 +13691,11 @@ INSERT INTO `detalle_torre` (`idtorre`, `idpieza`, `dt_cantidad`) VALUES
 (612, 17, 32),
 (612, 20, 18),
 (612, 30, 8),
-(612, 38, 3);
-INSERT INTO `detalle_torre` (`idtorre`, `idpieza`, `dt_cantidad`) VALUES
+(612, 38, 3),
 (612, 49, 4),
 (612, 52, 8),
-(612, 57, 6),
+(612, 57, 6);
+INSERT INTO `detalle_torre` (`idtorre`, `idpieza`, `dt_cantidad`) VALUES
 (612, 63, 10),
 (612, 71, 15),
 (613, 16, 18),
@@ -13873,35 +13870,6 @@ INSERT INTO `detalle_torre` (`idtorre`, `idpieza`, `dt_cantidad`) VALUES
 (622, 184, 8),
 (622, 195, 2),
 (622, 236, 1),
-(623, 11, 4),
-(623, 16, 2),
-(623, 17, 6),
-(623, 18, 16),
-(623, 19, 22),
-(623, 22, 2),
-(623, 30, 2),
-(623, 38, 12),
-(623, 49, 2),
-(623, 52, 2),
-(623, 53, 2),
-(623, 54, 2),
-(623, 57, 4),
-(623, 58, 6),
-(623, 64, 4),
-(623, 65, 4),
-(623, 70, 10),
-(623, 73, 2),
-(623, 75, 3),
-(623, 78, 2),
-(623, 94, 1),
-(623, 95, 3),
-(623, 103, 3),
-(623, 115, 4),
-(623, 121, 1),
-(623, 123, 4),
-(623, 205, 1),
-(623, 220, 4),
-(623, 226, 1),
 (624, 16, 2),
 (624, 18, 14),
 (624, 19, 20),
@@ -17366,7 +17334,6 @@ INSERT INTO `pieza` (`idpieza`, `pie_codigo`, `pie_desc`, `pie_peso`, `pie_preci
 (132, '11260002', 'ADAPTADOR PARA RUEDAS M_LY', 6.40, 132.48, 8, '2025-12-02 21:01:56', 17, 2, 38, 2, 0.00, 0.00, 0.00, 0.00, '', '', '', '', '', '', 'public/uploads/images/132.jpg', 'activo', '2026-12-03 17:38:56', 18, 2, 'ADAPTADOR', 'PARA RUEDAS', '', 'auto', ''),
 (133, '12191050', 'VERTICAL CON ESPIGA M_LY 0.50 m', 2.70, 38.17, 46, '2025-12-18 22:08:33', 18, 3, 21, 2, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/133.jpg', 'activo', '2026-12-05 15:53:35', 18, 50, 'VERTICAL', 'CON ESPIGA', '0.50', 'manual', ''),
 (134, '14162257', 'PLATAFORMA ACERO T9 MULT. M_NO 2.57 X 0.32 m', 17.20, 147.46, 31, '2025-12-18 22:45:49', 18, 5, 10, 4, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/134.jpg', 'activo', '2026-12-05 13:19:18', 18, 257, 'PLATAFORMA', 'ACERO T9 MULT.', '2.57 X 0.32', 'manual', ''),
-(135, '0', 'ARMADO Y DESARMADO 10 MTS LINEALES', 0.00, 19000.00, 0, '2026-01-16 11:21:26', 18, 0, 0, 0, 0.00, 0.00, 0.00, 0.00, '', '', '', '', '', '', '', 'activo', NULL, 0, 0, '', '', '', 'manual', ''),
 (139, '11230012', 'CANCAMO CON TORNILLO M_LY 12 mm', 0.10, 1.50, 0, '2026-03-24 12:04:58', 18, 2, 29, 2, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'mm', '', 'public/uploads/images/139.jpg', 'activo', '2026-12-03 19:04:21', 18, 12, 'CANCAMO', 'CON TORNILLO', '12', 'manual', ''),
 (140, '15161109', 'PLATAFORMA ALUMINIO P/TUBO T9 M_LY 1.09 X 0.19 m', 6.40, 441.33, 0, '2026-03-31 13:50:42', 18, 6, 9, 2, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/140.jpg', 'activo', '2026-12-05 16:03:09', 18, 109, 'PLATAFORMA', 'ALUMINIO P/TUBO T9', '1.09 X 0.19', 'manual', ''),
 (141, '15161257', 'PLATAFORMA ALUMINIO P/TUBO T9 M_LY 2.57 X 0.19 m', 13.00, 441.00, 0, '2026-03-31 13:51:20', 18, 6, 9, 2, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/141.jpg', 'activo', '2026-12-05 16:08:54', 18, 257, 'PLATAFORMA', 'ALUMINIO P/TUBO T9', '2.57 X 0.19', 'manual', ''),
@@ -17420,7 +17387,6 @@ INSERT INTO `pieza` (`idpieza`, `pie_codigo`, `pie_desc`, `pie_peso`, `pie_preci
 (198, '10130004', 'ESPIGA P/GRAPAR A TUBO DE 48 M_AND', 1.49, 7.15, 96, '2026-07-07 11:30:45', 18, 0, 0, 0, 0.00, 0.00, 0.00, 0.00, '', '', '', '', '', '', '', 'activo', NULL, 0, 0, '', '', '', 'manual', ''),
 (199, '10150073', 'MENSULA  M_AA 0.73 m', 6.70, 46.07, 0, '2026-07-07 11:31:35', 18, 1, 6, 1, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/199.jpg', 'activo', '2026-12-04 16:01:37', 18, 73, 'MENSULA', '', '0.73', 'manual', ''),
 (200, '10120003', 'DOBLE CABEZAL ALLROUND M_AND', 1.22, 7.82, 30, '2026-07-07 11:33:14', 18, 0, 0, 0, 0.00, 0.00, 0.00, 0.00, '', '', '', '', '', '', '', 'activo', NULL, 0, 0, '', '', '', 'manual', ''),
-(203, '0000', 'Andamios Italianos 2 torres de 3 cuerpos con niveladores y escalera interior medidas 1.80x1mt x6 mt', 1.00, 2400.00, 0, '2026-07-17 14:31:40', 18, 0, 0, 0, 0.00, 0.00, 0.00, 0.00, '', '', '', '', '', '', '', 'activo', NULL, 0, 0, '', '', '', 'manual', ''),
 (205, '11260001', 'ADAPTADOR PARA POLEA M_LY', 1.20, 169.00, 2, '2026-07-21 17:10:51', 18, 2, 38, 2, 0.00, 0.00, 0.00, 0.00, '', '', '', '', '', '', 'public/uploads/images/205.jpg', 'activo', '2026-12-03 17:32:38', 18, 1, 'ADAPTADOR', 'PARA POLEA', '', 'auto', ''),
 (206, '10221100', 'TUBO ANCLAJE M_AA 1.00 m', 3.70, 29.32, 12, '2026-07-31 13:54:54', 18, 1, 28, 1, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/206.jpg', 'activo', '2026-12-04 17:15:58', 18, 100, 'TUBO', 'ANCLAJE', '1.00', 'manual', ''),
 (207, '16290001', 'ESCALERILLA 7 PELDAÑOS M_NP', 7.80, 99.57, 0, '2026-07-31 14:11:50', 18, 7, 41, 3, 0.00, 0.00, 0.00, 0.00, '', '', '', '', '', '', 'public/uploads/images/207.jpg', 'activo', '2026-12-03 10:29:36', 18, 1, 'ESCALERILLA', '7 PELDAÑOS', '', 'auto', ''),
@@ -17433,16 +17399,14 @@ INSERT INTO `pieza` (`idpieza`, `pie_codigo`, `pie_desc`, `pie_peso`, `pie_preci
 (216, '12140257', 'HORIZONTAL  M_NP 2.57 m', 8.50, 68.00, 19, '2026-07-31 14:53:02', 18, 3, 5, 3, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/216.jpg', 'activo', '2026-12-04 13:35:00', 18, 257, 'HORIZONTAL', '', '2.57', 'manual', ''),
 (217, '12140109', 'HORIZONTAL  M_NP 1.09 m', 4.00, 41.64, 40, '2026-07-31 14:54:06', 18, 3, 5, 3, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/217.jpg', 'activo', '2026-12-04 13:25:15', 18, 109, 'HORIZONTAL', '', '1.09', 'manual', ''),
 (218, '12162207', 'PLATAFORMA ACERO T9 M_NP 2.07 X 0.32 m', 14.20, 129.25, 5, '2026-07-31 14:55:57', 18, 3, 10, 3, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/218.jpg', 'activo', '2026-12-05 13:05:59', 18, 207, 'PLATAFORMA', 'ACERO T9', '2.07 X 0.32', 'manual', ''),
-(219, '0000000000', 'ANDAMIOS ITALIANOS DE 8.00 m CON BARANDA DE SEGURIDAD Y RUEDAS CON NIVELADORES', 1.00, 150.00, 0, '2026-08-05 20:22:10', 18, 0, 0, 0, 0.00, 0.00, 0.00, 0.00, '', '', '', '', '', '', '', 'activo', NULL, 0, 0, '', '', '', 'manual', ''),
 (220, '11191050', 'VERTICAL CON ESPIGA M_LY 0.50 m', 2.70, 38.17, 9, '2026-08-13 14:03:38', 18, 2, 21, 2, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/220.jpg', 'activo', '2026-12-05 15:43:56', 18, 50, 'VERTICAL', 'CON ESPIGA', '0.50', 'manual', ''),
 (221, '11221060', 'TUBO ANCLAJE M_LY 0.60 m', 3.00, 29.00, 6, '2026-08-26 19:39:50', 18, 2, 28, 2, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/221.jpg', 'activo', '2026-12-04 17:18:57', 18, 60, 'TUBO', 'ANCLAJE', '0.60', 'manual', ''),
 (222, '10250001', 'TACO MADERA ESPECIAL PARA RUEDA M_AA', 2.00, 50.00, 12, '2026-08-28 10:41:05', 18, 1, 36, 1, 0.00, 0.00, 0.00, 0.00, '', '', '', '', '', '', '', 'activo', '2026-12-03 17:22:33', 18, 1, 'TACO', 'MADERA ESPECIAL PARA RUEDA', '', 'auto', ''),
-(226, '0000000', 'KIT DE POLEA CON FRENO(CUERDA BLANCA)', 30.00, 3410.00, 0, '2026-09-28 16:31:05', 18, 0, 0, 0, 0.00, 0.00, 0.00, 0.00, '', '', '', '', '', '', '', 'activo', NULL, 0, 0, '', '', '', 'manual', '');
-INSERT INTO `pieza` (`idpieza`, `pie_codigo`, `pie_desc`, `pie_peso`, `pie_precio`, `pie_cant`, `pie_fechareg`, `idusuario2`, `idlinea`, `idfamilia`, `idmarca`, `pie_largo`, `pie_ancho`, `pie_alto`, `pie_espesor`, `pie_material`, `pie_certificacion`, `pie_organismo`, `pie_procedencia`, `pie_um`, `pie_codbar`, `pie_imagen`, `pie_estado`, `pie_fechaupd`, `idusuario_upd`, `pie_correlativo`, `pie_producto`, `pie_caract`, `pie_medida`, `pie_tipocorrelativo`, `pie_codproveedor`) VALUES
 (227, '15300257', 'LAMINA CUBRE HUECOS M_LY 2.57 m', 9.00, 80.00, 0, '2026-10-01 16:43:24', 18, 6, 42, 2, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/227.jpg', 'activo', '2026-12-04 15:05:25', 18, 257, 'LAMINA', 'CUBRE HUECOS', '2.57', 'manual', ''),
 (229, '14200300', 'VIGA H20 DE MADERA M_NO 3.00 m', 16.00, 617.40, 20, '2026-10-16 12:38:09', 18, 5, 22, 4, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', '', 'activo', '2026-12-04 17:26:22', 18, 300, 'VIGA', 'H20 DE MADERA', '3.00', 'manual', ''),
 (230, '14280001', 'CABEZAL PARA VIGA H20 M_NO', 3.80, 274.40, 10, '2026-10-16 12:40:33', 18, 5, 40, 4, 0.00, 0.00, 0.00, 0.00, '', '', '', '', '', '', 'public/uploads/images/230.jpg', 'activo', '2026-12-03 10:16:38', 18, 1, 'CABEZAL', 'PARA VIGA H20', '', 'auto', ''),
-(232, '30100101', 'COLLARIN ALTO N.', 2.20, 54.12, 4, '2026-10-17 18:36:30', 18, 0, 0, 0, 0.00, 0.00, 0.00, 0.00, '', '', '', '', '', '', '', 'activo', NULL, 0, 0, '', '', '', 'manual', ''),
+(232, '30100101', 'COLLARIN ALTO N.', 2.20, 54.12, 4, '2026-10-17 18:36:30', 18, 0, 0, 0, 0.00, 0.00, 0.00, 0.00, '', '', '', '', '', '', '', 'activo', NULL, 0, 0, '', '', '', 'manual', '');
+INSERT INTO `pieza` (`idpieza`, `pie_codigo`, `pie_desc`, `pie_peso`, `pie_precio`, `pie_cant`, `pie_fechareg`, `idusuario2`, `idlinea`, `idfamilia`, `idmarca`, `pie_largo`, `pie_ancho`, `pie_alto`, `pie_espesor`, `pie_material`, `pie_certificacion`, `pie_organismo`, `pie_procedencia`, `pie_um`, `pie_codbar`, `pie_imagen`, `pie_estado`, `pie_fechaupd`, `idusuario_upd`, `pie_correlativo`, `pie_producto`, `pie_caract`, `pie_medida`, `pie_tipocorrelativo`, `pie_codproveedor`) VALUES
 (233, '14140073', 'HORIZONTAL MULT M_NO 0.73 m', 2.90, 34.87, 0, '2026-10-17 18:37:36', 18, 5, 5, 4, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/233.jpg', 'activo', '2026-12-04 14:45:48', 18, 73, 'HORIZONTAL', 'MULT', '0.73', 'manual', ''),
 (234, '14242001', 'GRAPA ORTOGONAL MULT. M_NO', 1.30, 17.49, 8, '2026-10-17 18:40:40', 18, 5, 32, 4, 0.00, 0.00, 0.00, 0.00, '', '', '', '', '', '', 'public/uploads/images/234.jpg', 'activo', '2026-12-03 10:56:54', 18, 1, 'GRAPA', 'ORTOGONAL MULT.', '', 'auto', ''),
 (235, '14241001', 'GRAPA GIRATORIA MULT M_NO', 1.50, 20.30, 22, '2026-10-20 11:51:48', 18, 5, 31, 4, 0.00, 0.00, 0.00, 0.00, '', '', '', '', '', '', 'public/uploads/images/235.jpg', 'activo', '2026-12-03 10:50:37', 18, 1, 'GRAPA', 'GIRATORIA MULT', '', 'auto', ''),
@@ -17798,7 +17762,6 @@ INSERT INTO `presupuesto` (`idpresupuesto`, `pre_numero`, `pre_fechareg`, `pre_c
 (29, '0025-2026', '2026-07-15 17:10:41', NULL, 18, 27, 4.50, 12.00, 'm', 2, NULL, 0, 1, 0, 3.40, '', '', '', '', 0.00, 0, 0.00, '20614876175', '60 DIAS'),
 (30, '0026-2026', '2026-07-15 17:27:03', NULL, 18, 27, 79.42, 12.00, 'd', 4, NULL, 0, 1, 0, 3.40, '2 DIAS PREVIA ORDEN DE SERVICIO Y FIRMA DE CONTRATO Y LETRA', 'AL CONTADO', '5 DIAS', 'ALMACEN PLANTA MONDELEZ', 800.00, 0, 0.00, '20614876175', 'FLETE IDA/VUELTA'),
 (32, '0028-2026', '2026-07-16 18:00:09', NULL, 18, 69, 4.92, 12.00, 'm', 1, NULL, 1, 3, 0, 3.41, '2 DÍAS, PREVIA ORDEN DE SERVICIO Y FIRMA DE CONTRATO Y LETRA', 'AL CONTADO', '15 DÍAS', 'EN OBRA', 700.00, 0, 0.00, '10108671055', ''),
-(33, '0029-2026', '2026-07-17 14:35:37', NULL, 18, 92, 100.00, 12.00, 's', 2, NULL, 0, 1, 0, 11.00, '2 DÍAS, PREVIA ORDEN DE SERVICIO Y FIRMA DE CONTRATO Y LETRA', 'AL CONTADO', '15 DÍAS', '', 800.00, 0, 0.00, '10108671055', ''),
 (34, '0030-2026', '2026-07-17 17:14:58', NULL, 18, 71, 7.10, 12.00, 'm', 1, NULL, 0, 1, 0, 3.40, '2 DÍAS, PREVIA ORDEN DE SERVICIO Y FIRMA DE CONTRATO Y LETRA', 'AL CONTADO', '15 DÍAS', 'EN OBRA', 0.00, 0, 0.00, '10108671055', ''),
 (35, '0031-2026', '2026-07-17 18:07:49', NULL, 18, 50, 6.98, 12.00, 'm', 1, NULL, 1, 3, 0, 3.41, '2 DÍAS, PREVIA ORDEN DE SERVICIO Y FIRMA DE CONTRATO Y LETRA', 'AL CONTADO', '15 DÍAS', 'EN OBRA', 600.00, 0, 0.00, '10108671055', ''),
 (36, '0032-2026', '2026-07-17 18:21:03', NULL, 18, 71, 17.94, 12.00, 'm', 1, NULL, 0, 3, 0, 3.40, '', '', '', '', 0.00, 0, 0.00, '10108671055', ''),
@@ -17824,7 +17787,6 @@ INSERT INTO `presupuesto` (`idpresupuesto`, `pre_numero`, `pre_fechareg`, `pre_c
 (56, '0052-2026', '2026-08-04 16:45:19', NULL, 18, 71, 886.20, 12.00, 'd', 1, NULL, 0, 1, 0, 3.40, '', '', '', '', 0.00, 0, 0.00, '20614876175', ''),
 (57, '0053-2026', '2026-08-04 17:11:32', NULL, 18, 95, 5.00, 12.00, 'm', 1, NULL, 0, 1, 0, 3.41, '2 DÍAS, PREVIA ORDEN DE SERVICIO Y FIRMA DE CONTRATO Y LETRA', 'AL CONTADO', '15 DÍAS', 'EN OBRA', 300.00, 0, 900.00, '10108671055', ''),
 (59, '0055-2026', '2026-08-05 13:37:34', NULL, 18, 20, 133.00, 12.00, 'd', 4, NULL, 0, 1, 0, 3.40, '', '', '', '', 0.00, 0, 0.00, '20614876175', ''),
-(61, '0057-2026', '2026-08-05 20:26:19', NULL, 18, 96, 29.33, 12.00, 'm', 1, NULL, 0, 1, 0, 3.41, '2 DÍAS, PREVIA ORDEN DE SERVICIO Y FIRMA DE CONTRATO Y LETRA', 'AL CONTADO', '15 DÍAS', 'EN OBRA', 300.00, 0, 0.00, '10108671055', ''),
 (62, '0058-2026', '2026-08-08 12:38:04', NULL, 18, 9, 5.00, 12.00, 'm', 1, NULL, 0, 1, 0, 3.41, '2 DÍAS, PREVIA ORDEN DE SERVICIO Y FIRMA DE CONTRATO Y LETRA', 'AL CONTADO', '15 DÍAS', 'EN OBRA', 700.00, 0, 0.00, '10108671055', ''),
 (63, '0059-2026', '2026-08-10 17:10:24', NULL, 18, 88, 99.94, 12.00, 'd', 3, NULL, 0, 1, 0, 3.81, '2 DIAS PREVIA ORDEN DE SERVICIO Y FIRMA DE CONTRATO Y LETRA', 'AL CONTADO', '5 DIAS', 'Planta Mondelez - Sede Av Venezuela 2470', 400.00, 0, 0.00, '20614876175', 'FLETE IDA Y VUELTA'),
 (64, '0060-2026', '2026-08-11 11:51:31', NULL, 18, 71, 7.00, 12.00, 'm', 1, NULL, 0, 3, 0, 3.41, '2 DÍAS, PREVIA ORDEN DE SERVICIO Y FIRMA DE CONTRATO Y LETRA', 'AL CONTADO', '15 DÍAS', 'EN OBRA', 1000.00, 0, 0.00, '20614876175', ''),
@@ -17997,10 +17959,10 @@ INSERT INTO `presupuesto` (`idpresupuesto`, `pre_numero`, `pre_fechareg`, `pre_c
 (255, '0242-2026', '2026-11-20 13:39:55', NULL, 18, 101, 100.00, 12.00, 'm', 1, NULL, 1, 1, 0, 3.47, '', '', '', '', 0.00, 0, 0.00, '10108671055', ''),
 (256, '0243-2026', '2026-11-21 09:05:15', NULL, 18, 61, 7.00, 12.00, 'm', 1, NULL, 1, 3, 0, 3.47, '', '', '', '', 0.00, 0, 0.00, '10108671055', ''),
 (257, '0244-2026', '2026-11-22 10:41:08', NULL, 18, 19, 7.00, 12.00, 'm', 1, NULL, 0, 2, 0, 3.47, 'DEVOLUCION A LAYHER', 'DEVOLUCION A LAYHER', 'DEVOLUCION A LAYHER', 'DEVOLUCION A LAYHER', 0.00, 0, 0.00, '10108671055', ''),
-(258, '0245-2026', '2026-11-22 14:20:40', NULL, 18, 5, 740.00, 12.00, 'd', 2, NULL, 0, 2, 0, 3.47, '', '', '', '', 600.00, 0, 0.00, '10108671055', '');
-INSERT INTO `presupuesto` (`idpresupuesto`, `pre_numero`, `pre_fechareg`, `pre_correocontact`, `idusuario2`, `idcliente`, `pre_porcenprecio`, `pre_porcsem`, `pre_periodo`, `pre_periodonro`, `pre_piezas`, `pre_verpiezas`, `pre_status`, `pre_devuelto`, `pre_tcambio`, `pre_pentrega`, `pre_fpago`, `pre_voferta`, `pre_lentrega`, `pre_preciotrans`, `pre_nrodiasm`, `pre_preciomyd`, `pre_ruc`, `pre_glosa`) VALUES
+(258, '0245-2026', '2026-11-22 14:20:40', NULL, 18, 5, 740.00, 12.00, 'd', 2, NULL, 0, 2, 0, 3.47, '', '', '', '', 600.00, 0, 0.00, '10108671055', ''),
 (259, '0246-2026', '2026-11-22 20:48:44', NULL, 18, 119, 7.00, 12.00, 'm', 1, NULL, 0, 2, 0, 3.47, 'DEVOLUCION SCAFOLD', 'DEVOLUCION SCAFOLD', 'DEVOLUCION SCAFOLD', 'DEVOLUCION SCAFOLD', 0.00, 0, 0.00, '10108671055', ''),
-(260, '0247-2026', '2026-11-23 15:28:21', NULL, 18, 115, 5.00, 12.00, 'm', 1, NULL, 0, 1, 0, 3.47, '2 DÍAS, PREVIA ORDEN DE SERVICIO Y FIRMA DE CONTRATO Y LETRA', 'AL CONTADO', '5 DIAS', 'ALMACEN', 0.00, 0, 0.00, '10108671055', ''),
+(260, '0247-2026', '2026-11-23 15:28:21', NULL, 18, 115, 5.00, 12.00, 'm', 1, NULL, 0, 1, 0, 3.47, '2 DÍAS, PREVIA ORDEN DE SERVICIO Y FIRMA DE CONTRATO Y LETRA', 'AL CONTADO', '5 DIAS', 'ALMACEN', 0.00, 0, 0.00, '10108671055', '');
+INSERT INTO `presupuesto` (`idpresupuesto`, `pre_numero`, `pre_fechareg`, `pre_correocontact`, `idusuario2`, `idcliente`, `pre_porcenprecio`, `pre_porcsem`, `pre_periodo`, `pre_periodonro`, `pre_piezas`, `pre_verpiezas`, `pre_status`, `pre_devuelto`, `pre_tcambio`, `pre_pentrega`, `pre_fpago`, `pre_voferta`, `pre_lentrega`, `pre_preciotrans`, `pre_nrodiasm`, `pre_preciomyd`, `pre_ruc`, `pre_glosa`) VALUES
 (261, '0248-2026', '2026-11-23 17:47:27', NULL, 18, 45, 7.00, 12.00, 'm', 1, NULL, 0, 2, 0, 3.47, '', '', '', '', 0.00, 0, 0.00, '10108671055', ''),
 (262, '0249-2026', '2026-11-23 17:54:53', NULL, 18, 45, 7.00, 12.00, 'm', 1, NULL, 0, 2, 0, 3.47, '', '', '', '', 0.00, 0, 0.00, '10108671055', ''),
 (263, '0250-2026', '2026-11-23 21:35:51', NULL, 18, 119, 7.00, 12.00, 'm', 1, NULL, 0, 2, 0, 3.41, '', '', '', '', 0.00, 0, 0.00, '10108671055', ''),
@@ -18318,7 +18280,6 @@ INSERT INTO `torre` (`idtorre`, `tor_desc`, `tor_plano`, `tor_fechareg`, `idusua
 (255, 'PIEZAS ADIC. 1.09 Y 2.57 APM', '', '2026-01-15 09:36:14', 17),
 (256, 'TORRE CASACOR - JOCKEY', '', '2026-01-15 17:57:20', 17),
 (257, 'TORRE - DANNY QUIROZ', '', '2026-01-16 11:26:13', 18),
-(258, 'ARMADO Y DESARMADO', '', '2026-01-16 11:47:48', 18),
 (259, 'OBRA CASACOR', '', '2026-01-19 10:10:14', 18),
 (260, 'Dany Quiroz', '', '2026-01-21 14:42:15', 17),
 (261, 'PIEZAS ADICIONALES - P/ ROSALES  - PROSEGUR', '', '2026-01-22 10:15:57', 18),
@@ -18454,7 +18415,6 @@ INSERT INTO `torre` (`idtorre`, `tor_desc`, `tor_plano`, `tor_fechareg`, `idusua
 (401, 'ANDAMIO PARA RODEAR COLECTOR DE 5.14X6.82 M;H=8.00 M_AMERICORP', '', '2026-07-14 16:49:09', 18),
 (402, 'ANDAMIO DE 0.73X2.57M;H=2.00 M_AMERICORP', '', '2026-07-14 16:50:59', 18),
 (403, 'TM 1.57 X 2.57, H=5.00 M PU_FM CONTROL', '', '2026-07-15 15:29:20', 18),
-(405, 'ANDAMIOS ITALIANOS 2 TORRES DE 3 CUERPOS CON NIVELADORES Y ESCALERA INTERIOR MEDIDAS 1.80X1MT X6 MT', '', '2026-07-17 14:32:10', 18),
 (406, 'ANDAMIO FIJO DE 1.57X2.57 M;H=6.00+1.00 DE BARANDA +CONTRANDAMIO DE 1.09_TERRA', '', '2026-07-17 18:05:04', 18),
 (407, 'ANDAMIO FIJO DE 2.07X2.57;H=8.00 M NIVEL DE ULTIMA PLATAFORMA DE TRABAJO+VOLADO DE 1.09 M+ADICIONALES_PROPAMAT', '', '2026-07-21 12:29:28', 18),
 (408, 'PIEZAS DE ANDAMIOS - STP 21/07/26', '', '2026-07-21 15:16:14', 18),
@@ -18496,7 +18456,6 @@ INSERT INTO `torre` (`idtorre`, `tor_desc`, `tor_plano`, `tor_fechareg`, `idusua
 (444, 'TORRE MOVIL DE 1.57X2.07 M;H=4.00 M+1.00 M DE BARANDA', '', '2026-08-04 17:02:50', 18),
 (445, 'TORRE MOVIL DE 1.57X2.07M; H=6.00 M + 1.00 M DE BARANDA', '', '2026-08-05 10:36:20', 18),
 (446, 'TM 2.57X2.57; H=10M P.U', 'plano_l2rwqkcwt1.pdf', '2026-08-05 13:33:58', 18),
-(447, 'ANDAMIOS ITALIANOS DE 8.00 M CON BARANDA DE SEGURIDAD Y RUEDAS CON NIVELADORES', '', '2026-08-05 20:22:33', 18),
 (448, 'ANDAMIO MOVIL DE 1.09X2.57 M;H=2.00 + 1.00 M DE BARANDA', '', '2026-08-07 12:04:33', 18),
 (449, 'TORRE MOVIL DE 1.09X2.57 M;H=4.00+2.00M DE BARANDA +CONTRANDAMIO DE 2.07X1.09 M', '', '2026-08-10 17:04:54', 18),
 (450, 'ANDAMIO DE 1.57X19.43 M;H=4.00 M + 1.00 DE BARANDA', '', '2026-08-11 11:49:10', 18),
@@ -18667,7 +18626,6 @@ INSERT INTO `torre` (`idtorre`, `tor_desc`, `tor_plano`, `tor_fechareg`, `idusua
 (620, 'ANDAMIO FIJO EN \"L\" DE 1.09X5.14 M;H=6.00 M+MENSULA DE 1.09 M', '', '2026-10-28 10:57:33', 18),
 (621, 'TORRE FIJA DE 1.57X2.07M CON REDUCCION A 1.57X1.57M;H=9.50M+TOPES', '', '2026-10-28 15:59:38', 18),
 (622, 'TORRES PARA UPN LIMA', '', '2026-10-29 09:18:18', 19),
-(623, 'TORRE MOVIL DE 1.57X2.07 M ;H=5.00 M+ 1.00 M DE BARANDA', '', '2026-10-29 15:53:51', 18),
 (624, 'ANDAMIO MOVIL DE 1.57X2.07 M;H=5.50_L_PROMOTORA', '', '2026-10-29 19:47:18', 18),
 (625, 'ANDAMIO MOVIL DE 2.07X2.07 M;H=5.50_A_PROMOTORA', '', '2026-10-29 20:05:59', 18),
 (626, 'FACHADA DE 0.73X14.43M;H=13.50M+VOLADOS DE 1.09M+ANCLAJES+PUNTALES - MARCA PROPIA ANDAR', '', '2026-10-30 15:22:19', 18),
@@ -18695,11 +18653,11 @@ INSERT INTO `torre` (`idtorre`, `tor_desc`, `tor_plano`, `tor_fechareg`, `idusua
 (649, 'LISTADO DE ANDAMIOS -SERV. EN CLARIFICADOR MCP - ANDAR', '', '2026-11-12 15:37:36', 19),
 (650, 'LISTADO DE ANDAMIOS -SERV. EN CLARIFICADOR MCP - SCAFORS', '', '2026-11-12 15:59:46', 19),
 (651, 'PIEZAS FALTANTES - MACOMSAC', '', '2026-11-12 16:38:17', 19),
-(652, 'ANDAMIO INTERIOR DE 3.07X3.07+VOLADOS DE 0.73 Y 1.09 M;H=20.00 M +TOPES_TEMPLO', '', '2026-11-12 16:50:47', 18);
-INSERT INTO `torre` (`idtorre`, `tor_desc`, `tor_plano`, `tor_fechareg`, `idusuario2`) VALUES
+(652, 'ANDAMIO INTERIOR DE 3.07X3.07+VOLADOS DE 0.73 Y 1.09 M;H=20.00 M +TOPES_TEMPLO', '', '2026-11-12 16:50:47', 18),
 (653, 'ANDAMIO EXTERIOR DE 10.78X10.78+VOLADOS DE 0.73 Y 1.09 M;H=20.00 M +TOPES_TEMPLO', '', '2026-11-12 17:55:54', 18),
 (654, 'ANDAMIO FACHADA PARA TODO EL PERIMETRO DEL TEMPLO (NIVEL 1) DE 52X52M; H=10.00 M + CONTRANDAMIO', '', '2026-11-13 10:13:32', 19),
-(655, 'ANDAMIO FACHADA PARA TODO EL PERIMETRO DE LA TORRE TEMPLO DE H=16.00M', '', '2026-11-13 10:20:27', 19),
+(655, 'ANDAMIO FACHADA PARA TODO EL PERIMETRO DE LA TORRE TEMPLO DE H=16.00M', '', '2026-11-13 10:20:27', 19);
+INSERT INTO `torre` (`idtorre`, `tor_desc`, `tor_plano`, `tor_fechareg`, `idusuario2`) VALUES
 (656, 'ANDAMIO FACHADA PARA TODO EL PERIMETRO DEL EDIFICIO AUXILIAR (QUE CUBRA 1° Y 2° NIVEL) DE 22.00X43.00 M; H=8.00M', '', '2026-11-13 10:24:27', 19),
 (657, 'ANDAMIO DE 1.57X2.57M;H=4.00M_13-11', '', '2026-11-13 15:41:37', 18),
 (658, 'FACHADA DE 1.09X12.86M;H=12.00M+CONTRANDAMIO_SAN NICOLÁS', '', '2026-11-13 15:53:23', 18),
@@ -21330,7 +21288,7 @@ ALTER TABLE `ajuste_inventario_detalle`
 -- AUTO_INCREMENT de la tabla `auditoria_pieza`
 --
 ALTER TABLE `auditoria_pieza`
-  MODIFY `id_auditoria` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=213;
+  MODIFY `id_auditoria` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=217;
 
 --
 -- AUTO_INCREMENT de la tabla `auditoria_usuario`
@@ -21456,7 +21414,7 @@ ALTER TABLE `tipousuario`
 -- AUTO_INCREMENT de la tabla `torre`
 --
 ALTER TABLE `torre`
-  MODIFY `idtorre` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=711;
+  MODIFY `idtorre` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=712;
 
 --
 -- AUTO_INCREMENT de la tabla `transportista`
