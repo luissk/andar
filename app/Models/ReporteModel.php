@@ -5,8 +5,10 @@ use CodeIgniter\Model;
 
 class ReporteModel extends Model{
 
-    //Obra no es una bodega de movimientos manuales: se calcula desde las guias (salidas) y las devoluciones
-    const BODEGA_OBRA = 4;
+    //Obra y Proveedores no son bodegas de movimientos manuales: se calculan desde las guias (salidas) y las devoluciones.
+    //Obra = piezas propias en poder del cliente. Proveedores = piezas de terceros que se despacharon y aun no se devuelven.
+    const BODEGA_OBRA        = 4;
+    const BODEGA_PROVEEDORES = 6;
 
     //AUTOCOMPLETADO: busca por codigo o descripcion
     public function buscarPiezasKardex($cri = ''){
@@ -44,7 +46,7 @@ class ReporteModel extends Model{
 
     //BODEGAS QUE TIENEN KARDEX (las que admiten movimientos manuales)
     public function getBodegasKardexCbo(){
-        $query = "select idbodega, bod_codigo, bod_nombre from bodega where bod_manual = 1 or idbodega = ".self::BODEGA_OBRA." order by bod_orden asc";
+        $query = "select idbodega, bod_codigo, bod_nombre from bodega where bod_manual = 1 or idbodega in (".self::BODEGA_OBRA.",".self::BODEGA_PROVEEDORES.") order by bod_orden asc";
 
         $st = $this->db->query($query);
 
@@ -52,9 +54,9 @@ class ReporteModel extends Model{
     }
 
     public function getBodegaKardex($idbodega){
-        $query = "select idbodega, bod_codigo, bod_nombre from bodega where idbodega = ? and (bod_manual = 1 or idbodega = ?)";
+        $query = "select idbodega, bod_codigo, bod_nombre from bodega where idbodega = ? and (bod_manual = 1 or idbodega in (?, ?))";
 
-        $st = $this->db->query($query, [$idbodega, self::BODEGA_OBRA]);
+        $st = $this->db->query($query, [$idbodega, self::BODEGA_OBRA, self::BODEGA_PROVEEDORES]);
 
         return $st->getRowArray();
     }
@@ -64,21 +66,23 @@ class ReporteModel extends Model{
     public function getMovimientosAntes($idpieza, $desde, $idbodega = PiezaModel::BODEGA_OPERATIVO){
         $bod = (int)$idbodega;
 
-        //Obra: ingresa lo despachado en guias y sale lo devuelto
-        if( $bod === self::BODEGA_OBRA ){
+        //Obra (propio) y Proveedores (externo): ingresa lo despachado en guias y sale lo devuelto
+        if( $bod === self::BODEGA_OBRA || $bod === self::BODEGA_PROVEEDORES ){
+            $origen = ($bod === self::BODEGA_OBRA) ? 'propio' : 'externo';
+
             $query = "select
                 IFNULL((select sum(gdd.cantidad_devuelta)
                         from guia_devolucion_detalle gdd
                         inner join guia g on gdd.idguia=g.idguia
-                        where gdd.idpieza=? and gdd.dp_origen='propio' and g.gui_status in (2,3)
+                        where gdd.idpieza=? and gdd.dp_origen=? and g.gui_status in (2,3)
                         and date(gdd.gdd_fecha) < ?),0) as salidas,
                 IFNULL((select sum(gsd.cantidad_enviada)
                         from guia_salida_detalle gsd
                         inner join guia g on gsd.idguia=g.idguia
-                        where gsd.idpieza=? and gsd.dp_origen='propio' and g.gui_status in (2,3)
+                        where gsd.idpieza=? and gsd.dp_origen=? and g.gui_status in (2,3)
                         and g.gui_fechatraslado < ?),0) as ingresos";
 
-            $st = $this->db->query($query, [$idpieza, $desde, $idpieza, $desde]);
+            $st = $this->db->query($query, [$idpieza, $origen, $desde, $idpieza, $origen, $desde]);
 
             return $st->getRowArray();
         }
@@ -138,44 +142,53 @@ class ReporteModel extends Model{
                     case when ms.mov_tipo = 'TRASLADO' and t.idtraslado is not null
                          then concat(' | ', case when ms.mov_cantidad < 0 then 'A ' else 'DE ' end,
                                      case when ms.idbodega = t.idbodega_origen then bd.bod_nombre else bo.bod_nombre end)
-                         else '' end) as ref_manual
+                         else '' end) as ref_manual, 0 as idpresupuesto
             from movimiento_stock ms
             left join traslado t on ms.mov_tipo = 'TRASLADO' and t.idtraslado = ms.mov_iddoc
             left join bodega bo on t.idbodega_origen = bo.idbodega
             left join bodega bd on t.idbodega_destino = bd.idbodega
             where ms.idpieza=? and ms.idbodega=? and date(ms.mov_fecha) between ? and ?";
 
-        //Obra: ingresos = piezas despachadas por guia, salidas = piezas devueltas
-        if( $bod === self::BODEGA_OBRA ){
+        //Obra (piezas propias) y Proveedores (piezas de terceros): ingresos = piezas despachadas por guia, salidas = piezas devueltas.
+        //En Proveedores la referencia agrega el nombre del proveedor.
+        if( $bod === self::BODEGA_OBRA || $bod === self::BODEGA_PROVEEDORES ){
+            $origen = ($bod === self::BODEGA_OBRA) ? 'propio' : 'externo';
+
             $query = "select m.* from (
                 select g.gui_fechatraslado as fecha, 0 as orden, 'ALQUILER' as transaccion,
-                    g.gui_nro, c.cli_nombrerazon as cliente, '' as ticket,
-                    sum(gsd.cantidad_enviada) as ingreso, 0 as salida, '' as ref_manual
+                    g.gui_nro,
+                    case when gsd.dp_origen = 'externo' then concat(c.cli_nombrerazon, ' | PROV. ', IFNULL(pr.pro_razon,'')) else c.cli_nombrerazon end as cliente,
+                    '' as ticket,
+                    sum(gsd.cantidad_enviada) as ingreso, 0 as salida, '' as ref_manual, g.idpresupuesto as idpresupuesto
                 from guia_salida_detalle gsd
                 inner join guia g on gsd.idguia=g.idguia
                 inner join presupuesto pre on g.idpresupuesto=pre.idpresupuesto
                 inner join cliente c on pre.idcliente=c.idcliente
-                where gsd.idpieza=? and gsd.dp_origen='propio' and g.gui_status in (2,3)
+                left join proveedor pr on gsd.idproveedor=pr.idproveedor
+                where gsd.idpieza=? and gsd.dp_origen=? and g.gui_status in (2,3)
                 and g.gui_fechatraslado between ? and ?
-                group by g.idguia, g.gui_fechatraslado, g.gui_nro, c.cli_nombrerazon
+                group by g.idguia, g.gui_fechatraslado, g.gui_nro, c.cli_nombrerazon, gsd.dp_origen, gsd.idproveedor, pr.pro_razon, g.idpresupuesto
 
                 union all
 
                 select date(gdd.gdd_fecha) as fecha, 1 as orden, 'DEVOLUCION' as transaccion,
-                    g.gui_nro, c.cli_nombrerazon as cliente, gdc.gdc_numero_ticket as ticket,
-                    0 as ingreso, sum(gdd.cantidad_devuelta) as salida, '' as ref_manual
+                    g.gui_nro,
+                    case when gdd.dp_origen = 'externo' then concat(c.cli_nombrerazon, ' | PROV. ', IFNULL(pr.pro_razon,'')) else c.cli_nombrerazon end as cliente,
+                    gdc.gdc_numero_ticket as ticket,
+                    0 as ingreso, sum(gdd.cantidad_devuelta) as salida, '' as ref_manual, g.idpresupuesto as idpresupuesto
                 from guia_devolucion_detalle gdd
                 inner join guia_devolucion_cabecera gdc on gdd.idguia_dev_cab=gdc.idguia_dev_cab
                 inner join guia g on gdd.idguia=g.idguia
                 inner join presupuesto pre on g.idpresupuesto=pre.idpresupuesto
                 inner join cliente c on pre.idcliente=c.idcliente
-                where gdd.idpieza=? and gdd.dp_origen='propio' and g.gui_status in (2,3)
+                left join proveedor pr on gdd.idproveedor=pr.idproveedor
+                where gdd.idpieza=? and gdd.dp_origen=? and g.gui_status in (2,3)
                 and date(gdd.gdd_fecha) between ? and ?
-                group by gdc.idguia_dev_cab, date(gdd.gdd_fecha), g.gui_nro, c.cli_nombrerazon, gdc.gdc_numero_ticket
+                group by gdc.idguia_dev_cab, date(gdd.gdd_fecha), g.gui_nro, c.cli_nombrerazon, gdc.gdc_numero_ticket, gdd.dp_origen, gdd.idproveedor, pr.pro_razon, g.idpresupuesto
             ) m
             order by m.fecha asc, m.orden asc, m.gui_nro asc";
 
-            $st = $this->db->query($query, [$idpieza, $desde, $hasta, $idpieza, $desde, $hasta]);
+            $st = $this->db->query($query, [$idpieza, $origen, $desde, $hasta, $idpieza, $origen, $desde, $hasta]);
 
             return $st->getResultArray();
         }
@@ -184,20 +197,20 @@ class ReporteModel extends Model{
             $query = "select m.* from (
                 select g.gui_fechatraslado as fecha, 1 as orden, 'ALQUILER' as transaccion,
                     g.gui_nro, c.cli_nombrerazon as cliente, '' as ticket,
-                    0 as ingreso, sum(gsd.cantidad_enviada) as salida, '' as ref_manual
+                    0 as ingreso, sum(gsd.cantidad_enviada) as salida, '' as ref_manual, g.idpresupuesto as idpresupuesto
                 from guia_salida_detalle gsd
                 inner join guia g on gsd.idguia=g.idguia
                 inner join presupuesto pre on g.idpresupuesto=pre.idpresupuesto
                 inner join cliente c on pre.idcliente=c.idcliente
                 where gsd.idpieza=? and gsd.dp_origen='propio' and g.gui_status in (2,3)
                 and g.gui_fechatraslado between ? and ?
-                group by g.idguia, g.gui_fechatraslado, g.gui_nro, c.cli_nombrerazon
+                group by g.idguia, g.gui_fechatraslado, g.gui_nro, c.cli_nombrerazon, g.idpresupuesto
 
                 union all
 
                 select date(gdd.gdd_fecha) as fecha, 0 as orden, 'DEVOLUCION' as transaccion,
                     g.gui_nro, c.cli_nombrerazon as cliente, gdc.gdc_numero_ticket as ticket,
-                    sum(gdd.cantidad_devuelta) as ingreso, 0 as salida, '' as ref_manual
+                    sum(gdd.cantidad_devuelta) as ingreso, 0 as salida, '' as ref_manual, g.idpresupuesto as idpresupuesto
                 from guia_devolucion_detalle gdd
                 inner join guia_devolucion_cabecera gdc on gdd.idguia_dev_cab=gdc.idguia_dev_cab
                 inner join guia g on gdd.idguia=g.idguia
@@ -205,7 +218,7 @@ class ReporteModel extends Model{
                 inner join cliente c on pre.idcliente=c.idcliente
                 where gdd.idpieza=? and gdd.dp_origen='propio' and g.gui_status in (2,3)
                 and date(gdd.gdd_fecha) between ? and ?
-                group by gdc.idguia_dev_cab, date(gdd.gdd_fecha), g.gui_nro, c.cli_nombrerazon, gdc.gdc_numero_ticket
+                group by gdc.idguia_dev_cab, date(gdd.gdd_fecha), g.gui_nro, c.cli_nombrerazon, gdc.gdc_numero_ticket, g.idpresupuesto
 
                 union all
 
@@ -283,6 +296,24 @@ class ReporteModel extends Model{
         $st = $this->db->query($query, [$mant]);
 
         return $st->getResultArray();
+    }
+
+    //CODIGO Y DESCRIPCION QUE TENIA LA PIEZA EN CADA PRESUPUESTO (historico guardado en detalle_presupuesto_piezas)
+    //Devuelve [idpresupuesto => ['cod' => ..., 'desc' => ...]]
+    public function getHistoricoPiezaPresupuestos($idpieza){
+        $query = "select idpresupuesto, dp_cod_hist, dp_desc_hist
+        from detalle_presupuesto_piezas
+        where idpieza = ?
+        order by iddetalle_pre_pie asc";
+
+        $st = $this->db->query($query, [$idpieza]);
+
+        $res = [];
+        foreach( $st->getResultArray() as $r ){
+            $res[(int)$r['idpresupuesto']] = ['cod' => $r['dp_cod_hist'], 'desc' => $r['dp_desc_hist']];
+        }
+
+        return $res;
     }
 
 }

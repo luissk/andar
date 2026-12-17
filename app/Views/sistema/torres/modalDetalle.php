@@ -54,6 +54,8 @@ echo "</pre>"; */
                                 <th style="width: 20px;">#</th>
                                 <th>Codigo</th>
                                 <th>Pieza</th>
+                                <th>Linea</th>
+                                <th>Familia</th>
                                 <th style="width: 90px;">Cantidad</th>
                                 <th>Precio</th>
                             </tr>
@@ -70,6 +72,8 @@ echo "</pre>"; */
                                 echo '<td>'.$c.'</td>';
                                 echo '<td>'.$d['pie_codigo'].'</td>';
                                 echo '<td>'.$d['pie_desc'].'</td>';
+                                echo '<td>'.$d['lineadesc'].'</td>';
+                                echo '<td>'.$d['familiadesc'].'</td>';
                                 echo '<td>'.$d['dt_cantidad'].'</td>';
                                 echo '<td>S/. '.($d['dt_cantidad'] * $d['pie_precio']).'</td>';
 
@@ -81,15 +85,15 @@ echo "</pre>"; */
                         </tbody>
                         <tfoot>
                             <tr>
-                                <th colspan="4" class="text-end">Sub total</th>
+                                <th colspan="6" class="text-end">Sub total</th>
                                 <th>S/. <?=$sum?></th>
                             </tr>
                             <tr>
-                                <th colspan="4" class="text-end">IGV</th>
+                                <th colspan="6" class="text-end">IGV</th>
                                 <th>S/. <?=number_format($igv,2,".","")?></th>
                             </tr>
                             <tr>
-                                <th colspan="4" class="text-end">Total</th>
+                                <th colspan="6" class="text-end">Total</th>
                                 <th>S/. <?=number_format($total,2,".","")?></th>
                             </tr>
                         </tfoot>

@@ -425,7 +425,7 @@ function dibujaFilas(){
             filahtml += `
             <tr style='color:#666; font-size:15px; display:${isChecked}' id='piezas${i.id}' class='piezasOcultas'>
                 <td>${cont}.${cont2}</td>
-                <td>${j[0]}</td>                
+                <td>${j[5]} - ${j[0]}</td>                
                 <td>${j[2] * i.cant}</td>
                 <td>${j[4]}</td>
                 <td>${(j[4] * (j[2] * i.cant)).toFixed(2)}</td>

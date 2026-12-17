@@ -211,7 +211,9 @@ class TrasladoModel extends Model{
         $baja = PiezaModel::BODEGA_BAJA;
         $like = $this->db->escapeLikeString($cri);
 
-        $query = "select p.idpieza, p.pie_codigo, p.pie_desc, IFNULL(mk.marca,'') as marca,
+        $query = "select p.idpieza, p.pie_codigo, p.pie_desc, p.pie_peso, IFNULL(mk.marca,'') as marca,
+                IFNULL(concat(l.linea,' - ',l.lineadesc),'') as linea,
+                IFNULL(concat(f.familia,' - ',f.familiadesc),'') as familia,
             {$s['actual']} as operativo,
             IFNULL((select sum(ms.mov_cantidad) from movimiento_stock ms where ms.idpieza = p.idpieza and ms.idbodega = $mant),0) as mantenimiento,
             {$s['en_obra']} as obra,
@@ -219,6 +221,8 @@ class TrasladoModel extends Model{
             {$s['externo']} as proveedores
         from pieza p
         left join piezamarca mk on p.idmarca = mk.idmarca
+        left join piezalinea l on p.idlinea = l.idlinea
+        left join piezafamilia f on p.idfamilia = f.idfamilia
         where (p.pie_codigo LIKE '%$like%' or p.pie_desc LIKE '%$like%')
         order by p.pie_codigo asc";
 

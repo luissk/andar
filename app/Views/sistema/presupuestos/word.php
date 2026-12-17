@@ -232,7 +232,7 @@ if( $nrodias != '' && $nrodias != 0 ) $peri = 'Días';
 
                             echo "<tr>";
                             echo "<td class='piezas-td'>$c.$c2</td>";
-                            echo "<td class='piezas-td' style='text-align:left;'>".$pi['dp_desc_hist']."</td>";
+                            echo "<td class='piezas-td' style='text-align:left;'>".$pi['dp_cod_hist']." - ".$pi['dp_desc_hist']."</td>";
                             echo "<td class='piezas-td'></td>";
                             echo "<td class='piezas-td'>".$pi['dp_cant_x_torre'] * $d['dp_cant']."</td>";
                             echo "<td class='piezas-td price'>S/. ".number_format($tott/($pi['dp_cant_x_torre'] * $d['dp_cant']),2,".","")."</td>";

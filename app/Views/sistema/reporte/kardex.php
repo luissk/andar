@@ -126,7 +126,7 @@ function pintarKardex(k){
         html += '<tr>' +
             '<td>' + m.fecha + '</td>' +
             '<td>' + esc(m.transaccion) + '</td>' +
-            '<td>' + esc(m.referencia) + '</td>' +
+            '<td>' + esc(m.referencia) + (m.antes ? '<div class="text-muted" style="font-size:.72em">' + esc(m.antes) + '</div>' : '') + '</td>' +
             '<td></td>' +
             '<td class="text-end">' + (m.ingreso > 0 ? m.ingreso : '') + '</td>' +
             '<td class="text-end">' + (m.salida > 0 ? m.salida : '') + '</td>' +

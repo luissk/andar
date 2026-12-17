@@ -169,7 +169,7 @@ class PiezaModel extends Model{
     }
 
     public function getPiezasAjax($cri = ''){
-        $sql = $cri != '' ? " and p.pie_desc LIKE '%" . $this->db->escapeLikeString($cri) . "%' " : '';
+        $sql = $cri != '' ? " and (pie_codigo LIKE '%" . $this->db->escapeLikeString($cri) . "%' or pie_desc LIKE '%" . $this->db->escapeLikeString($cri) . "%') " : '';
         $s = $this->sqlStock('p');
 
         $query = "SELECT 
@@ -185,6 +185,7 @@ class PiezaModel extends Model{
             p.pie_organismo, p.pie_procedencia, p.pie_um, p.pie_codbar, p.pie_imagen, p.pie_estado, p.pie_fechaupd, p.idusuario_upd, 
             p.pie_correlativo, p.pie_producto, p.pie_caract, p.pie_medida, p.pie_tipocorrelativo, p.pie_codproveedor,
             p.pie_fechaupd,usu.usu_usuario as creador, usu2.usu_usuario as modificador,
+            mk.marca,l.lineadesc,f.familiadesc,
             
             {$s['en_obra']} AS stock_en_obra,
             {$s['externo']} AS stock_alquilado_externo,
@@ -192,7 +193,10 @@ class PiezaModel extends Model{
 
         FROM pieza p 
         inner join usuario usu on p.idusuario2=usu.idusuario 
-        left join usuario usu2 on p.idusuario_upd=usu2.idusuario
+        left join usuario usu2 on p.idusuario_upd=usu2.idusuario 
+        left join piezamarca mk on p.idmarca = mk.idmarca 
+        left join piezalinea l on p.idlinea=l.idlinea
+        left join piezafamilia f on p.idfamilia=f.idfamilia
         WHERE p.idpieza IS NOT NULL $sql
         ORDER BY p.idpieza DESC";
 

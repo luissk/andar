@@ -17,6 +17,7 @@ class TorreModel extends Model{
         $sql = $cri != '' ? " and tor_desc LIKE '%" . $this->db->escapeLikeString($cri) . "%' " : '';
 
         $query = "select * from torre where idtorre is not null $sql
+        order by idtorre desc
         limit ?,?";
 
         $st = $this->db->query($query, [$desde, $hasta]);
@@ -59,9 +60,13 @@ class TorreModel extends Model{
     }
 
     public function getDetalleTorre($idtorre){
-        $query = "select dt.idtorre,dt.idpieza,dt.dt_cantidad,pi.pie_codigo,pi.pie_desc,pi.pie_precio,(dt.dt_cantidad * pi.pie_precio) total,pi.pie_peso
+        $query = "select dt.idtorre,dt.idpieza,dt.dt_cantidad,pi.pie_codigo,pi.pie_desc,pi.pie_precio,(dt.dt_cantidad * pi.pie_precio) total,pi.pie_peso,
+            mk.marca,l.lineadesc,f.familiadesc
         from detalle_torre dt
         inner join pieza pi on dt.idpieza=pi.idpieza
+        left join piezamarca mk on pi.idmarca = mk.idmarca 
+        left join piezalinea l on pi.idlinea=l.idlinea
+        left join piezafamilia f on pi.idfamilia=f.idfamilia
         where dt.idtorre=?";
 
         $st = $this->db->query($query,[$idtorre]);

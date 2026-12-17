@@ -119,7 +119,10 @@ $(".editar").on('click', function(e){
     for( let i of arrd ){
         let item = {
             id:i.idpieza,
-            text:i.pie_desc,
+            text:i.pie_codigo + ' - ' + i.pie_desc,
+            linea:i.lineadesc ?? '',
+            familia:i.familiadesc ?? '',
+            marca:i.marca ?? '',
             cant:i.dt_cantidad
         }
         items.push(item);//items fue declarado en el index.php

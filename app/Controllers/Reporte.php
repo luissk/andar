@@ -163,7 +163,7 @@ class Reporte extends BaseController
             $tabla .= '<tr>
                 <td border="1">'.$m['fecha'].'</td>
                 <td border="1">'.$e($m['transaccion']).'</td>
-                <td border="1">'.$e($m['referencia']).'</td>
+                <td border="1">'.$e($m['referencia']).($m['antes'] != '' ? '<br style="mso-data-placement:same-cell" /><span style="font-size:8pt;color:#777777">'.$e($m['antes']).'</span>' : '').'</td>
                 <td border="1"></td>
                 <td border="1" align="right">'.($m['ingreso'] > 0 ? $m['ingreso'] : '').'</td>
                 <td border="1" align="right">'.($m['salida'] > 0 ? $m['salida'] : '').'</td>
@@ -769,6 +769,10 @@ class Reporte extends BaseController
         $totalSalida  = 0;
         $movimientos  = [];
 
+        //Como se llamaba la pieza en cada presupuesto (por si su codigo o descripcion cambiaron despues)
+        $historico = $this->modeloReporte->getHistoricoPiezaPresupuestos($idpieza);
+        $norm      = function($s){ return mb_strtolower(preg_replace('/\s+/', ' ', trim((string)$s)), 'UTF-8'); };
+
         foreach( $this->modeloReporte->getMovimientosKardex($idpieza, $desde, $hasta, $idbodega) as $m ){
             $ingreso = (int)$m['ingreso'];
             $salida  = (int)$m['salida'];
@@ -785,10 +789,24 @@ class Reporte extends BaseController
                 $referencia = $m['ref_manual'] != '' ? $m['ref_manual'] : $m['gui_nro'];
             }
 
+            //Si el codigo o la descripcion eran otros cuando se hizo el presupuesto de esa guia, se informa como figuraba
+            $nombreAnt = '';
+            $idpre     = isset($m['idpresupuesto']) ? (int)$m['idpresupuesto'] : 0;
+            if( $idpre > 0 && isset($historico[$idpre]) ){
+                $h       = $historico[$idpre];
+                $difCod  = $norm($h['cod'])  != $norm($pieza['pie_codigo']);
+                $difDesc = $norm($h['desc']) != $norm($pieza['pie_desc']);
+
+                if( $difCod && $difDesc )  $nombreAnt = 'Antes: '.$h['cod'].' - '.$h['desc'];
+                elseif( $difCod )          $nombreAnt = 'Código anterior: '.$h['cod'];
+                elseif( $difDesc )         $nombreAnt = 'Descripción anterior: '.$h['desc'];
+            }
+
             $movimientos[] = [
                 'fecha'       => date('d/m/Y', strtotime($m['fecha'])),
                 'transaccion' => $m['transaccion'],
                 'referencia'  => $referencia,
+                'antes'       => $nombreAnt,
                 'ingreso'     => $ingreso,
                 'salida'      => $salida,
                 'saldo'       => $saldo,

@@ -124,7 +124,7 @@ echo "</pre>"; */
 
                                             echo "<tr style='color:#666'>";
                                             echo "<td>$c.$c2.</td>";
-                                            echo "<td>".$pi['dp_desc_hist']."</td>";
+                                            echo "<td>".$pi['dp_cod_hist']." - ".$pi['dp_desc_hist']."</td>";
                                             echo "<td>".$pi['dp_cant_x_torre'] * $pi['dp_cant_x_presu']."</td>";
                                             echo "<td>".$pie_peso."</td>";
                                             echo "<td>".number_format($pie_peso_t,2,".","")."</td>";

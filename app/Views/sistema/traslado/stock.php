@@ -61,7 +61,7 @@ function pintarStock(res){
 
     let html = '<table class="table table-bordered table-sm table-hover align-middle w-100" id="tblStock">' +
         '<thead class="table-light text-center"><tr>' +
-        '<th>CÓDIGO</th><th>PRODUCTO</th><th>MARCA</th>' +
+        '<th>CÓDIGO</th><th>PRODUCTO</th><th>LÍNEA</th><th>FAMILIA</th><th>MARCA</th><th>PESO UNIT. (KG)</th>' +
         '<th>OPERATIVO</th><th>MANTENIMIENTO</th><th>OBRA</th><th>BAJA</th><th>TOTAL PROPIO</th><th>PROVEEDORES</th>' +
         '</tr></thead><tbody>';
 
@@ -69,7 +69,10 @@ function pintarStock(res){
         html += '<tr>' +
             '<td>' + esc(f.codigo) + '</td>' +
             '<td>' + esc(f.desc) + '</td>' +
+            '<td>' + esc(f.linea) + '</td>' +
+            '<td>' + esc(f.familia) + '</td>' +
             '<td>' + esc(f.marca) + '</td>' +
+            '<td class="text-end">' + f.peso + '</td>' +
             '<td class="text-end' + (f.operativo < 0 ? ' text-danger fw-bold' : '') + '">' + f.operativo + '</td>' +
             '<td class="text-end">' + f.mantenimiento + '</td>' +
             '<td class="text-end">' + f.obra + '</td>' +
@@ -81,7 +84,7 @@ function pintarStock(res){
 
     let t = res.totales;
     html += '</tbody><tfoot><tr class="fw-bold table-light">' +
-        '<td colspan="3" class="text-end">TOTALES</td>' +
+        '<td colspan="6" class="text-end">TOTALES</td>' +
         '<td class="text-end">' + t.operativo + '</td>' +
         '<td class="text-end">' + t.mantenimiento + '</td>' +
         '<td class="text-end">' + t.obra + '</td>' +

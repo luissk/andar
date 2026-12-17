@@ -42,10 +42,14 @@ class Torre extends BaseController
                 if( $piezas ){
                     $pData = array();
                     foreach( $piezas as $p ){
-                        $data['id']     = $p['idpieza'];
-                        $data['text']   = $p['pie_desc'];
-                        $data['codigo'] = $p['pie_codigo'];
-                        $data['cant']   = $p['cantidad_inicial'];
+                        $data['id']      = $p['idpieza'];
+                        $data['text']    = $p['pie_codigo']." - ".$p['pie_desc'];
+                        $data['codigo']  = $p['pie_codigo'];
+                        $data['cant']    = $p['cantidad_inicial'];
+
+                        $data['marca']   = $p['marca'];
+                        $data['linea']   = $p['lineadesc'];
+                        $data['familia'] = $p['familiadesc'];
 
                         array_push($pData, $data);
                     }
@@ -108,9 +112,12 @@ class Torre extends BaseController
             $data = [];
             foreach ($detalle as $row) {
                 $data[] = [
-                    "id"   => $row['idpieza'],
-                    "text" => $row['pie_desc'],
-                    "cant" => $row['dt_cantidad'],
+                    "id"      => $row['idpieza'],
+                    "text"    => $row['pie_codigo']." - ".$row['pie_desc'],
+                    "cant"    => $row['dt_cantidad'],
+                    "linea"   => $row['lineadesc'] ?? '',
+                    "familia" => $row['familiadesc'] ?? '',
+                    "marca"   => $row['marca'] ?? '',
                 ];
             }
             echo json_encode(["data" => $data]);
@@ -407,6 +414,8 @@ class Torre extends BaseController
                     <th>TORRE</th>
                     <th>CODIGO</th>
                     <th>PIEZA</th>
+                    <th>LINEA</th>
+                    <th>FAMILIA</th>
                     <th>CANT</th>
                     <th>PRECIO U</th>
                     <th>PRECIO T</th>
@@ -422,6 +431,8 @@ class Torre extends BaseController
                         <td>".$torre['tor_desc']."</td>
                         <td>".$d['pie_codigo']."</td>
                         <td>".$d['pie_desc']."</td>
+                        <td>".$d['lineadesc']."</td>
+                        <td>".$d['familiadesc']."</td>
                         <td>".$d['dt_cantidad']."</td>
                         <td>".$d['pie_precio']."</td>
                         <td>".$d['total']."</td>

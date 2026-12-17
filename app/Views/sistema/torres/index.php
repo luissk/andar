@@ -48,7 +48,7 @@
 </div>
 
 <div class="modal fade" id="modalTorre" tabindex="-1" aria-labelledby="modalTorreLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog modal-xl">
         <div class="modal-content">
             <div class="modal-header py-2">
                 <h1 class="modal-title fs-5" id="tituloModal">Formulario Torre</h1>
@@ -88,6 +88,9 @@
                                     <tr>
                                         <th style="width: 15px">#</th>
                                         <th>Pieza</th>
+                                        <th>Linea</th>
+                                        <th>Familia</th>
+                                        <th>Marca</th>
                                         <th style="width: 100px;">Cantidad</th>
                                         <th style="width: 80px;">Quitar</th>
                                     </tr>
@@ -131,6 +134,9 @@ function dibujaFilas(){
                 ${cont}
             </td>
             <td>${i.text}</td>
+            <td>${i.linea}</td>
+            <td>${i.familia}</td>
+            <td>${i.marca}</td>
             <td><input type="text" value="${i.cant}" id="c${i.id}" data-id=${i.id} class="form-control form-control-sm numerosindecimal"></td>
             <td class='text-center'><a onclick="eliminarItem(${i.id})"><i class='fas fa-trash-alt'></i></a></td>
             </tr>
@@ -243,7 +249,7 @@ $(function(){
         placeholder: 'Buscar piezas...',
     });
 
-    $("#piezas").on('change', function(e){
+    /* $("#piezas").on('change', function(e){
         let id = $(this).val(),
             text = $("#piezas option:selected").text();
 
@@ -265,6 +271,38 @@ $(function(){
                 icon: "error"
             });
         }        
+    }); */
+
+    $("#piezas").on('select2:select', function(e){
+        let d = e.params.data;
+        console.log(d);
+        let id = d.id,
+            text = d.text,
+            linea = d.linea ?? '',
+            familia = d.familia ?? '',
+            marca = d.marca ?? '';
+
+        if( id == '' || id == undefined ) return;
+
+        let item = {
+            id,
+            text,
+            linea,
+            familia,
+            marca,
+            cant:1
+        }
+
+        let existe = items.find(x => x.id === id);
+        if(existe === undefined && id != ''){
+            items.push(item);
+            dibujaFilas();         
+        }else{
+            Swal.fire({
+                title: "La pieza ya fue agregada.",
+                icon: "error"
+            });
+        }
     });
 
 

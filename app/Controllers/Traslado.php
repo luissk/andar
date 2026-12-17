@@ -455,12 +455,12 @@ class Traslado extends BaseController
 
         $tabla = '<meta charset="utf-8">
         <table>
-            <tr><td colspan="9" style="font-weight:bold;color:#1F3864">ANDAMIOS ANDAR</td></tr>
-            <tr><td colspan="9" style="font-weight:bold;color:#1F3864">STOCK POR BODEGA</td></tr>
-            <tr><td colspan="9" style="font-weight:bold;color:#1F3864">Al '.date('d/m/Y H:i').'</td></tr>
-            <tr><td colspan="9"></td></tr>
+            <tr><td colspan="10" style="font-weight:bold;color:#1F3864">ANDAMIOS ANDAR</td></tr>
+            <tr><td colspan="10" style="font-weight:bold;color:#1F3864">STOCK POR BODEGA</td></tr>
+            <tr><td colspan="10" style="font-weight:bold;color:#1F3864">Al '.date('d/m/Y H:i').'</td></tr>
+            <tr><td colspan="10"></td></tr>
             <tr style="font-weight:bold;color:#1F3864;text-align:center">
-                <th border="1">CODIGO</th><th border="1">PRODUCTO</th><th border="1">MARCA</th>
+                <th border="1">CODIGO</th><th border="1">PRODUCTO</th><th border="1">LINEA</th><th border="1">FAMILIA</th><th border="1">MARCA</th><th border="1">PESO UNIT. (KG)</th>
                 <th border="1">OPERATIVO</th><th border="1">MANTENIMIENTO</th><th border="1">OBRA</th><th border="1">BAJA</th>
                 <th border="1">TOTAL PROPIO</th><th border="1">PROVEEDORES</th>
             </tr>';
@@ -469,7 +469,10 @@ class Traslado extends BaseController
             $tabla .= '<tr>
                 <td border="1" style="mso-number-format:\'\@\'">'.$e($f['codigo']).'</td>
                 <td border="1">'.$e($f['desc']).'</td>
+                <td border="1">'.$e($f['linea']).'</td>
+                <td border="1">'.$e($f['familia']).'</td>
                 <td border="1">'.$e($f['marca']).'</td>
+                <td border="1" align="right">'.$f['peso'].'</td>
                 <td border="1" align="right">'.$f['operativo'].'</td>
                 <td border="1" align="right">'.$f['mantenimiento'].'</td>
                 <td border="1" align="right">'.$f['obra'].'</td>
@@ -481,6 +484,9 @@ class Traslado extends BaseController
 
         $t = $r['totales'];
         $tabla .= '<tr style="font-weight:bold">
+                <td></td>
+                <td></td>
+                <td></td>
                 <td></td>
                 <td></td>
                 <td border="1" align="right">TOTALES</td>
@@ -542,7 +548,10 @@ class Traslado extends BaseController
                 'idpieza'       => (int)$r['idpieza'],
                 'codigo'        => $r['pie_codigo'],
                 'desc'          => $r['pie_desc'],
+                'linea'         => $r['linea'],
+                'familia'       => $r['familia'],
                 'marca'         => $r['marca'],
+                'peso'          => number_format((float)$r['pie_peso'], 2, '.', ''),
                 'operativo'     => $op,
                 'mantenimiento' => $ma,
                 'obra'          => $ob,
