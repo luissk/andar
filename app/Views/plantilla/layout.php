@@ -240,6 +240,12 @@ if(!session('idusuario')){
                                         <p>Traslados Internos</p>
                                     </a>
                                 </li>
+                                <li class="nav-item">
+                                    <a href="<?=base_url('compras')?>" class="nav-link ps-4 <?php echo isset($compraLinkActive) ? 'active': ''?>">
+                                        <i class="nav-icon fa-solid fa-truck-ramp-box"></i>
+                                        <p>Registro de Ingresos</p>
+                                    </a>
+                                </li>
                             </ul>
                         </li>
                         <li class="nav-item menu-open">
@@ -275,6 +281,12 @@ if(!session('idusuario')){
                                         <p>Lead Time Mantenimiento</p>
                                     </a>
                                 </li> -->
+                                <li class="nav-item">
+                                    <a href="<?=base_url('reportes-ingresos')?>" class="nav-link ps-4 <?php echo isset($repIngresosLinkActive) ? 'active': ''?>">
+                                        <i class="nav-icon fa-solid fa-file-invoice"></i>
+                                        <p>Ingresos por Compra</p>
+                                    </a>
+                                </li>
                             </ul>
                         </li>
                         <li class="nav-item">

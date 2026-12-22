@@ -142,7 +142,7 @@ class Proveedor extends BaseController
             $eliminar = FALSE;
             $mensaje = "";
 
-            $tablas = ['guia_salida_detalle','guia_devolucion_detalle'];
+            $tablas = ['guia_salida_detalle','guia_devolucion_detalle','compra'];
             foreach( $tablas as $t ){
                 $total = $this->modeloProveedor->verificarProTieneRegEnTablas($idprov,$t)['total'];
                 if( $total > 0 ){

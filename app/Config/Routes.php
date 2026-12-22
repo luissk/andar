@@ -152,3 +152,20 @@ $routes->get('traslados-reporte-pdf', 'Reporte::trasladosReportePdf');
 $routes->get('reportes-leadtime', 'Reporte::leadTime');
 $routes->post('leadtime-generar', 'Reporte::generarLeadTime');
 $routes->get('leadtime-a-excel', 'Reporte::leadTimeExcel');
+
+
+$routes->get('compras', 'Compra::index');
+$routes->post('listar-compras', 'Compra::listarCompras');
+$routes->get('nueva-compra', 'Compra::nuevaCompra');
+$routes->get('ver-compra-(:num)', 'Compra::nuevaCompra/$1');
+$routes->get('compra-buscar-pieza', 'Compra::buscarPiezas');
+$routes->get('compra-buscar-proveedor', 'Compra::buscarProveedores');
+$routes->post('registro-compra', 'Compra::registrarCompra');
+$routes->post('vincular-factura', 'Compra::vincularFactura');
+$routes->post('registrar-precios-compra', 'Compra::registrarPrecios');
+$routes->post('anular-compra', 'Compra::anularCompra');
+ 
+$routes->get('reportes-ingresos', 'Compra::reporteIngresos');
+$routes->post('ingresos-reporte-generar', 'Compra::generarReporteIngresos');
+$routes->get('ingresos-reporte-excel', 'Compra::reporteIngresosExcel');
+$routes->get('ingresos-reporte-pdf', 'Compra::reporteIngresosPdf');

@@ -471,7 +471,7 @@ class Pieza extends BaseController
             $eliminar = FALSE;
             $mensaje = "";
 
-            $tablas = ['detalle_torre','detalle_presupuesto_piezas','guia_salida_detalle','guia_devolucion_detalle','movimiento_stock','ajuste_inventario_detalle','traslado_detalle'];
+            $tablas = ['detalle_torre','detalle_presupuesto_piezas','guia_salida_detalle','guia_devolucion_detalle','movimiento_stock','ajuste_inventario_detalle','traslado_detalle','compra_detalle'];
             foreach( $tablas as $t ){
                 $total = $this->modeloPieza->verificarPieTieneRegEnTablas($idpieza,$t)['total'];
                 if( $total > 0 ){

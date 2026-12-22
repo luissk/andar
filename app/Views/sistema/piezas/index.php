@@ -6,7 +6,7 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-sm-12">
-                <h4 class="mb-0">Piezas del Sistema</h4>
+                <h4 class="mb-0">Maestro de Piezas</h4>
             </div>
         </div>
     </div>

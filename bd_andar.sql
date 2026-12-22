@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 17-12-2026 a las 18:44:04
+-- Tiempo de generación: 21-12-2026 a las 21:37:24
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -352,7 +352,30 @@ INSERT INTO `auditoria_pieza` (`id_auditoria`, `idpieza`, `accion`, `antes_pie_c
 (213, 226, 'DELETE', '0000000', NULL, 0, NULL, '', NULL, '', NULL, 'KIT DE POLEA CON FRENO(CUERDA BLANCA)', NULL, '', NULL, '', NULL, '', NULL, 3410.00, NULL, 0, NULL, 30.00, NULL, 0, NULL, 0, NULL, 0, NULL, NULL, NULL, 'activo', NULL, 18, NULL, 0, NULL, 'root@localhost', '2026-12-14 23:00:34'),
 (214, 219, 'DELETE', '0000000000', NULL, 0, NULL, '', NULL, '', NULL, 'ANDAMIOS ITALIANOS DE 8.00 m CON BARANDA DE SEGURIDAD Y RUEDAS CON NIVELADORES', NULL, '', NULL, '', NULL, '', NULL, 150.00, NULL, 0, NULL, 1.00, NULL, 0, NULL, 0, NULL, 0, NULL, NULL, NULL, 'activo', NULL, 18, NULL, 0, NULL, 'root@localhost', '2026-12-14 23:06:56'),
 (215, 203, 'DELETE', '0000', NULL, 0, NULL, '', NULL, '', NULL, 'Andamios Italianos 2 torres de 3 cuerpos con niveladores y escalera interior medidas 1.80x1mt x6 mt', NULL, '', NULL, '', NULL, '', NULL, 2400.00, NULL, 0, NULL, 1.00, NULL, 0, NULL, 0, NULL, 0, NULL, NULL, NULL, 'activo', NULL, 18, NULL, 0, NULL, 'root@localhost', '2026-12-14 23:10:05'),
-(216, 135, 'DELETE', '0', NULL, 0, NULL, '', NULL, '', NULL, 'ARMADO Y DESARMADO 10 MTS LINEALES', NULL, '', NULL, '', NULL, '', NULL, 19000.00, NULL, 0, NULL, 0.00, NULL, 0, NULL, 0, NULL, 0, NULL, NULL, NULL, 'activo', NULL, 18, NULL, 0, NULL, 'root@localhost', '2026-12-14 23:11:03');
+(216, 135, 'DELETE', '0', NULL, 0, NULL, '', NULL, '', NULL, 'ARMADO Y DESARMADO 10 MTS LINEALES', NULL, '', NULL, '', NULL, '', NULL, 19000.00, NULL, 0, NULL, 0.00, NULL, 0, NULL, 0, NULL, 0, NULL, NULL, NULL, 'activo', NULL, 18, NULL, 0, NULL, 'root@localhost', '2026-12-14 23:11:03'),
+(217, 168, 'UPDATE', '10140073', '10140073', 73, 73, '', '', 'HORIZONTAL', 'HORIZONTAL', 'HORIZONTAL  M_AA 0.73 m', 'HORIZONTAL  M_AA 0.73 m', '', '', '0.73', '0.73', 'm', 'm', 12.32, 84.75, 348, 348, 3.05, 3.05, 1, 1, 5, 5, 1, 1, NULL, NULL, 'activo', 'activo', 18, 18, 18, 1, 'root@localhost', '2026-12-18 23:45:52'),
+(218, 168, 'UPDATE', '10140073', '10140073', 73, 73, '', '', 'HORIZONTAL', 'HORIZONTAL', 'HORIZONTAL  M_AA 0.73 m', 'HORIZONTAL  M_AA 0.73 m', '', '', '0.73', '0.73', 'm', 'm', 84.75, 127.12, 348, 348, 3.05, 3.05, 1, 1, 5, 5, 1, 1, NULL, NULL, 'activo', 'activo', 18, 18, 1, 1, 'root@localhost', '2026-12-18 23:51:48'),
+(219, 168, 'UPDATE', '10140073', '10140073', 73, 73, '', '', 'HORIZONTAL', 'HORIZONTAL', 'HORIZONTAL  M_AA 0.73 m', 'HORIZONTAL  M_AA 0.73 m', '', '', '0.73', '0.73', 'm', 'm', 127.12, 169.49, 348, 348, 3.05, 3.05, 1, 1, 5, 5, 1, 1, NULL, NULL, 'activo', 'activo', 18, 18, 1, 1, 'root@localhost', '2026-12-18 23:54:51'),
+(220, 168, 'UPDATE', '10140073', '10140073', 73, 73, '', '', 'HORIZONTAL', 'HORIZONTAL', 'HORIZONTAL  M_AA 0.73 m', 'HORIZONTAL  M_AA 0.73 m', '', '', '0.73', '0.73', 'm', 'm', 169.49, 127.12, 348, 348, 3.05, 3.05, 1, 1, 5, 5, 1, 1, NULL, NULL, 'activo', 'activo', 18, 18, 1, 1, 'root@localhost', '2026-12-19 17:43:17'),
+(221, 168, 'UPDATE', '10140073', '10140073', 73, 73, '', '', 'HORIZONTAL', 'HORIZONTAL', 'HORIZONTAL  M_AA 0.73 m', 'HORIZONTAL  M_AA 0.73 m', '', '', '0.73', '0.73', 'm', 'm', 127.12, 84.75, 348, 348, 3.05, 3.05, 1, 1, 5, 5, 1, 1, NULL, NULL, 'activo', 'activo', 18, 18, 1, 1, 'root@localhost', '2026-12-20 10:10:34'),
+(222, 168, 'UPDATE', '10140073', '10140073', 73, 73, '', '', 'HORIZONTAL', 'HORIZONTAL', 'HORIZONTAL  M_AA 0.73 m', 'HORIZONTAL  M_AA 0.73 m', '', '', '0.73', '0.73', 'm', 'm', 84.75, 80.00, 348, 348, 3.05, 3.05, 1, 1, 5, 5, 1, 1, NULL, NULL, 'activo', 'activo', 18, 18, 1, 1, 'root@localhost', '2026-12-20 10:12:07'),
+(223, 178, 'UPDATE', '10190100', '10190100', 100, 100, '', '', 'VERTICAL', 'VERTICAL', 'VERTICAL SIN ESPIGA M_AA 1.00 m', 'VERTICAL SIN ESPIGA M_AA 1.00 m', 'SIN ESPIGA', 'SIN ESPIGA', '1.00', '1.00', 'm', 'm', 13.61, 76.27, 196, 196, 4.74, 4.74, 1, 1, 20, 20, 1, 1, NULL, NULL, 'activo', 'activo', 18, 18, 18, 1, 'root@localhost', '2026-12-20 11:10:18'),
+(224, 178, 'UPDATE', '10190100', '10190100', 100, 100, '', '', 'VERTICAL', 'VERTICAL', 'VERTICAL SIN ESPIGA M_AA 1.00 m', 'VERTICAL SIN ESPIGA M_AA 1.00 m', 'SIN ESPIGA', 'SIN ESPIGA', '1.00', '1.00', 'm', 'm', 76.27, 13.61, 196, 196, 4.74, 4.74, 1, 1, 20, 20, 1, 1, NULL, NULL, 'activo', 'activo', 18, 18, 1, 1, 'root@localhost', '2026-12-20 11:11:28'),
+(225, 168, 'UPDATE', '10140073', '10140073', 73, 73, '', '', 'HORIZONTAL', 'HORIZONTAL', 'HORIZONTAL  M_AA 0.73 m', 'HORIZONTAL  M_AA 0.73 m', '', '', '0.73', '0.73', 'm', 'm', 80.00, 84.75, 348, 348, 3.05, 3.05, 1, 1, 5, 5, 1, 1, NULL, NULL, 'activo', 'activo', 18, 18, 1, 1, 'root@localhost', '2026-12-20 11:11:28'),
+(226, 168, 'UPDATE', '10140073', '10140073', 73, 73, '', '', 'HORIZONTAL', 'HORIZONTAL', 'HORIZONTAL  M_AA 0.73 m', 'HORIZONTAL  M_AA 0.73 m', '', '', '0.73', '0.73', 'm', 'm', 84.75, 80.00, 348, 348, 3.05, 3.05, 1, 1, 5, 5, 1, 1, NULL, NULL, 'activo', 'activo', 18, 18, 1, 1, 'root@localhost', '2026-12-20 11:12:49'),
+(227, 178, 'UPDATE', '10190100', '10190100', 100, 100, '', '', 'VERTICAL', 'VERTICAL', 'VERTICAL SIN ESPIGA M_AA 1.00 m', 'VERTICAL SIN ESPIGA M_AA 1.00 m', 'SIN ESPIGA', 'SIN ESPIGA', '1.00', '1.00', 'm', 'm', 13.61, 76.27, 196, 196, 4.74, 4.74, 1, 1, 20, 20, 1, 1, NULL, NULL, 'activo', 'activo', 18, 18, 1, 1, 'root@localhost', '2026-12-20 11:12:49'),
+(228, 178, 'UPDATE', '10190100', '10190100', 100, 100, '', '', 'VERTICAL', 'VERTICAL', 'VERTICAL SIN ESPIGA M_AA 1.00 m', 'VERTICAL SIN ESPIGA M_AA 1.00 m', 'SIN ESPIGA', 'SIN ESPIGA', '1.00', '1.00', 'm', 'm', 76.27, 13.61, 196, 196, 4.74, 4.74, 1, 1, 20, 20, 1, 1, NULL, NULL, 'activo', 'activo', 18, 18, 1, 1, 'root@localhost', '2026-12-20 11:15:10'),
+(229, 168, 'UPDATE', '10140073', '10140073', 73, 73, '', '', 'HORIZONTAL', 'HORIZONTAL', 'HORIZONTAL  M_AA 0.73 m', 'HORIZONTAL  M_AA 0.73 m', '', '', '0.73', '0.73', 'm', 'm', 80.00, 84.75, 348, 348, 3.05, 3.05, 1, 1, 5, 5, 1, 1, NULL, NULL, 'activo', 'activo', 18, 18, 1, 1, 'root@localhost', '2026-12-20 11:15:10'),
+(230, 178, 'UPDATE', '10190100', '10190100', 100, 100, '', '', 'VERTICAL', 'VERTICAL', 'VERTICAL SIN ESPIGA M_AA 1.00 m', 'VERTICAL SIN ESPIGA M_AA 1.00 m', 'SIN ESPIGA', 'SIN ESPIGA', '1.00', '1.00', 'm', 'm', 13.61, 76.27, 196, 196, 4.74, 4.74, 1, 1, 20, 20, 1, 1, NULL, NULL, 'activo', 'activo', 18, 18, 1, 1, 'root@localhost', '2026-12-20 11:15:10'),
+(231, 168, 'UPDATE', '10140073', '10140073', 73, 73, '', '', 'HORIZONTAL', 'HORIZONTAL', 'HORIZONTAL  M_AA 0.73 m', 'HORIZONTAL  M_AA 0.73 m', '', '', '0.73', '0.73', 'm', 'm', 84.75, 80.00, 348, 348, 3.05, 3.05, 1, 1, 5, 5, 1, 1, NULL, NULL, 'activo', 'activo', 18, 18, 1, 1, 'root@localhost', '2026-12-20 11:15:41'),
+(232, 178, 'UPDATE', '10190100', '10190100', 100, 100, '', '', 'VERTICAL', 'VERTICAL', 'VERTICAL SIN ESPIGA M_AA 1.00 m', 'VERTICAL SIN ESPIGA M_AA 1.00 m', 'SIN ESPIGA', 'SIN ESPIGA', '1.00', '1.00', 'm', 'm', 76.27, 13.61, 196, 196, 4.74, 4.74, 1, 1, 20, 20, 1, 1, NULL, NULL, 'activo', 'activo', 18, 18, 1, 1, 'root@localhost', '2026-12-20 11:15:41'),
+(233, 168, 'UPDATE', '10140073', '10140073', 73, 73, '', '', 'HORIZONTAL', 'HORIZONTAL', 'HORIZONTAL  M_AA 0.73 m', 'HORIZONTAL  M_AA 0.73 m', '', '', '0.73', '0.73', 'm', 'm', 80.00, 84.75, 348, 348, 3.05, 3.05, 1, 1, 5, 5, 1, 1, NULL, NULL, 'activo', 'activo', 18, 18, 1, 1, 'root@localhost', '2026-12-20 11:15:41'),
+(234, 168, 'UPDATE', '10140073', '10140073', 73, 73, '', '', 'HORIZONTAL', 'HORIZONTAL', 'HORIZONTAL  M_AA 0.73 m', 'HORIZONTAL  M_AA 0.73 m', '', '', '0.73', '0.73', 'm', 'm', 84.75, 80.00, 348, 348, 3.05, 3.05, 1, 1, 5, 5, 1, 1, NULL, NULL, 'activo', 'activo', 18, 18, 1, 1, 'root@localhost', '2026-12-20 11:15:57'),
+(235, 168, 'UPDATE', '10140073', '10140073', 73, 73, '', '', 'HORIZONTAL', 'HORIZONTAL', 'HORIZONTAL  M_AA 0.73 m', 'HORIZONTAL  M_AA 0.73 m', '', '', '0.73', '0.73', 'm', 'm', 80.00, 84.75, 348, 348, 3.05, 3.05, 1, 1, 5, 5, 1, 1, NULL, NULL, 'activo', 'activo', 18, 18, 1, 1, 'root@localhost', '2026-12-20 11:15:57'),
+(236, 178, 'UPDATE', '10190100', '10190100', 100, 100, '', '', 'VERTICAL', 'VERTICAL', 'VERTICAL SIN ESPIGA M_AA 1.00 m', 'VERTICAL SIN ESPIGA M_AA 1.00 m', 'SIN ESPIGA', 'SIN ESPIGA', '1.00', '1.00', 'm', 'm', 13.61, 76.27, 196, 196, 4.74, 4.74, 1, 1, 20, 20, 1, 1, NULL, NULL, 'activo', 'activo', 18, 18, 1, 1, 'root@localhost', '2026-12-20 11:15:57'),
+(237, 11, 'UPDATE', '10270012', '10270012', 12, 12, '', '', 'TORNILLO', 'TORNILLO', 'TORNILLO PARA VERTICAL M_AA 12 X 60 mm', 'TORNILLO PARA VERTICAL M_AA 12 X 60 mm', 'PARA VERTICAL', 'PARA VERTICAL', '12 X 60', '12 X 60', 'mm', 'mm', 1.37, 84.75, 68, 68, 0.08, 0.08, 1, 1, 39, 39, 1, 1, NULL, NULL, 'activo', 'activo', 1, 1, 18, 1, 'root@localhost', '2026-12-21 17:48:40'),
+(238, 113, 'UPDATE', '11220600', '11220600', 600, 600, '', '', 'TUBO', 'TUBO', 'TUBO ACERO M_LY 6.00 m', 'TUBO ACERO M_LY 6.00 m', 'ACERO', 'ACERO', '6.00', '6.00', 'm', 'm', 111.03, 42.37, 0, 0, 25.00, 25.00, 2, 2, 27, 27, 2, 2, NULL, NULL, 'activo', 'activo', 1, 1, 18, 1, 'root@localhost', '2026-12-21 17:48:40'),
+(239, 11, 'UPDATE', '10270012', '10270012', 12, 12, '', '', 'TORNILLO', 'TORNILLO', 'TORNILLO PARA VERTICAL M_AA 12 X 60 mm', 'TORNILLO PARA VERTICAL M_AA 12 X 60 mm', 'PARA VERTICAL', 'PARA VERTICAL', '12 X 60', '12 X 60', 'mm', 'mm', 84.75, 25.42, 68, 68, 0.08, 0.08, 1, 1, 39, 39, 1, 1, NULL, NULL, 'activo', 'activo', 1, 1, 1, 1, 'root@localhost', '2026-12-21 17:56:06');
 
 -- --------------------------------------------------------
 
@@ -586,6 +609,86 @@ INSERT INTO `cliente` (`idcliente`, `cli_dniruc`, `cli_nombrerazon`, `cli_nombre
 (154, '20509794074', 'Multimedia Solutions SAC', 'Miguel', 'mbarreto@multimediasolutions.pe', '998156980', 19, '2026-12-02 13:26:58'),
 (155, '20602170765', 'Gyk ingenieria y servicios generales SAC', '', 'gyk.ingenieria.1@gmail.com', '903323561', 19, '2026-12-03 11:25:28'),
 (156, '20464935089', 'PL MULTISERVICIOS GENERALES E.I.R.L.', '', '', '', 18, '2026-12-04 14:50:44');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `compra`
+--
+
+CREATE TABLE `compra` (
+  `idcompra` int(10) UNSIGNED NOT NULL,
+  `com_fecha` date NOT NULL COMMENT 'fecha del documento de ingreso',
+  `com_tipodoc` char(2) NOT NULL COMMENT '01 | 03 | 09',
+  `com_serie` varchar(10) NOT NULL,
+  `com_numero` varchar(20) NOT NULL,
+  `idproveedor` int(11) NOT NULL,
+  `com_origen` varchar(10) NOT NULL COMMENT 'NACIONAL | IMPORTADO',
+  `idbodega` int(10) UNSIGNED NOT NULL COMMENT 'bodega donde ingresa (Operativo)',
+  `com_actualiza_precio` tinyint(4) NOT NULL DEFAULT 1 COMMENT '1 = al registrar precios sobrescribe el precio de lista de la pieza',
+  `com_obs` varchar(255) DEFAULT NULL,
+  `com_estado` varchar(10) NOT NULL DEFAULT 'REGISTRADO' COMMENT 'REGISTRADO | ANULADO',
+  `idusuario2` int(10) UNSIGNED NOT NULL COMMENT 'usuario que registro',
+  `com_fechareg` datetime NOT NULL DEFAULT current_timestamp(),
+  `com_ip` varchar(45) DEFAULT NULL,
+  `com_fac_serie` varchar(10) DEFAULT NULL,
+  `com_fac_numero` varchar(20) DEFAULT NULL,
+  `com_fac_fecha` date DEFAULT NULL,
+  `idusuario_fac` int(10) UNSIGNED DEFAULT NULL,
+  `com_fac_fechareg` datetime DEFAULT NULL,
+  `idusuario_pre` int(10) UNSIGNED DEFAULT NULL COMMENT 'usuario que registro los precios',
+  `com_fechapre` datetime DEFAULT NULL,
+  `idusuario_anu` int(10) UNSIGNED DEFAULT NULL,
+  `com_fechaanu` datetime DEFAULT NULL,
+  `com_motivoanu` varchar(255) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_spanish_ci;
+
+--
+-- Volcado de datos para la tabla `compra`
+--
+
+INSERT INTO `compra` (`idcompra`, `com_fecha`, `com_tipodoc`, `com_serie`, `com_numero`, `idproveedor`, `com_origen`, `idbodega`, `com_actualiza_precio`, `com_obs`, `com_estado`, `idusuario2`, `com_fechareg`, `com_ip`, `com_fac_serie`, `com_fac_numero`, `com_fac_fecha`, `idusuario_fac`, `com_fac_fechareg`, `idusuario_pre`, `com_fechapre`, `idusuario_anu`, `com_fechaanu`, `com_motivoanu`) VALUES
+(1, '2026-12-18', '01', 'F001', '00000001', 11, 'NACIONAL', 1, 1, 'ABC', 'ANULADO', 1, '2026-12-18 23:45:52', '::1', NULL, NULL, NULL, NULL, NULL, 1, '2026-12-18 23:53:50', 1, '2026-12-20 10:10:46', 'PRUEBA'),
+(2, '2026-12-18', '01', 'F001', '00000001', 9, 'NACIONAL', 1, 1, 'SADASDASD', 'ANULADO', 1, '2026-12-18 23:51:48', '::1', NULL, NULL, NULL, NULL, NULL, 1, '2026-12-18 23:51:48', 1, '2026-12-20 10:10:34', 'PRUEBAS'),
+(3, '2026-12-18', '09', 'F001', '00000001', 9, 'NACIONAL', 1, 1, 'AAAAA', 'ANULADO', 1, '2026-12-18 23:54:51', '::1', 'F002', '00000001', '2026-12-19', 20, '2026-12-19 17:41:03', 1, '2026-12-18 23:54:51', 1, '2026-12-19 17:43:17', 'ERROR EN GUIA DE REMISION'),
+(4, '2026-12-20', '01', 'F001', '00000002', 9, 'NACIONAL', 1, 1, 'TEST', 'REGISTRADO', 1, '2026-12-20 10:47:36', '::1', NULL, NULL, NULL, NULL, NULL, 1, '2026-12-20 11:15:57', NULL, NULL, NULL),
+(5, '2026-12-19', '01', 'F001', '00000002', 10, 'NACIONAL', 1, 1, 'PRUEBA', 'REGISTRADO', 20, '2026-12-20 10:57:39', '::1', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
+(6, '2026-12-21', '01', 'F01', '00000001', 9, 'NACIONAL', 1, 1, 'ZZZ', 'REGISTRADO', 1, '2026-12-21 17:48:40', '::1', NULL, NULL, NULL, NULL, NULL, 1, '2026-12-21 17:48:40', NULL, NULL, NULL),
+(7, '2026-12-21', '09', 'GR001', '00000001', 10, 'NACIONAL', 1, 1, 'ZZZ', 'REGISTRADO', 1, '2026-12-21 17:56:06', '::1', 'F001', '00000001', '2026-12-21', 1, '2026-12-21 17:58:14', 1, '2026-12-21 17:56:06', NULL, NULL, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `compra_detalle`
+--
+
+CREATE TABLE `compra_detalle` (
+  `idcompra_det` int(10) UNSIGNED NOT NULL,
+  `idcompra` int(10) UNSIGNED NOT NULL,
+  `idpieza` int(10) UNSIGNED NOT NULL,
+  `cmd_cantidad` int(11) NOT NULL,
+  `cmd_precio` decimal(12,2) DEFAULT NULL,
+  `cmd_igv_tasa` decimal(5,4) DEFAULT NULL,
+  `cmd_precio_sin_igv` decimal(10,2) DEFAULT NULL,
+  `cmd_actualiza` tinyint(4) NOT NULL DEFAULT 1,
+  `cmd_actualizo` tinyint(4) NOT NULL DEFAULT 0,
+  `cmd_precio_ant` decimal(10,2) DEFAULT NULL
+) ;
+
+--
+-- Volcado de datos para la tabla `compra_detalle`
+--
+
+INSERT INTO `compra_detalle` (`idcompra_det`, `idcompra`, `idpieza`, `cmd_cantidad`, `cmd_precio`, `cmd_igv_tasa`, `cmd_precio_sin_igv`, `cmd_actualiza`, `cmd_actualizo`, `cmd_precio_ant`) VALUES
+(1, 1, 168, 2, 100.00, 0.1800, 84.75, 1, 0, NULL),
+(2, 2, 168, 1, 150.00, 0.1800, 127.12, 1, 0, NULL),
+(3, 3, 168, 3, 200.00, 0.1800, 169.49, 1, 0, NULL),
+(4, 4, 168, 2, 100.00, 0.1800, 84.75, 1, 1, 80.00),
+(5, 4, 178, 5, 90.00, 0.1800, 76.27, 1, 1, 13.61),
+(6, 5, 168, 10, NULL, NULL, NULL, 1, 0, NULL),
+(7, 6, 113, 5, 50.00, 0.1800, 42.37, 1, 1, 111.03),
+(8, 6, 11, 3, 100.00, 0.1800, 84.75, 1, 1, 1.37),
+(9, 7, 11, 1, 30.00, 0.1800, 25.42, 1, 1, 84.75);
 
 -- --------------------------------------------------------
 
@@ -17136,7 +17239,19 @@ INSERT INTO `movimiento_stock` (`idmovimiento`, `idbodega`, `idpieza`, `mov_tipo
 (13, 1, 198, 'TRASLADO', 5, -2, '2026-12-11 18:14:13', 'TRA-000005 Chancado INTERNO', 1, '2026-12-11 18:14:13'),
 (14, 2, 198, 'TRASLADO', 5, 2, '2026-12-11 18:14:13', 'TRA-000005 Chancado INTERNO', 1, '2026-12-11 18:14:13'),
 (15, 1, 168, 'TRASLADO', 5, -1, '2026-12-11 18:14:13', 'TRA-000005 Roto INTERNO', 1, '2026-12-11 18:14:13'),
-(16, 2, 168, 'TRASLADO', 5, 1, '2026-12-11 18:14:13', 'TRA-000005 Roto INTERNO', 1, '2026-12-11 18:14:13');
+(16, 2, 168, 'TRASLADO', 5, 1, '2026-12-11 18:14:13', 'TRA-000005 Roto INTERNO', 1, '2026-12-11 18:14:13'),
+(17, 1, 168, 'COMPRA', 1, 2, '2026-12-18 23:45:52', 'COM-000001 Factura F001-00000001 GARVENI GROUP S.A.C.', 1, '2026-12-18 23:45:52'),
+(18, 1, 168, 'COMPRA', 2, 1, '2026-12-18 23:51:48', 'COM-000002 Factura F001-00000001 SCAFFOLDING AND FORMWORK SYSTEMS E.I.R.L.', 1, '2026-12-18 23:51:48'),
+(19, 1, 168, 'COMPRA', 3, 3, '2026-12-18 23:54:51', 'COM-000003 Guía de remisión F001-00000001 SCAFFOLDING AND FORMWORK SYSTEMS E.I.R.L.', 1, '2026-12-18 23:54:51'),
+(20, 1, 168, 'COMPRA', 3, -3, '2026-12-19 17:43:17', 'ANULACION COM-000003: ERROR EN GUIA DE REMISION', 1, '2026-12-19 17:43:17'),
+(21, 1, 168, 'COMPRA', 2, -1, '2026-12-20 10:10:34', 'ANULACION COM-000002: pruebas', 1, '2026-12-20 10:10:34'),
+(22, 1, 168, 'COMPRA', 1, -2, '2026-12-20 10:10:46', 'ANULACION COM-000001: prueba', 1, '2026-12-20 10:10:46'),
+(23, 1, 168, 'COMPRA', 4, 2, '2026-12-20 10:47:36', 'COM-000004 Factura F001-00000002 SCAFFOLDING AND FORMWORK SYSTEMS E.I.R.L.', 1, '2026-12-20 10:47:36'),
+(24, 1, 178, 'COMPRA', 4, 5, '2026-12-20 10:47:36', 'COM-000004 Factura F001-00000002 SCAFFOLDING AND FORMWORK SYSTEMS E.I.R.L.', 1, '2026-12-20 10:47:36'),
+(25, 1, 168, 'COMPRA', 5, 10, '2026-12-20 10:57:39', 'COM-000005 Factura F001-00000002 ROSARIO HEREDIA', 20, '2026-12-20 10:57:39'),
+(26, 1, 113, 'COMPRA', 6, 5, '2026-12-21 17:48:40', 'COM-000006 Factura F01-00000001 SCAFFOLDING AND FORMWORK SYSTEMS E.I.R.L.', 1, '2026-12-21 17:48:40'),
+(27, 1, 11, 'COMPRA', 6, 3, '2026-12-21 17:48:40', 'COM-000006 Factura F01-00000001 SCAFFOLDING AND FORMWORK SYSTEMS E.I.R.L.', 1, '2026-12-21 17:48:40'),
+(28, 1, 11, 'COMPRA', 7, 1, '2026-12-21 17:56:06', 'COM-000007 Guía de remisión GR001-00000001 ROSARIO HEREDIA', 1, '2026-12-21 17:56:06');
 
 --
 -- Disparadores `movimiento_stock`
@@ -17226,7 +17341,7 @@ INSERT INTO `pieza` (`idpieza`, `pie_codigo`, `pie_desc`, `pie_peso`, `pie_preci
 (7, '103800009', 'BE TORNILLO D.RETENCION 19MM.', 0.08, 3.88, 50, '2025-01-29 11:39:15', 1, 0, 0, 0, 0.00, 0.00, 0.00, 0.00, '', '', '', '', '', '', '', 'activo', NULL, 0, 0, '', '', '', 'manual', ''),
 (8, '103800011', 'BE TORNILLO D.RETENCION 19MM', 0.05, 3.29, 0, '2025-01-29 11:39:16', 1, 0, 0, 0, 0.00, 0.00, 0.00, 0.00, '', '', '', '', '', '', '', 'activo', NULL, 0, 0, '', '', '', 'manual', ''),
 (10, '15270019', 'TORNILLO BE TORNILLO D.RETENCION M_LY 19 mm', 0.08, 4.34, 0, '2025-01-29 11:39:16', 1, 6, 39, 2, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'mm', '', 'public/uploads/images/10.jpg', 'activo', '2026-12-03 19:41:34', 18, 19, 'TORNILLO', 'BE TORNILLO D.RETENCION', '19', 'manual', ''),
-(11, '10270012', 'TORNILLO PARA VERTICAL M_AA 12 X 60 mm', 0.08, 1.37, 68, '2025-01-29 11:39:16', 1, 1, 39, 1, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'mm', '', 'public/uploads/images/11.jpg', 'activo', '2026-12-04 16:50:28', 18, 12, 'TORNILLO', 'PARA VERTICAL', '12 X 60', 'manual', ''),
+(11, '10270012', 'TORNILLO PARA VERTICAL M_AA 12 X 60 mm', 0.08, 25.42, 68, '2025-01-29 11:39:16', 1, 1, 39, 1, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'mm', '', 'public/uploads/images/11.jpg', 'activo', '2026-12-21 17:56:06', 1, 12, 'TORNILLO', 'PARA VERTICAL', '12 X 60', 'manual', ''),
 (12, '11181001', 'RUEDA 1000 KG M_LY', 6.30, 227.53, 64, '2025-01-29 11:39:16', 1, 2, 17, 2, 0.00, 0.00, 0.00, 0.00, '', '', '', '', '', '', 'public/uploads/images/12.jpg', 'activo', '2026-12-03 15:16:48', 18, 1, 'RUEDA', '1000 KG', '', 'auto', ''),
 (13, '11182001', 'RUEDA 1200 KG C/GRAPA GUIA M_LY', 12.00, 431.84, 5, '2025-01-29 11:39:16', 1, 2, 18, 2, 0.00, 0.00, 0.00, 0.00, '', '', '', '', '', '', 'public/uploads/images/13.jpg', 'activo', '2026-12-03 17:13:00', 18, 1, 'RUEDA', '1200 KG C/GRAPA GUIA', '', 'auto', ''),
 (14, '11221095', 'TUBO ANCLAJE M_LY 0.95 m', 3.70, 29.32, 1, '2025-01-29 11:39:16', 1, 2, 28, 2, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/14.jpg', 'activo', '2026-12-04 17:21:23', 18, 95, 'TUBO', 'ANCLAJE', '0.95', 'manual', ''),
@@ -17312,7 +17427,7 @@ INSERT INTO `pieza` (`idpieza`, `pie_codigo`, `pie_desc`, `pie_peso`, `pie_preci
 (110, '11220300', 'TUBO ACERO M_LY 3.00 m', 13.50, 58.81, 4, '2025-01-29 11:39:16', 1, 2, 27, 2, 3.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/110.jpg', 'activo', '2026-12-04 17:02:31', 18, 300, 'TUBO', 'ACERO', '3.00', 'manual', ''),
 (111, '11220350', 'TUBO ACERO M_LY 3.50 m', 15.80, 67.14, 5, '2025-01-29 11:39:16', 1, 2, 27, 2, 3.50, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/111.jpg', 'activo', '2026-12-04 17:03:51', 18, 350, 'TUBO', 'ACERO', '3.50', 'manual', ''),
 (112, '11220500', 'TUBO ACERO M_LY 5.00 m', 22.70, 95.59, 0, '2025-01-29 11:39:16', 1, 2, 27, 2, 5.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/112.jpg', 'activo', '2026-12-04 17:06:11', 18, 500, 'TUBO', 'ACERO', '5.00', 'manual', ''),
-(113, '11220600', 'TUBO ACERO M_LY 6.00 m', 25.00, 111.03, 0, '2025-01-29 11:39:16', 1, 2, 27, 2, 6.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/113.jpg', 'activo', '2026-12-04 17:07:28', 18, 600, 'TUBO', 'ACERO', '6.00', 'manual', ''),
+(113, '11220600', 'TUBO ACERO M_LY 6.00 m', 25.00, 42.37, 0, '2025-01-29 11:39:16', 1, 2, 27, 2, 6.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/113.jpg', 'activo', '2026-12-21 17:48:40', 1, 600, 'TUBO', 'ACERO', '6.00', 'manual', ''),
 (114, '11242022', 'GRAPA ORTOGONAL M_LY 0.22 m', 1.30, 17.49, 164, '2025-01-29 11:39:16', 1, 2, 32, 2, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/114.jpg', 'activo', '2026-12-04 12:56:39', 18, 22, 'GRAPA', 'ORTOGONAL', '0.22', 'manual', ''),
 (115, '11241022', 'GRAPA GIRATORIA M_LY 0.22 m', 1.50, 20.30, 19, '2025-01-29 11:39:16', 1, 2, 31, 2, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/115.jpg', 'activo', '2026-12-04 12:52:34', 18, 22, 'GRAPA', 'GIRATORIA', '0.22', 'manual', ''),
 (116, '15243022', 'GRAPA EMPALME M_LY 0.22 m', 1.80, 28.63, 0, '2025-01-29 11:39:16', 1, 6, 33, 2, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/116.jpg', 'activo', '2026-12-04 12:50:36', 18, 22, 'GRAPA', 'EMPALME', '0.22', 'manual', ''),
@@ -17354,7 +17469,7 @@ INSERT INTO `pieza` (`idpieza`, `pie_codigo`, `pie_desc`, `pie_peso`, `pie_preci
 (164, '30162207', 'PLAT. ALU. TB C/T T9 2,07 M N.', 0.00, 0.00, 4, '2026-06-04 17:10:45', 18, 0, 0, 0, 0.00, 0.00, 0.00, 0.00, '', '', '', '', '', '', '', 'activo', NULL, 0, 0, '', '', '', 'manual', ''),
 (166, '10200157', 'VIGA PUENTE REDON. M_AA 1.57 m', 8.97, 34.57, 22, '2026-07-07 09:50:18', 18, 1, 22, 1, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/166.jpg', 'activo', '2026-12-04 19:30:19', 18, 157, 'VIGA', 'PUENTE REDON.', '1.57', 'manual', ''),
 (167, '10200207', 'VIGA PUENTE REDON. M_AA 2.07 m', 11.09, 41.99, 60, '2026-07-07 09:52:51', 18, 1, 22, 1, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/167.jpg', 'activo', '2026-12-04 19:31:35', 18, 207, 'VIGA', 'PUENTE REDON.', '2.07', 'manual', ''),
-(168, '10140073', 'HORIZONTAL  M_AA 0.73 m', 3.05, 12.32, 348, '2026-07-07 09:54:44', 18, 1, 5, 1, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/168.jpg', 'activo', '2026-12-04 15:55:23', 18, 73, 'HORIZONTAL', '', '0.73', 'manual', ''),
+(168, '10140073', 'HORIZONTAL  M_AA 0.73 m', 3.05, 84.75, 348, '2026-07-07 09:54:44', 18, 1, 5, 1, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/168.jpg', 'activo', '2026-12-20 11:15:57', 1, 73, 'HORIZONTAL', '', '0.73', 'manual', ''),
 (169, '10140109', 'HORIZONTAL  M_AA 1.09 m', 4.19, 15.18, 218, '2026-07-07 09:55:48', 18, 1, 5, 1, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/169.jpg', 'activo', '2026-12-04 15:56:41', 18, 109, 'HORIZONTAL', '', '1.09', 'manual', ''),
 (170, '10140157', 'HORIZONTAL  M_AA 1.57 m', 5.71, 18.89, 172, '2026-07-07 10:00:09', 18, 1, 5, 1, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/170.jpg', 'activo', '2026-12-04 15:57:47', 18, 157, 'HORIZONTAL', '', '1.57', 'manual', ''),
 (171, '10140207', 'HORIZONTAL  M_AA 2.07 m', 7.30, 22.83, 360, '2026-07-07 10:01:23', 18, 1, 5, 1, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/171.jpg', 'activo', '2026-12-04 15:59:05', 18, 207, 'HORIZONTAL', '', '2.07', 'manual', ''),
@@ -17364,7 +17479,7 @@ INSERT INTO `pieza` (`idpieza`, `pie_codigo`, `pie_desc`, `pie_peso`, `pie_preci
 (175, '10191050', 'VERTICAL CON ESPIGA M_AA 0.50 m', 3.86, 11.53, 112, '2026-07-07 10:06:02', 18, 1, 21, 1, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/175.jpg', 'activo', '2026-12-04 19:20:49', 18, 50, 'VERTICAL', 'CON ESPIGA', '0.50', 'manual', ''),
 (176, '10191200', 'VERTICAL CON ESPIGA M_AA 2.00 m', 10.96, 30.78, 280, '2026-07-07 10:07:39', 18, 1, 21, 1, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/176.jpg', 'activo', '2026-12-04 19:27:03', 18, 200, 'VERTICAL', 'CON ESPIGA', '2.00', 'manual', ''),
 (177, '10191300', 'VERTICAL CON ESPIGA M_AA 3.00 m', 15.70, 44.00, 120, '2026-07-07 10:08:42', 18, 1, 21, 1, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/177.jpg', 'activo', '2026-12-04 19:28:52', 18, 300, 'VERTICAL', 'CON ESPIGA', '3.00', 'manual', ''),
-(178, '10190100', 'VERTICAL SIN ESPIGA M_AA 1.00 m', 4.74, 13.61, 196, '2026-07-07 10:11:11', 18, 1, 20, 1, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/178.jpg', 'activo', '2026-12-04 11:07:14', 18, 100, 'VERTICAL', 'SIN ESPIGA', '1.00', 'manual', ''),
+(178, '10190100', 'VERTICAL SIN ESPIGA M_AA 1.00 m', 4.74, 76.27, 196, '2026-07-07 10:11:11', 18, 1, 20, 1, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/178.jpg', 'activo', '2026-12-20 11:15:57', 1, 100, 'VERTICAL', 'SIN ESPIGA', '1.00', 'manual', ''),
 (179, '10170073', 'RODAPIE PL/ TUBO M_AA 0.73 m', 2.23, 17.40, 22, '2026-07-07 10:13:58', 18, 1, 15, 1, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/179.jpg', 'activo', '2026-12-04 19:13:29', 18, 73, 'RODAPIE', 'PL/ TUBO', '0.73', 'manual', ''),
 (180, '10170109', 'RODAPIE PL/ TUBO M_AA 1.09 m', 3.07, 19.68, 28, '2026-07-07 10:15:09', 18, 1, 15, 1, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/180.jpg', 'activo', '2026-12-04 19:14:29', 18, 109, 'RODAPIE', 'PL/ TUBO', '1.09', 'manual', ''),
 (181, '10170157', 'RODAPIE PL/ TUBO M_AA 1.57 m', 4.20, 22.86, 36, '2026-07-07 10:17:54', 18, 1, 15, 1, 0.00, 0.00, 0.00, 0.00, '', '', '', '', 'm', '', 'public/uploads/images/181.jpg', 'activo', '2026-12-04 19:15:35', 18, 157, 'RODAPIE', 'PL/ TUBO', '1.57', 'manual', ''),
@@ -21068,6 +21183,25 @@ ALTER TABLE `cliente`
   ADD PRIMARY KEY (`idcliente`);
 
 --
+-- Indices de la tabla `compra`
+--
+ALTER TABLE `compra`
+  ADD PRIMARY KEY (`idcompra`),
+  ADD KEY `idx_com_fecha` (`com_fecha`),
+  ADD KEY `idx_com_estado` (`com_estado`),
+  ADD KEY `idx_com_doc` (`idproveedor`,`com_tipodoc`,`com_serie`,`com_numero`),
+  ADD KEY `idx_com_fac` (`idproveedor`,`com_fac_serie`,`com_fac_numero`),
+  ADD KEY `idx_com_bodega` (`idbodega`);
+
+--
+-- Indices de la tabla `compra_detalle`
+--
+ALTER TABLE `compra_detalle`
+  ADD PRIMARY KEY (`idcompra_det`),
+  ADD UNIQUE KEY `uq_cmd_compra_pieza` (`idcompra`,`idpieza`),
+  ADD KEY `idx_cmd_pieza` (`idpieza`);
+
+--
 -- Indices de la tabla `detalle_factura`
 --
 ALTER TABLE `detalle_factura`
@@ -21288,7 +21422,7 @@ ALTER TABLE `ajuste_inventario_detalle`
 -- AUTO_INCREMENT de la tabla `auditoria_pieza`
 --
 ALTER TABLE `auditoria_pieza`
-  MODIFY `id_auditoria` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=217;
+  MODIFY `id_auditoria` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=240;
 
 --
 -- AUTO_INCREMENT de la tabla `auditoria_usuario`
@@ -21307,6 +21441,18 @@ ALTER TABLE `bodega`
 --
 ALTER TABLE `cliente`
   MODIFY `idcliente` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=157;
+
+--
+-- AUTO_INCREMENT de la tabla `compra`
+--
+ALTER TABLE `compra`
+  MODIFY `idcompra` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+
+--
+-- AUTO_INCREMENT de la tabla `compra_detalle`
+--
+ALTER TABLE `compra_detalle`
+  MODIFY `idcompra_det` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `detalle_presupuesto_piezas`
@@ -21457,6 +21603,20 @@ ALTER TABLE `ajuste_inventario_detalle`
   ADD CONSTRAINT `fk_ajd_ajuste` FOREIGN KEY (`idajuste`) REFERENCES `ajuste_inventario` (`idajuste`),
   ADD CONSTRAINT `fk_ajd_motivo` FOREIGN KEY (`idmotivo`) REFERENCES `motivo_ajuste` (`idmotivo`),
   ADD CONSTRAINT `fk_ajd_pieza` FOREIGN KEY (`idpieza`) REFERENCES `pieza` (`idpieza`) ON UPDATE CASCADE;
+
+--
+-- Filtros para la tabla `compra`
+--
+ALTER TABLE `compra`
+  ADD CONSTRAINT `fk_com_bodega` FOREIGN KEY (`idbodega`) REFERENCES `bodega` (`idbodega`),
+  ADD CONSTRAINT `fk_com_proveedor` FOREIGN KEY (`idproveedor`) REFERENCES `proveedor` (`idproveedor`);
+
+--
+-- Filtros para la tabla `compra_detalle`
+--
+ALTER TABLE `compra_detalle`
+  ADD CONSTRAINT `fk_cmd_compra` FOREIGN KEY (`idcompra`) REFERENCES `compra` (`idcompra`),
+  ADD CONSTRAINT `fk_cmd_pieza` FOREIGN KEY (`idpieza`) REFERENCES `pieza` (`idpieza`) ON UPDATE CASCADE;
 
 --
 -- Filtros para la tabla `detalle_factura`
